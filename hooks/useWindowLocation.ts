@@ -1,15 +1,13 @@
 import { useEffect, useState } from "react";
-import { useRouter } from "next/router";
-
-type URL = string;
+import { usePathname } from "next/navigation";
 
 export default function useWindowLocation() {
-  const [currentURL, setCurrentURL] = useState<URL>("");
-  const router = useRouter();
+  const [currentURL, setCurrentURL] = useState("");
+  const pathname = usePathname();
 
   useEffect(() => {
     setCurrentURL(window.location.href);
-  }, [router.asPath]);
+  }, [pathname]);
 
   return { currentURL };
 }

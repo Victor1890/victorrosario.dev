@@ -1,3 +1,5 @@
+"use client";
+
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
@@ -6,11 +8,8 @@ import Blog from "@components/Blog";
 import { FrontMatter } from "@lib/types";
 import { CgSearch } from "react-icons/cg";
 import Link from "next/link";
-import Metadata from "@components/MetaData";
 import PageHeader from "@components/PageHeader";
 import { debounce } from "@utils/functions";
-import { getAllMeta } from "@lib/content";
-import pageMeta from "@content/meta";
 
 const containerVariants = {
   hidden: {},
@@ -44,12 +43,6 @@ export default function Blogs({ blogs }: { blogs: FrontMatter[] }) {
 
   return (
     <>
-      <Metadata
-        title={pageMeta.blogs.title}
-        description={pageMeta.blogs.description}
-        previewImage={pageMeta.blogs.image}
-        keywords={pageMeta.blogs.keywords}
-      />
 
       <PageHeader
         watermark="blog"
@@ -116,8 +109,4 @@ export default function Blogs({ blogs }: { blogs: FrontMatter[] }) {
       </PageHeader>
     </>
   );
-}
-
-export async function getStaticProps() {
-  return { props: { blogs: getAllMeta("blogs") } };
 }

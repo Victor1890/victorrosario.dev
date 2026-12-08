@@ -1,10 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { FiExternalLink } from "react-icons/fi";
-import MetaData from "@components/MetaData";
 import PageHeader from "@components/PageHeader";
 import utilities from "@content/utilitiesData";
-import pageMeta from "@content/meta";
 import { UtilityType } from "@lib/types";
 
 const containerVariants = {
@@ -24,12 +24,6 @@ const itemVariants = {
 export default function Utilities() {
   return (
     <>
-      <MetaData
-        title={pageMeta.utilities.title}
-        description={utilities.description}
-        previewImage={pageMeta.utilities.image}
-        keywords={pageMeta.utilities.keywords}
-      />
 
       <PageHeader
         watermark="/uses"

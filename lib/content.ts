@@ -2,7 +2,6 @@ import { readdirSync, readFileSync } from "fs";
 import path from "path";
 import matter from "gray-matter";
 import readTime from "reading-time";
-import { serialize } from "next-mdx-remote/serialize";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
@@ -29,6 +28,9 @@ const rehypePlugins = [
     },
   ],
 ] as any;
+
+// Content is plain Markdown: braces and angle brackets stay literal.
+export const mdxOptions = { format: "md" as const, rehypePlugins };
 
 type Folder = "blogs" | "projects" | "pages";
 
@@ -83,11 +85,7 @@ function getTableOfContents(markdown: string): TableOfContents[] {
   });
 }
 
-export async function getPost(folder: Folder, slug: string): Promise<Post> {
+export function getPost(folder: Folder, slug: string): Post & { content: string } {
   const { meta, content } = read(folder, slug);
-  const source = await serialize(content, {
-    // Content is plain Markdown: braces and angle brackets stay literal.
-    mdxOptions: { format: "md", rehypePlugins },
-  });
-  return { ...meta, source, tableOfContents: getTableOfContents(content) };
+  return { ...meta, content, tableOfContents: getTableOfContents(content) };
 }

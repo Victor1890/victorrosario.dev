@@ -1,15 +1,11 @@
+"use client";
+
 import Link from "next/link";
-import MetaData from "@components/MetaData";
 import { motion } from "framer-motion";
 
 export default function PageNotFound() {
   return (
     <>
-      <MetaData
-        title="404"
-        suffix="Page Not Found"
-        description="You are lost in Space !!!"
-      />
 
       <div className="relative w-full min-h-screen pt-20 px-6 sm:px-8 lg:px-12 overflow-hidden flex items-center">
         {/* Watermark */}

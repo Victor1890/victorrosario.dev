@@ -1,5 +1,4 @@
 import { IconType } from "react-icons/lib";
-import { MDXRemoteSerializeResult } from "next-mdx-remote";
 import React from "react";
 import { ReadTimeResults } from "reading-time";
 import { Variants } from "framer-motion";
@@ -57,7 +56,7 @@ export type FrontMatter = {
 };
 
 export type Post = FrontMatter & {
-  source: MDXRemoteSerializeResult;
+  content?: string;
   tableOfContents: TableOfContents[];
 };
 
