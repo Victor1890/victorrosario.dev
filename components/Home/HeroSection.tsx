@@ -208,7 +208,7 @@ export default function HeroSection() {
                   className="object-cover object-top w-full h-full grayscale hover:grayscale-0 transition-all duration-700"
                   fill
                   alt={siteConfig.person.name}
-                  priority
+                  preload
                 />
                 <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/35 to-transparent pointer-events-none" />
               </div>

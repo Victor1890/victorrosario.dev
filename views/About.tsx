@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import PageHeader from "@components/PageHeader";
 import { education, experiences } from "@content/experience";
 import { FrontMatter } from "@lib/types";
@@ -87,8 +88,23 @@ export default function About({
               <motion.div
                 key={experience.company}
                 variants={itemVariants}
-                className="bg-white dark:bg-darkPrimary p-6 flex flex-col gap-3"
+                className="bg-white dark:bg-darkPrimary p-6 flex flex-col xs:flex-row gap-5"
               >
+                {/* Logo, or the initial when the company has none */}
+                <div className="flex-shrink-0 w-12 h-12 border border-gray-200 dark:border-gray-700 overflow-hidden flex items-center justify-center bg-white font-bold text-gray-500">
+                  {experience.logo ? (
+                    <Image
+                      src={experience.logo}
+                      width={48}
+                      height={48}
+                      className="object-contain w-full h-full"
+                      alt={experience.company}
+                    />
+                  ) : (
+                    <span aria-hidden="true">{experience.company[0]}</span>
+                  )}
+                </div>
+                <div className="flex flex-col gap-3 flex-grow">
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
                   <div>
                     <h3 className="text-base font-semibold text-gray-900 dark:text-white">
@@ -113,6 +129,7 @@ export default function About({
                 <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-500">
                   {experience.skills.join(" · ")}
                 </p>
+                </div>
               </motion.div>
             ))}
           </motion.div>
