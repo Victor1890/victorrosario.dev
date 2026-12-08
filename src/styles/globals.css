@@ -235,12 +235,6 @@ div[data-theme="light"] {
 
 /* Layers Components or the custom class extends with tailwind */
 @layer components {
-  .icon {
-    @apply text-2xl sm:text-3xl m-1 transform duration-200 lg:hover:scale-150 text-zinc-500 hover:text-zinc-800 dark:hover:text-white cursor-pointer;
-  }
-  .card {
-    @apply bg-white dark:bg-darkSecondary p-5 sm:p-10 flex flex-col sm:flex-row gap-8 items-center max-w-2xl shadow-md rounded-lg mt-[30%] sm:mt-8 transition-all;
-  }
   .blog-container {
     @apply !w-full dark:text-neutral-400 my-5 font-medium;
   }
