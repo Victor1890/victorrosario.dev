@@ -86,7 +86,7 @@ export default function About({
           >
             {experiences.map((experience) => (
               <motion.div
-                key={experience.company}
+                key={`${experience.company}-${experience.position}`}
                 variants={itemVariants}
                 className="bg-white dark:bg-darkPrimary p-6 flex flex-col xs:flex-row gap-5"
               >
