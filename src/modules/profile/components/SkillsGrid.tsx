@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import siteConfig from "@/content/siteConfig";
-import skills from "@/content/skillsData";
+import skills from "../constants/skillsData";
 import { useState, useMemo } from "react";
 
 const containerVariants = {

@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { experiences } from "@/content/experience";
+import { experiences } from "../constants/experience";
 
 const containerVariants = {
   hidden: {},

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { FiExternalLink } from "react-icons/fi";
-import type { UtilityType } from "@/shared/libs/types";
+import type { UtilityType } from "../constants/utilitiesData";
 
 const containerVariants = {
   hidden: {},

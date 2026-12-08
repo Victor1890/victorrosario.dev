@@ -36,9 +36,11 @@ Code is grouped by domain (see `GLOSSARY.md`), not by file type.
 
 - `src/app/`: thin Next.js route files. They call a module and set route config.
 - `src/modules/{editorial,stats,profile,utilities}/`: one folder per domain.
-- `src/shared/`: layout, UI, theme state and helpers used across domains. It never imports from `modules`.
-- `src/content/`: the site's text and data.
+- `src/shared/`: the app shell, plus code that two or more domains use. Code with one domain lives in that module.
+- `src/content/`: MDX entries and site-wide settings. Data used by one domain lives in its module's `constants/`.
 
-Outside a module, import only its `index.ts` (client-safe) or `server.ts` (server only).
+A module has `pages/`, `components/`, `hooks/`, `libs/`, `constants/` only when it has a file for them.
+
+A module never imports another module; routes combine them. Outside a module, import only its `index.ts` (client-safe) or `server.ts` (server only). `pnpm run lint` enforces both (see `docs/adr/`).
 
 Tests sit next to the code as `*.test.ts` and run with `pnpm run test`. A file that a test imports at runtime uses relative imports with the `.ts` extension.

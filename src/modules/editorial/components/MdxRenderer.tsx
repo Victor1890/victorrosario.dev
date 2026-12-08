@@ -2,7 +2,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
-import MDXComponents from "@/shared/components/MDXComponents";
+import MDXComponents from "./MDXComponents";
 
 const rehypePlugins = [
   rehypeSlug,

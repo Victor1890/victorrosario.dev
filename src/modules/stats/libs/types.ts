@@ -10,7 +10,7 @@ export type Profile = {
   followers: number;
 };
 
-export type ContributionDay = { date: string; contributionCount: number };
+type ContributionDay = { date: string; contributionCount: number };
 
 export type ContributionCalendar = {
   name: string;

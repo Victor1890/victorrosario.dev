@@ -1,5 +1,5 @@
 import useSWR from "swr";
-import fetcher from "@/shared/libs/fetcher";
+import fetcher from "../libs/fetcher";
 import {
   CONTRIBUTIONS_ENDPOINT,
   SUMMARY_ENDPOINT,

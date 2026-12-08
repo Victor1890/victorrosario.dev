@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import PageHeader from "@/shared/components/PageHeader";
-import utilities from "@/content/utilitiesData";
+import utilities from "../constants/utilitiesData";
 import UtilitySection from "../components/UtilitySection";
 
 export default function Utilities() {

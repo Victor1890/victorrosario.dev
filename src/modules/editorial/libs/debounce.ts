@@ -1,13 +1,4 @@
 /**
- * Locks the scroll of the document by adding a 'lock-scroll' class to the html element.
- * The 'lock-scroll' class should be defined in a global stylesheet and contain styles for disabling scrolling.
- */
-export function lockScroll() {
-  const root = document.getElementsByTagName("html")[0];
-  root.classList.toggle("lock-scroll"); // class is define in the global.css
-}
-
-/**
  * Debounces a function by delaying its execution until a certain amount of time has passed
  * since the last time it was invoked. Only the last invocation within the delay period will be executed.
  */

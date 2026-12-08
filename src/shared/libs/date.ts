@@ -1,6 +1,6 @@
 /* Formats a date as a string in the format 'Month day, year'. */
 
-export const months = [
+const months = [
   "Jan",
   "Feb",
   "Mar",
