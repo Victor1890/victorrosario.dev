@@ -8,7 +8,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   description: siteConfig.description,
   authors: [{ name: siteConfig.person.name, url: siteConfig.url }],
-  icons: { icon: "/favicon.ico", apple: "/images/og-logo.png" },
 };
 
 export const viewport: Viewport = { themeColor: "#000000" };
