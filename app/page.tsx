@@ -1,10 +1,11 @@
+import type { Metadata } from "next";
 import siteConfig, { featuredSocialLinks } from "@content/siteConfig";
 import pageMeta from "@content/meta";
 import { getAllMeta } from "@lib/content";
-import metadata from "@lib/metadata";
+import buildMetadata from "@lib/metadata";
 import Home from "@views/Home";
 
-export const generateMetadata = () => metadata(pageMeta.home, "/");
+export const metadata: Metadata = buildMetadata(pageMeta.home, "/");
 
 const person = {
   "@context": "https://schema.org",
