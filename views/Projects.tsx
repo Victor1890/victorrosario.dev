@@ -1,8 +1,7 @@
+"use client";
+
 import Project from "@components/Project";
-import Metadata from "@components/MetaData";
 import PageHeader from "@components/PageHeader";
-import pageMeta from "@content/meta";
-import { getAllMeta } from "@lib/content";
 import { FrontMatter } from "@lib/types";
 import { motion } from "framer-motion";
 
@@ -14,12 +13,6 @@ const containerVariants = {
 export default function Projects({ projects }: { projects: FrontMatter[] }) {
   return (
     <>
-      <Metadata
-        title={pageMeta.projects.title}
-        description={pageMeta.projects.description}
-        previewImage={pageMeta.projects.image}
-        keywords={pageMeta.projects.keywords}
-      />
 
       <PageHeader
         watermark="work"
@@ -46,8 +39,4 @@ export default function Projects({ projects }: { projects: FrontMatter[] }) {
       </PageHeader>
     </>
   );
-}
-
-export async function getStaticProps() {
-  return { props: { projects: getAllMeta("projects") } };
 }

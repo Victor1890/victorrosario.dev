@@ -1,12 +1,9 @@
-import { MDXRemote } from "next-mdx-remote";
+"use client";
+
 import { motion } from "framer-motion";
-import MetaData from "@components/MetaData";
-import MDXComponents from "@components/MDXComponents";
 import PageHeader from "@components/PageHeader";
-import pageMeta from "@content/meta";
 import { education, experiences } from "@content/experience";
-import { getPost } from "@lib/content";
-import { Post } from "@lib/types";
+import { FrontMatter } from "@lib/types";
 
 const containerVariants = {
   hidden: {},
@@ -22,15 +19,15 @@ const itemVariants = {
   },
 };
 
-export default function About({ about }: { about: Post }) {
+export default function About({
+  about,
+  children,
+}: {
+  about: FrontMatter;
+  children: React.ReactNode;
+}) {
   return (
     <>
-      <MetaData
-        title={pageMeta.about.title}
-        description={pageMeta.about.description}
-        previewImage={pageMeta.about.image}
-        keywords={pageMeta.about.keywords}
-      />
 
       <PageHeader
         watermark="/about"
@@ -46,7 +43,7 @@ export default function About({ about }: { about: Post }) {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="prose-typography max-w-max"
         >
-          <MDXRemote {...about.source} components={MDXComponents} />
+          {children}
         </motion.div>
       </PageHeader>
 
@@ -148,8 +145,4 @@ export default function About({ about }: { about: Post }) {
       </div>
     </>
   );
-}
-
-export async function getStaticProps() {
-  return { props: { about: await getPost("pages", "about") } };
 }

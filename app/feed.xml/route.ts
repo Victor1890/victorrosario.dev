@@ -1,10 +1,11 @@
 import RSS from "rss";
-import { writeFileSync } from "fs";
 import siteConfig from "@content/siteConfig";
 import pageMeta from "@content/meta";
-import { getAllMeta } from "./content";
+import { getAllMeta } from "@lib/content";
 
-export default function getRSS() {
+export const dynamic = "force-static";
+
+export function GET() {
   const { url, person } = siteConfig;
   const feed = new RSS({
     title: person.name,
@@ -25,5 +26,7 @@ export default function getRSS() {
     }),
   );
 
-  writeFileSync("./public/feed.xml", feed.xml({ indent: true }));
+  return new Response(feed.xml({ indent: true }), {
+    headers: { "Content-Type": "application/rss+xml; charset=utf-8" },
+  });
 }

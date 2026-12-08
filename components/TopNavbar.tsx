@@ -1,7 +1,7 @@
 /* Importing Modules */
 import { useEffect, useState, useRef, useCallback } from "react";
 import Link from "next/link";
-import { useRouter } from "next/router";
+import { usePathname } from "next/navigation";
 import { motion, useAnimation, AnimatePresence } from "framer-motion";
 import {
   FadeContainer,
@@ -137,8 +137,8 @@ export default function TopNavbar() {
 
 // NavItem
 function NavItem({ href, text }: { href: string; text: string }) {
-  const router = useRouter();
-  const isActive = router.asPath === (href === "/home" ? "/" : href);
+  const pathname = usePathname();
+  const isActive = pathname === (href === "/home" ? "/" : href);
   return (
     <Link
       href={href === "/home" ? "/" : href}

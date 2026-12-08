@@ -1,16 +1,15 @@
+"use client";
+
 import GitHubActivityGraph from "@components/GitHubActivityGraph";
 import GitHubCalendar from "react-github-calendar";
-import MetaData from "@components/MetaData";
 import PageHeader from "@components/PageHeader";
 import React from "react";
 import StatsCard from "@components/Stats/StatsCard";
 import fetcher from "@lib/fetcher";
-import pageMeta from "@content/meta";
 import { motion } from "framer-motion";
 import { useDarkMode } from "@context/darkModeContext";
 import useSWR from "swr";
 import siteConfig from "@content/siteConfig";
-import { getAllMeta } from "@lib/content";
 
 type Stats = {
   title: string;
@@ -94,12 +93,6 @@ export default function Stats({
 
   return (
     <>
-      <MetaData
-        title={pageMeta.stats.title}
-        description={pageMeta.stats.description}
-        previewImage={pageMeta.stats.image}
-        keywords={pageMeta.stats.keywords}
-      />
 
       <PageHeader
         watermark="stats"
@@ -167,19 +160,4 @@ export default function Stats({
       </PageHeader>
     </>
   );
-}
-
-export async function getStaticProps() {
-  const posts = getAllMeta("blogs");
-  return {
-    props: {
-      writing: {
-        posts: posts.length,
-        words: posts.reduce((sum, p) => sum + p.readingTime.words, 0),
-        minutes: Math.ceil(
-          posts.reduce((sum, p) => sum + p.readingTime.minutes, 0),
-        ),
-      },
-    },
-  };
 }

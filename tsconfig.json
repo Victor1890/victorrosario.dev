@@ -4,6 +4,9 @@
     "module": "commonjs", /* Specify what module code is generated. */ // "rootDir": "./",                                  /* Specify the root folder within your source files. */
     "baseUrl": ".", /* Specify the base directory to resolve non-relative module names. */
     "paths": {
+      "@views/*": [
+        "views/*"
+      ],
       "@components/*": [
         "components/*"
       ],
@@ -47,13 +50,20 @@
     "moduleResolution": "node",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
   },
   "include": [
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
-    "pages/sitemap.xml.jsx"
+    "pages/sitemap.xml.jsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",
