@@ -121,13 +121,13 @@ export default function About({
                     {experience.date}
                   </p>
                 </div>
-                <ul className="list-disc text-sm text-gray-600 dark:text-gray-400 leading-relaxed border-l-2 border-gray-200 dark:border-gray-700 pl-8">
-                  {experience.description.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
+                {experience.description && (
+                  <p className="whitespace-pre-line text-sm text-gray-600 dark:text-gray-400 leading-relaxed border-l-2 border-gray-200 dark:border-gray-700 pl-3">
+                    {experience.description}
+                  </p>
+                )}
                 <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-500">
-                  {experience.skills.join(" · ")}
+                  {experience.skills?.join(" · ")}
                 </p>
                 </div>
               </motion.div>
