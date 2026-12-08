@@ -1,14 +1,17 @@
 import { Utilities } from "@lib/types";
 import {
   SiArchlinux,
+  SiClaude,
   SiContentful,
   SiDocker,
   SiGithub,
   SiGithubactions,
+  SiMacos,
   SiPnpm,
   SiPrettier,
   SiVite,
 } from "react-icons/si";
+import { FaWindows } from "react-icons/fa";
 import { TbBrandOpenai } from "react-icons/tb";
 
 const utilities: Utilities = {
@@ -20,6 +23,8 @@ const utilities: Utilities = {
       title: "System",
       data: [
         { name: "Arch Linux", description: "Operating system of the distributions I contribute to", Icon: SiArchlinux, link: "https://archlinux.org/" },
+        { name: "macOS", description: "Operating system", Icon: SiMacos, link: "https://www.apple.com/macos/" },
+        { name: "Windows", description: "Operating system", Icon: FaWindows, link: "https://www.microsoft.com/windows" },
       ],
     },
     {
@@ -36,6 +41,7 @@ const utilities: Utilities = {
     {
       title: "AI & Content",
       data: [
+        { name: "Claude Code", description: "AI coding agent", Icon: SiClaude, link: "https://claude.com/claude-code" },
         { name: "OpenAI", description: "LLM APIs for product features", Icon: TbBrandOpenai, link: "https://openai.com/" },
         { name: "Contentful", description: "Headless CMS", Icon: SiContentful, link: "https://www.contentful.com/" },
       ],
