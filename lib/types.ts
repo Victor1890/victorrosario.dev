@@ -30,7 +30,7 @@ export type UtilityType = {
   data: {
     name: string;
     description: string;
-    Icon: IconType | JSX.Element;
+    Icon: IconType | React.JSX.Element;
     link: string;
   }[];
 };
