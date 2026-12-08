@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Markdown from "@components/Markdown";
 import siteConfig from "@content/siteConfig";
 import { getPost, getSlugs } from "@lib/content";
-import buildMetadata from "@lib/metadata";
+import { buildMetadata } from "@lib/metadata";
 import Project from "@views/Project";
 
 type Props = { params: Promise<{ slug: string }> };
