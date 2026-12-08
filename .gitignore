@@ -65,3 +65,7 @@ tsconfig.tsbuildinfo
 .output
 .data
 .nitro
+
+# Agent
+# 
+.claude
