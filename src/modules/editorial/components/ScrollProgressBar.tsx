@@ -1,7 +1,7 @@
-import useReadingProgress from "../hooks/useReadingProgress";
+import useScrollPercentage from "@/shared/hooks/useScrollPercentage";
 
 export default function ScrollProgressBar() {
-  const scroll = useReadingProgress();
+  const scroll = useScrollPercentage() / 100;
 
   return (
     <div

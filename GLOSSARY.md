@@ -27,7 +27,7 @@ An Entry that is not published. Readers never see it.
 ### Other areas
 
 **Profile**:
-Who the author is: introduction, skills, experience and education.
+Who the author is and how to reach them: introduction, skills, experience, education and contact.
 
 **Stats**:
 Numbers about the author's writing and public GitHub activity.

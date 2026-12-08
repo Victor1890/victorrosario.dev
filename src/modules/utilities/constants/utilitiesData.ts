@@ -1,4 +1,5 @@
-import { Utilities } from "@/shared/libs/types";
+import type { JSX } from "react";
+import type { IconType } from "react-icons/lib";
 import {
   SiArchlinux,
   SiAnthropic,
@@ -32,6 +33,23 @@ import {
 } from "react-icons/si";
 import { FaWindows } from "react-icons/fa";
 import { TbBrandOpenai } from "react-icons/tb";
+
+export type UtilityType = {
+  title: string;
+  data: {
+    name: string;
+    description: string;
+    Icon: IconType | JSX.Element;
+    link: string;
+  }[];
+};
+
+type Utilities = {
+  title: string;
+  description: string;
+  lastUpdate: string;
+  data: UtilityType[];
+};
 
 const utilities: Utilities = {
   title: "Utilities",

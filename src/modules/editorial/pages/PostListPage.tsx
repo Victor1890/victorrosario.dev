@@ -9,7 +9,7 @@ import type { Post } from "../libs/core";
 import { CgSearch } from "react-icons/cg";
 import Link from "next/link";
 import PageHeader from "@/shared/components/PageHeader";
-import { debounce } from "@/shared/libs/dom";
+import { debounce } from "../libs/debounce";
 
 const containerVariants = {
   hidden: {},

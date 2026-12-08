@@ -2,15 +2,14 @@
 
 import { motion } from "framer-motion";
 import PageHeader from "@/shared/components/PageHeader";
-import { education } from "@/content/experience";
+import { education } from "../constants/experience";
 import ExperienceTimeline from "../components/ExperienceTimeline";
-import type { Page } from "@/modules/editorial";
 
 export default function About({
   about,
   children,
 }: {
-  about: Page;
+  about: { title: string; excerpt: string };
   children: React.ReactNode;
 }) {
   return (

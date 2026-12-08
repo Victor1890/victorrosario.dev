@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import siteConfig, { featuredSocialLinks } from "@/content/siteConfig";
 import pageMeta from "@/content/meta";
+import { LatestPosts } from "@/modules/editorial";
 import { listEntries } from "@/modules/editorial/server";
 import { buildMetadata } from "@/shared/libs/metadata";
 import { HomePage } from "@/modules/profile";
@@ -28,7 +29,11 @@ export default function Page() {
           __html: JSON.stringify(person).replace(/</g, "\\u003c"),
         }}
       />
-      <HomePage blogs={blogs.slice(0, 3)} totalBlogs={blogs.length} />
+      <HomePage
+        latestPosts={
+          <LatestPosts blogs={blogs.slice(0, 3)} totalBlogs={blogs.length} />
+        }
+      />
     </>
   );
 }

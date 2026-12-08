@@ -1,17 +1,13 @@
 "use client";
 
-import type { Post } from "@/modules/editorial";
-import BlogsSection from "@/modules/profile/components/LatestPosts";
 import Contact from "@/modules/profile/components/Contact";
 import HeroSection from "@/modules/profile/components/Hero";
 import SkillSection from "@/modules/profile/components/SkillsGrid";
 
 export default function Home({
-  blogs,
-  totalBlogs,
+  latestPosts,
 }: {
-  blogs: Post[];
-  totalBlogs: number;
+  latestPosts: React.ReactNode;
 }) {
   return (
     <>
@@ -22,7 +18,7 @@ export default function Home({
         <div className="w-full">
           <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
             <SkillSection />
-            <BlogsSection blogs={blogs} totalBlogs={totalBlogs} />
+            {latestPosts}
             <Contact />
           </div>
         </div>

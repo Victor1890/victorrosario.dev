@@ -1,28 +1,24 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
+import { toScrollPercentage } from "@/shared/libs/scroll";
+
+/* How far down the page the reader is, from 0 to 100. */
 export default function useScrollPercentage() {
-  // fifteen
-  const [scrollPercentage, setScrollPercentage] = useState(0);
-  function getScrollPercent(): number {
-    var h = document.documentElement;
-    var b = document.body;
-
-    return (
-      ((h.scrollTop || b.scrollTop) /
-        ((h.scrollHeight || b.scrollHeight) - h.clientHeight)) *
-      100
-    );
-  }
-
-  const scrollEvent = useCallback(() => {
-    setScrollPercentage(getScrollPercent());
-  }, []);
+  const [percentage, setPercentage] = useState(0);
 
   useEffect(() => {
-    window.addEventListener("scroll", scrollEvent);
-    return () => {
-      window.removeEventListener("scroll", scrollEvent);
+    const update = () => {
+      const { documentElement: html, body } = document;
+      setPercentage(
+        toScrollPercentage(
+          html.scrollTop || body.scrollTop,
+          html.scrollHeight || body.scrollHeight,
+          html.clientHeight,
+        ),
+      );
     };
-  }, [scrollEvent]);
+    window.addEventListener("scroll", update);
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
-  return scrollPercentage;
+  return percentage;
 }

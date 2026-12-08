@@ -1,5 +1,7 @@
-import { PostCard as Blog } from "@/modules/editorial";
-import type { Post } from "@/modules/editorial";
+"use client";
+
+import type { Post } from "../libs/core";
+import Blog from "./PostCard";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
@@ -10,7 +12,7 @@ const containerVariants = {
   visible: { transition: { staggerChildren: 0.1 } },
 };
 
-export default function BlogsSection({
+export default function LatestPosts({
   blogs,
   totalBlogs,
 }: {

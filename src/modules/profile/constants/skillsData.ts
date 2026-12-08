@@ -1,4 +1,4 @@
-import { SkillType } from "@/shared/libs/types";
+import type { IconType } from "react-icons/lib";
 import {
   SiArchlinux,
   SiAstro,
@@ -21,6 +21,13 @@ import {
   SiTypescript,
 } from "react-icons/si";
 import { TbBrandOpenai } from "react-icons/tb";
+
+type SkillType = {
+  name: string;
+  Icon: IconType;
+  level?: number; // Proficiency level 1-100
+  category?: string; // Frontend, Backend, Database, etc.
+};
 
 const skills: SkillType[] = [
   { name: "TypeScript", Icon: SiTypescript, category: "Frontend" },
