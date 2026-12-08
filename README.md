@@ -15,12 +15,12 @@ pnpm dev
 
 | What | Where |
 | --- | --- |
-| Name, links, home and contact text | `content/siteConfig.ts` |
-| Experience and education | `content/experience.ts` |
-| About and privacy pages | `content/pages/` |
-| Blog posts | `content/blogs/` |
-| Projects | `content/projects/` |
-| Skills and tools | `content/skillsData.ts`, `content/utilitiesData.ts` |
+| Name, links, home and contact text | `src/content/siteConfig.ts` |
+| Experience and education | `src/content/experience.ts` |
+| About and privacy pages | `src/content/pages/` |
+| Blog posts | `src/content/blogs/` |
+| Projects | `src/content/projects/` |
+| Skills and tools | `src/content/skillsData.ts`, `src/content/utilitiesData.ts` |
 
 ## Environment variables
 

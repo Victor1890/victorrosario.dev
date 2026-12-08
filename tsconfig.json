@@ -5,31 +5,31 @@
     "baseUrl": ".", /* Specify the base directory to resolve non-relative module names. */
     "paths": {
       "@views/*": [
-        "views/*"
+        "src/views/*"
       ],
       "@components/*": [
-        "components/*"
+        "src/components/*"
       ],
       "@lib/*": [
-        "lib/*"
+        "src/lib/*"
       ],
       "@utils/*": [
-        "utils/*"
+        "src/utils/*"
       ],
       "@content/*": [
-        "content/*"
+        "src/content/*"
       ],
       "@styles/*": [
-        "styles/*"
+        "src/styles/*"
       ],
       "@context/*": [
-        "context/*"
+        "src/context/*"
       ],
       "@layout/*": [
-        "layout/*"
+        "src/layout/*"
       ],
       "@hooks/*": [
-        "hooks/*"
+        "src/hooks/*"
       ]
     }, /* Specify a set of entries that re-map imports to additional lookup locations. */
     "checkJs": true, /* Enable error reporting in type-checked JavaScript files. */
@@ -61,7 +61,6 @@
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
-    "pages/sitemap.xml.jsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
