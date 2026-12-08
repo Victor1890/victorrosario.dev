@@ -29,3 +29,16 @@ Default five labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for
 ### Domain docs
 
 Single-context: `GLOSSARY.md` and `docs/adr/` at repo root. See `docs/agents/domain.md`.
+
+## Code layout
+
+Code is grouped by domain (see `GLOSSARY.md`), not by file type.
+
+- `src/app/`: thin Next.js route files. They call a module and set route config.
+- `src/modules/{editorial,stats,profile,utilities}/`: one folder per domain.
+- `src/shared/`: layout, UI, theme state and helpers used across domains. It never imports from `modules`.
+- `src/content/`: the site's text and data.
+
+Outside a module, import only its `index.ts` (client-safe) or `server.ts` (server only).
+
+Tests sit next to the code as `*.test.ts` and run with `pnpm run test`. A file that a test imports at runtime uses relative imports with the `.ts` extension.

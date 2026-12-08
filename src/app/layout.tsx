@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { preload } from "react-dom";
-import siteConfig from "@content/siteConfig";
+import siteConfig from "@/content/siteConfig";
 import Providers from "./providers";
-import "@styles/globals.css";
+import "@/styles/globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

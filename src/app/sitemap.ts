@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import siteConfig from "@content/siteConfig";
-import { listEntries } from "@lib/content";
+import siteConfig from "@/content/siteConfig";
+import { getSitemapEntries } from "@/modules/editorial/server";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
@@ -11,8 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/stats",
     "/utilities",
     "/privacy",
-    ...listEntries("blog").map((post) => post.href),
-    ...listEntries("project").map((project) => project.href),
+    ...getSitemapEntries(),
   ];
 
   return routes.map((route) => ({ url: `${siteConfig.url}${route}` }));

@@ -1,4 +1,4 @@
-import { Utilities } from "@lib/types";
+import { Utilities } from "@/shared/libs/types";
 import {
   SiArchlinux,
   SiAnthropic,

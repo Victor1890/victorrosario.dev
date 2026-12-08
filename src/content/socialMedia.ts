@@ -1,4 +1,4 @@
-import { SocialPlatform } from "@lib/types";
+import { SocialPlatform } from "@/shared/libs/types";
 import { BsGithub, BsLinkedin } from "react-icons/bs";
 import { HiMail } from "react-icons/hi";
 import siteConfig, { SocialIconKey } from "./siteConfig";
