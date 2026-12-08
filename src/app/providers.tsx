@@ -1,7 +1,7 @@
 "use client";
 
-import Layout from "@layout/Layout";
-import { DarkModeProvider } from "@context/darkModeContext";
+import Layout from "@/shared/components/Layout";
+import { DarkModeProvider } from "@/shared/context/darkModeContext";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (

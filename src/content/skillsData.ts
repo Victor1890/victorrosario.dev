@@ -1,4 +1,4 @@
-import { SkillType } from "@lib/types";
+import { SkillType } from "@/shared/libs/types";
 import {
   SiArchlinux,
   SiAstro,

@@ -1,4 +1,4 @@
-import { PageMeta } from "@lib/types";
+import { PageMeta } from "@/shared/libs/types";
 import siteConfig from "./siteConfig";
 
 const image = `${siteConfig.url}/images/og-image.jpg`;
