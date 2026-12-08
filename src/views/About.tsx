@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import PageHeader from "@components/PageHeader";
 import { education, experiences } from "@content/experience";
-import { FrontMatter } from "@lib/types";
+import type { Page } from "@lib/content";
 
 const containerVariants = {
   hidden: {},
@@ -24,7 +24,7 @@ export default function About({
   about,
   children,
 }: {
-  about: FrontMatter;
+  about: Page;
   children: React.ReactNode;
 }) {
   return (

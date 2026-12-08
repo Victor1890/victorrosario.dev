@@ -3,7 +3,7 @@ import { MdOutlineLink } from "react-icons/md";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { FrontMatter } from "@lib/types";
+import type { Project as ProjectEntry } from "@lib/content";
 
 const itemVariants = {
   hidden: { opacity: 0, y: 16 },
@@ -18,7 +18,7 @@ export default function Project({
   project,
   featured = false,
 }: {
-  project: FrontMatter;
+  project: ProjectEntry;
   featured?: boolean;
 }) {
   return (
@@ -66,7 +66,7 @@ export default function Project({
               featured ? "text-xl sm:text-2xl" : "text-sm"
             }`}
           >
-            <Link href={`/projects/${project.slug}`} className="hover:underline">
+            <Link href={project.href} className="hover:underline">
               {project.title}
             </Link>
           </h2>
@@ -98,7 +98,7 @@ export default function Project({
         {/* Links */}
         <div className="flex items-center gap-4 pt-2 border-t border-gray-100 dark:border-neutral-700 mt-auto">
           <Link
-            href={`/projects/${project.slug}`}
+            href={project.href}
             className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-500 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors"
           >
             Details

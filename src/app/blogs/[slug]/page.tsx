@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Markdown from "@components/Markdown";
 import siteConfig from "@content/siteConfig";
-import { getPost, getSlugs } from "@lib/content";
+import { getEntry, listEntries } from "@lib/content";
 import { buildMetadata } from "@lib/metadata";
 import BlogPost from "@views/BlogPost";
 
@@ -10,13 +9,13 @@ type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 
 export const generateStaticParams = () =>
-  getSlugs("blogs").map((slug) => ({ slug }));
+  listEntries("blog").map(({ slug }) => ({ slug }));
 
 export async function generateMetadata({
   params,
 }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPost("blogs", slug);
+  const post = getEntry("blog", slug);
 
   return buildMetadata(
     {
@@ -25,16 +24,16 @@ export async function generateMetadata({
       image: post.image,
       keywords: post.keywords,
     },
-    `/blogs/${slug}`,
+    post.href,
   );
 }
 
 export default async function Page({ params }: Props) {
-  const { content, ...post } = getPost("blogs", (await params).slug);
+  const { body, ...post } = getEntry("blog", (await params).slug);
 
   return (
     <BlogPost post={post}>
-      <Markdown source={content} />
+      {body}
     </BlogPost>
   );
 }

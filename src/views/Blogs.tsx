@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { BiRss } from "react-icons/bi";
 import Blog from "@components/Blog";
-import { FrontMatter } from "@lib/types";
+import type { Post } from "@lib/content";
 import { CgSearch } from "react-icons/cg";
 import Link from "next/link";
 import PageHeader from "@components/PageHeader";
@@ -16,7 +16,7 @@ const containerVariants = {
   visible: { transition: { staggerChildren: 0.04 } },
 };
 
-export default function Blogs({ blogs }: { blogs: FrontMatter[] }) {
+export default function Blogs({ blogs }: { blogs: Post[] }) {
   const [filteredBlogs, setFilteredBlogs] = useState([...blogs]);
   const [query, setQuery] = useState("");
   const searchRef = useRef<HTMLInputElement>(null!);
@@ -24,7 +24,7 @@ export default function Blogs({ blogs }: { blogs: FrontMatter[] }) {
   const handleSearch = debounce((value: string) => {
     setQuery(value);
     setFilteredBlogs(
-      blogs.filter((post: FrontMatter) =>
+      blogs.filter((post: Post) =>
         post.title.toLowerCase().includes(value.trim().toLowerCase()),
       ),
     );

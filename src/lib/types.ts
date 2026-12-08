@@ -1,6 +1,5 @@
 import { IconType } from "react-icons/lib";
 import React from "react";
-import { ReadTimeResults } from "reading-time";
 import { Variants } from "framer-motion";
 
 /* Custom Animated Components types */
@@ -39,31 +38,6 @@ export type Utilities = {
   description: string;
   lastUpdate: string;
   data: UtilityType[];
-};
-
-export type FrontMatter = {
-  slug: string;
-  readingTime: ReadTimeResults;
-  excerpt: string;
-  title: string;
-  date: string;
-  keywords: string;
-  image: string;
-  order?: number;
-  tools?: string[];
-  githubURL?: string;
-  previewURL?: string;
-};
-
-export type Post = FrontMatter & {
-  content?: string;
-  tableOfContents: TableOfContents[];
-};
-
-export type TableOfContents = {
-  level: number;
-  id: string;
-  heading: string;
 };
 
 export type GithubRepo = {

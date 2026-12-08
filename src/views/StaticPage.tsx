@@ -1,13 +1,13 @@
 "use client";
 
 import PageHeader from "@components/PageHeader";
-import { FrontMatter } from "@lib/types";
+import type { Page } from "@lib/content";
 
 export default function StaticPage({
   page,
   children,
 }: {
-  page: FrontMatter;
+  page: Page;
   children: React.ReactNode;
 }) {
   return (

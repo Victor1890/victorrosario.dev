@@ -1,4 +1,4 @@
-import { Post } from "@lib/types";
+import type { Entry } from "@lib/content";
 import siteConfig from "@content/siteConfig";
 import { FiPrinter } from "react-icons/fi";
 import Image from "next/image";
@@ -12,13 +12,13 @@ export default function BlogLayout({
   post,
   children,
 }: {
-  post: Post;
+  post: Omit<Entry<"blog">, "body">;
   children: React.ReactNode;
 }) {
   return (
     <div className="relative mt-[44px] md:mt-[60px]">
       <ScrollProgressBar />
-      <TableOfContents tableOfContents={post.tableOfContents} />
+      <TableOfContents headings={post.headings} />
 
       {/* Page wrapper */}
       <div className="max-w-3xl mx-auto px-5 sm:px-8 xl:px-0 pb-20">
