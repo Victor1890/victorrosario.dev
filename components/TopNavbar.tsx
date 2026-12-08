@@ -77,17 +77,6 @@ export default function TopNavbar() {
             className="flex items-center gap-2.5 flex-shrink-0"
           >
             <Logo className="w-7 h-7 text-black dark:text-white" />
-            <motion.span
-              initial="hidden"
-              animate={control}
-              variants={{
-                hidden: { opacity: 0, x: -6 },
-                visible: { opacity: 1, x: 0, transition: { duration: 0.2 } },
-              }}
-              className="font-sarina text-gray-900 dark:text-white text-sm hidden sm:inline"
-            >
-              Victor Rosario
-            </motion.span>
           </Link>
 
           {/* Desktop nav */}
