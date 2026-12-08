@@ -7,7 +7,6 @@ import {
   FiArrowRight,
   FiGithub,
   FiLinkedin,
-  FiTwitter,
 } from "react-icons/fi";
 import { opacityVariant, popUp } from "@content/FramerMotionVariants";
 import { featuredSocialLinks } from "@content/siteConfig";
@@ -16,7 +15,6 @@ import siteConfig from "@content/siteConfig";
 const socialIconMap = {
   github: FiGithub,
   linkedin: FiLinkedin,
-  twitter: FiTwitter,
 };
 
 export default function HeroSection() {
@@ -45,13 +43,13 @@ export default function HeroSection() {
       {/* ── Bottom fade ── */}
       <div className="absolute bottom-0 inset-x-0 h-56 bg-gradient-to-t from-white dark:from-darkPrimary to-transparent pointer-events-none" />
 
-      {/* ── JS initials — gradient emboss ── */}
+      {/* ── Initials — gradient emboss ── */}
       <div
         className="absolute -right-4 top-1/2 -translate-y-1/2 font-black select-none pointer-events-none leading-none tracking-tighter bg-gradient-to-b from-gray-200 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
         style={{ fontSize: "clamp(8rem, 24vw, 22rem)" }}
         aria-hidden="true"
       >
-        JS
+        {siteConfig.person.initials}
       </div>
 
       <div className="relative max-w-7xl mx-auto w-full z-10">
@@ -99,11 +97,11 @@ export default function HeroSection() {
                 style={{ fontSize: "clamp(3.2rem, 9vw, 6.5rem)" }}
               >
                 <span className="text-neutral-700 dark:text-gray-200">
-                  Jatin
+                  {siteConfig.person.firstName}
                 </span>
                 <br />
                 <span className="font-sarina font-normal text-gray-900 dark:text-white">
-                  Sharma
+                  {siteConfig.person.lastName}
                 </span>
               </motion.h1>
             </div>
@@ -115,15 +113,7 @@ export default function HeroSection() {
             >
               <div className="h-px w-8 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
               <p className="text-xs font-mono uppercase tracking-widest text-gray-500 dark:text-gray-500 whitespace-nowrap">
-                {hero.rolePrefix}{" "}
-                <Link
-                  href={hero.companyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-neutral-700 dark:text-gray-200 font-semibold hover:underline underline-offset-4 decoration-gray-400 dark:decoration-gray-600"
-                >
-                  {hero.companyName}
-                </Link>
+                {hero.roleLine}
               </p>
               <div className="h-px flex-1 bg-gray-200 dark:bg-neutral-700 hidden sm:block" />
             </motion.div>
@@ -133,7 +123,7 @@ export default function HeroSection() {
               variants={opacityVariant}
               className="text-base sm:text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-lg mx-auto lg:mx-0 border-l-2 border-gray-300 dark:border-gray-700 pl-5 py-1"
             >
-              {hero.roleSuffix.replace(/^\.\s*/, "")}
+              {hero.tagline}
             </motion.p>
 
             {/* CTAs */}
@@ -247,10 +237,10 @@ export default function HeroSection() {
                 className="absolute -right-5 sm:-right-10 bottom-10 bg-white dark:bg-darkSecondary border border-gray-200 dark:border-gray-700 border-t-[3px] border-t-neutral-700 dark:border-t-gray-200 rounded-2xl px-4 py-3.5 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.18)] dark:shadow-[0_12px_40px_-8px_rgba(0,0,0,0.6)] flex flex-col items-center min-w-[76px]"
               >
                 <span className="text-3xl font-black text-gray-900 dark:text-white leading-none">
-                  100+
+                  {hero.projectsBadge.value}
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.14em] text-gray-700 dark:text-gray-300 mt-1.5 font-bold">
-                  Articles
+                  {hero.projectsBadge.title}
                 </span>
               </motion.div>
             </div>

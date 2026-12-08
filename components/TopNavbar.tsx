@@ -86,7 +86,7 @@ export default function TopNavbar() {
               }}
               className="font-sarina text-gray-900 dark:text-white text-sm hidden sm:inline"
             >
-              Jatin Sharma
+              Victor Rosario
             </motion.span>
           </Link>
 
@@ -97,7 +97,7 @@ export default function TopNavbar() {
             variants={FadeContainer}
             className="hidden sm:flex items-center gap-1"
           >
-            {navigationRoutes.slice(0, 8).map((link, i) => (
+            {navigationRoutes.slice(0, 6).map((link, i) => (
               <NavItem key={i} href={`/${link}`} text={link} />
             ))}
           </motion.nav>
@@ -233,7 +233,7 @@ const MobileMenu = ({
           initial="hidden"
           animate="visible"
         >
-          {links.slice(0, 8).map((link, index) => {
+          {links.slice(0, 6).map((link, index) => {
             const href =
               link.toLowerCase() === "home" ? "/" : `/${link.toLowerCase()}`;
             const label = link === "rss" ? "RSS" : link;

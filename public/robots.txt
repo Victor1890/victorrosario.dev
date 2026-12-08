@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://j471n.in/sitemap.xml
+Sitemap: https://www.victorrosario.dev/sitemap.xml

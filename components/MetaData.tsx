@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
-
 import { NextSeo } from "next-seo";
+import siteConfig from "@content/siteConfig";
 import useWindowLocation from "@hooks/useWindowLocation";
 
 type Props = {
@@ -11,10 +10,6 @@ type Props = {
   suffix?: string;
 };
 
-const getFaviconPath = (isDarkMode: boolean = true): string => {
-  return `/favicon-${isDarkMode ? "dark" : "light"}.ico`;
-};
-
 export default function MetaData({
   title,
   description,
@@ -23,29 +18,17 @@ export default function MetaData({
   suffix,
 }: Props) {
   const { currentURL } = useWindowLocation();
-  const [faviconHref, setFaviconHref] = useState("/favicon-dark.ico");
-
-  useEffect(() => {
-    // Get current color scheme.
-    const matcher = window.matchMedia("(prefers-color-scheme: dark)");
-    // Set favicon initially.
-    setFaviconHref(getFaviconPath(matcher.matches));
-    // Change favicon if the color scheme changes.
-    matcher.onchange = () => setFaviconHref(getFaviconPath(matcher.matches));
-  }, [faviconHref]);
-
   return (
     <NextSeo
       title={title + (suffix ? ` - ${suffix}` : "")}
       description={
-        description ||
-        "Jatin Sharma - Engineering Manager & Full-Stack Developer"
+        description || siteConfig.description
       }
       canonical={currentURL}
       additionalMetaTags={[
         {
           name: "author",
-          content: "Jatin Sharma",
+          content: siteConfig.person.name,
         },
         {
           name: "robots",
@@ -56,52 +39,29 @@ export default function MetaData({
           name: "theme-color",
           content: "#000000",
         },
-        ...(keywords
-          ? [
-              {
-                name: "keywords",
-                content: `${keywords}, Jatin Sharma, jatin sharma developer, j471n`,
-              },
-            ]
-          : [
-              {
-                name: "keywords",
-                content:
-                  "Jatin Sharma, jatin sharma developer, j471n, engineering manager, full-stack developer india",
-              },
-            ]),
+        {
+          name: "keywords",
+          content: [keywords, siteConfig.person.name].filter(Boolean).join(", "),
+        },
       ]}
       additionalLinkTags={[
-        {
-          rel: "icon",
-          href: faviconHref,
-        },
-        {
-          rel: "manifest",
-          href: "/manifest.json",
-        },
-        {
-          rel: "apple-touch-icon",
-          href: "/icons/icon-192x192.png",
-          sizes: "192x192",
-        },
+        { rel: "icon", href: "/favicon.ico" },
+        { rel: "apple-touch-icon", href: "/images/og-logo.png" },
       ]}
       openGraph={{
         type: "website",
         url: currentURL,
         title: title + (suffix ? ` - ${suffix}` : ""),
         description:
-          description ||
-          "Jatin Sharma - Engineering Manager & Full-Stack Developer",
+          description || siteConfig.description,
         profile: {
-          firstName: "Jatin",
-          lastName: "Sharma",
-          gender: "Male",
-          username: "j471n",
+          firstName: siteConfig.person.firstName,
+          lastName: siteConfig.person.lastName,
+          username: siteConfig.githubUser,
         },
         article: {
           tags: keywords?.split(","),
-          authors: ["https://linkedin.com/in/j471n"],
+          authors: ["https://www.linkedin.com/in/victor-rosario-dev"],
         },
         images: [
           {
@@ -112,13 +72,9 @@ export default function MetaData({
             type: "image/jpeg",
           },
         ],
-        siteName: "Jatin Sharma",
+        siteName: siteConfig.person.name,
       }}
-      twitter={{
-        handle: "@j471n_",
-        site: "@j471n_",
-        cardType: "summary_large_image",
-      }}
+      twitter={{ cardType: "summary_large_image" }}
     />
   );
 }

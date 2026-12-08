@@ -5,9 +5,9 @@ import siteConfig from "@content/siteConfig";
 
 const infoRows = [
   { label: "Response Time", value: "< 24 hours" },
-  { label: "Timezone", value: "IST · UTC +5:30" },
+  { label: "Timezone", value: "AST · UTC -4:00" },
   { label: "Preferred", value: "Email / LinkedIn" },
-  { label: "Work Type", value: "Remote / Contract" },
+  { label: "Work Type", value: "Freelance / Full-time" },
 ];
 
 export default function Contact() {
@@ -22,7 +22,7 @@ export default function Contact() {
           style={{ fontSize: "clamp(5rem, 16vw, 13rem)" }}
           aria-hidden="true"
         >
-          05
+          04
         </div>
 
         {/* ── Header ── */}

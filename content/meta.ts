@@ -1,92 +1,50 @@
 import { PageMeta } from "@lib/types";
+import siteConfig from "./siteConfig";
+
+const image = `${siteConfig.url}/images/og-image.jpg`;
 
 const pageMeta: PageMeta = {
   home: {
-    title: "Jatin Sharma - Engineering Manager & Full-Stack Developer",
-    description:
-      "Jatin Sharma is an Engineering Manager at KonnectNXT and a Full-Stack Developer from India specialising in React.js, Next.js, and building scalable web applications. Explore my projects, blog posts, and open-source work.",
-    image: "https://imgur.com/KeJgIVl.png",
-    keywords:
-      "Jatin Sharma, Jatin Sharma developer, Jatin Sharma engineering manager, jatin sharma react developer, jatin sharma nextjs, jatin sharma konnectnxt, j471n, portfolio jatin sharma, full-stack developer india, react developer india, engineering manager india",
+    title: "Victor Rosario - Senior Software Engineer",
+    description: siteConfig.description,
+    image,
+    keywords: "portfolio, full-stack developer, react, node.js, typescript, Dominican Republic",
   },
-
+  about: {
+    title: "About",
+    description: "Biography, experience and education of Victor Rosario.",
+    image,
+    keywords: "about, experience, education",
+  },
   stats: {
     title: "Statistics",
-    description:
-      "These are my personal statistics about me. It includes My Blogs and github Stats and top music stats.",
-    image: "https://imgur.com/9scFfW5.png",
-    keywords: "stats, Statistics",
+    description: "My GitHub activity and writing statistics.",
+    image,
+    keywords: "stats, github",
   },
   utilities: {
     title: "Utilities",
-    description:
-      "In case you are wondering What tech I use, Here's the list of what tech I'm currently using for coding on the daily basis. This list is always changing.",
-    image: "https://imgur.com/MpfymCd.png",
-    keywords: "Utilities, what i use?, utils, setup, uses,",
+    description: "The tools and services I use to build software.",
+    image,
+    keywords: "uses, tools, setup",
   },
   blogs: {
-    title: "Blogs",
-    description:
-      "I've been writing online since 2021, mostly about web development and tech careers. In total, I've written more than 50 articles till now.",
-    image: "https://imgur.com/nbNLLZk.png",
-    keywords: "j471n blog, blog, webdev, react",
-  },
-
-  bookmark: {
-    title: "Bookmarked Blogs",
-    description: "Bookmarked Blogs of Jatin Sharma's blogs by you",
-    image: "https://imgur.com/5XkrVPq.png",
-    keywords: "bookmark, blogs, ",
-  },
-  certificates: {
-    title: "Certificates",
-    description:
-      "I've participated in many contests, courses and test and get certified in many skills. You can find the certificates below.",
-    image: "https://imgur.com/J0q1OdT.png",
-    keywords: "Certificates, verified",
+    title: "Blog",
+    description: "Notes on engineering, performance and things I'm building.",
+    image,
+    keywords: "blog, node.js, react, performance",
   },
   projects: {
     title: "Projects",
-    description:
-      "I've been making various types of projects some of them were basics and some of them were complicated.",
-    image: "https://imgur.com/XJqiuNK.png",
-    keywords: "projects, work, side project,",
-  },
-  about: {
-    title: "About Jatin Sharma",
-    description:
-      "Jatin Sharma is an Engineering Manager at KonnectNXT and a Full-Stack Developer from India who loves to design and code. Specialising in React.js, Next.js, and modern web technologies to build world-class digital experiences.",
-    image: "https://imgur.com/b0HRaPv.png",
-    keywords:
-      "about jatin sharma, jatin sharma developer, jatin sharma engineering manager, jatin sharma india, j471n",
+    description: "Government platforms, open source contributions and web applications I have built.",
+    image,
+    keywords: "projects, open source",
   },
   privacy: {
     title: "Privacy Policy",
-    description:
-      "Privacy is an important factor for everyone. Following is the privacy policies of j471n.in",
-    image: "https://imgur.com/ghlRutT.png",
-    keywords: "Privacy, Privacy Policies, ",
-  },
-  snippets: {
-    title: "Code Snippets",
-    description:
-      "These are a collection of code snippets I've used in the past and saved. These could be useful to you as well.",
-    image: "https://imgur.com/KeJgIVl.png",
-    keywords: "Code, Code Snippets, Snippets",
-  },
-  books: {
-    title: "Books",
-    description:
-      "Books I've read, am currently reading, or want to read. My personal bookshelf tracked on Hardcover.",
-    image: "https://imgur.com/KeJgIVl.png",
-    keywords: "books, reading, bookshelf, hardcover",
-  },
-  epigraphs: {
-    title: "Epigraphs",
-    description:
-      "A personal collection of quotes, passages, and stanzas from books, movies, people, and more that left a mark on me.",
-    image: "https://imgur.com/KeJgIVl.png",
-    keywords: "quotes, epigraphs, passages, stanzas, books, movies",
+    description: "How this website handles your data.",
+    image,
+    keywords: "privacy",
   },
 };
 

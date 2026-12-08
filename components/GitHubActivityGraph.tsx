@@ -71,6 +71,9 @@ export default function GitHubActivityGraph() {
     fetcher,
   );
 
+  // The API answers with an error when no GitHub token is configured.
+  if (githubActivity?.error) return null;
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
       <div className="max-w-full">

@@ -3,22 +3,21 @@ import React, { useEffect, useRef, useState } from "react";
 
 import { BiRss } from "react-icons/bi";
 import Blog from "@components/Blog";
-import { BlogPost } from "@lib/interface/sanity";
+import { FrontMatter } from "@lib/types";
 import { CgSearch } from "react-icons/cg";
 import Link from "next/link";
 import Metadata from "@components/MetaData";
 import PageHeader from "@components/PageHeader";
 import { debounce } from "@utils/functions";
-import { getAllPostsMeta } from "@lib/sanityContent";
+import { getAllMeta } from "@lib/content";
 import pageMeta from "@content/meta";
-import { TIME_IN_SECONDS } from "@utils/utils";
 
 const containerVariants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.04 } },
 };
 
-export default function Blogs({ blogs }: { blogs: BlogPost[] }) {
+export default function Blogs({ blogs }: { blogs: FrontMatter[] }) {
   const [filteredBlogs, setFilteredBlogs] = useState([...blogs]);
   const [query, setQuery] = useState("");
   const searchRef = useRef<HTMLInputElement>(null!);
@@ -26,7 +25,7 @@ export default function Blogs({ blogs }: { blogs: BlogPost[] }) {
   const handleSearch = debounce((value: string) => {
     setQuery(value);
     setFilteredBlogs(
-      blogs.filter((post: BlogPost) =>
+      blogs.filter((post: FrontMatter) =>
         post.title.toLowerCase().includes(value.trim().toLowerCase()),
       ),
     );
@@ -56,7 +55,7 @@ export default function Blogs({ blogs }: { blogs: BlogPost[] }) {
         watermark="blog"
         eyebrow="Writing — 001"
         title="Blog"
-        description={`Writing about web development and tech since 2021. ${blogs.length} articles published.`}
+        description={`Notes on engineering, performance and things I'm building. ${blogs.length} articles published.`}
         className="pb-24"
       >
         {/* Search bar */}
@@ -99,7 +98,7 @@ export default function Blogs({ blogs }: { blogs: BlogPost[] }) {
               className="border border-gray-200 dark:border-neutral-700"
             >
               {filteredBlogs.map((blog, index) => (
-                <Blog key={blog.slug.current} blog={blog} index={index} />
+                <Blog key={blog.slug} blog={blog} index={index} />
               ))}
             </motion.div>
           ) : (
@@ -120,9 +119,5 @@ export default function Blogs({ blogs }: { blogs: BlogPost[] }) {
 }
 
 export async function getStaticProps() {
-  const results = await getAllPostsMeta();
-  return {
-    props: { blogs: results },
-    revalidate: TIME_IN_SECONDS.TEN_MINUTES,
-  };
+  return { props: { blogs: getAllMeta("blogs") } };
 }

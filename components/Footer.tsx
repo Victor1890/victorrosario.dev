@@ -1,14 +1,9 @@
 import Link from "next/link";
-import Image from "next/image";
 import socialMedia from "@content/socialMedia";
 import siteConfig from "@content/siteConfig";
 import { navigationRoutes } from "../utils/utils";
 import { motion } from "framer-motion";
-import { SiSpotify } from "react-icons/si";
-import useSWR from "swr";
-import fetcher from "../lib/fetcher";
 import { HiOutlineQrcode } from "react-icons/hi";
-import { Song } from "@lib/types";
 
 export default function Footer({
   setShowQR,
@@ -17,17 +12,14 @@ export default function Footer({
   setShowQR: (value: boolean) => void;
   showQR: boolean;
 }) {
-  const { data: currentSong } = useSWR("/api/now-playing", fetcher);
-  const { data: visitors } = useSWR("/api/ga", fetcher);
-
-  const navLinks = navigationRoutes.slice(0, 5);
-  const moreLinks = navigationRoutes.slice(5);
+  const navLinks = navigationRoutes.slice(0, 6);
+  const moreLinks = navigationRoutes.slice(6);
 
   return (
     <footer className="w-screen font-inter print:hidden border-t border-gray-200 dark:border-neutral-700 mt-20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16">
-        {/* ── Top: Brand + Now Playing ── */}
-        <div className="grid lg:grid-cols-2 gap-10 mb-10">
+        {/* ── Top: Brand ── */}
+        <div className="mb-10">
           {/* Brand */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -40,40 +32,8 @@ export default function Footer({
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-6 leading-relaxed max-w-xs">
               {siteConfig.footer.description}
             </p>
-            {/* Visitor stat */}
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-500 dark:text-gray-500">
-                Visitors
-              </span>
-              <div className="h-px w-6 bg-gray-200 dark:bg-neutral-700" />
-              <div className="flex items-center gap-2">
-                <span className="relative flex h-2 w-2 flex-shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                </span>
-                <span className="text-sm font-semibold text-gray-900 dark:text-white font-mono">
-                  {visitors?.totalVisitors ?? "—"}
-                </span>
-              </div>
-            </div>
           </motion.div>
 
-          {/* Now Playing */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-          >
-            <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-500 dark:text-gray-500 mb-4 block">
-              Now Playing
-            </span>
-            {currentSong?.isPlaying ? (
-              <WhenPlaying song={currentSong} />
-            ) : (
-              <NotPlaying />
-            )}
-          </motion.div>
         </div>
 
         {/* ── Divider ── */}
@@ -95,7 +55,7 @@ export default function Footer({
               {navLinks.map((text, i) => (
                 <FooterLink
                   key={i}
-                  href={`/${text}`}
+                  href={text === "home" ? "/" : `/${text}`}
                   text={text}
                   isExternal={false}
                 />
@@ -118,7 +78,7 @@ export default function Footer({
                 <FooterLink
                   key={i}
                   href={`/${route}`}
-                  text={route === "rss" ? "RSS" : route}
+                  text={route === "rss" || route === "cv" ? route.toUpperCase() : route}
                   isExternal={false}
                 />
               ))}
@@ -158,7 +118,7 @@ export default function Footer({
         >
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400">
-              © {new Date().getFullYear()} Jatin Sharma
+              © {new Date().getFullYear()} {siteConfig.person.name}
             </span>
             <span className="text-gray-300 dark:text-gray-700 text-xs hidden sm:inline">
               ·
@@ -227,68 +187,6 @@ function FooterLink({
       <span className="opacity-0 group-hover:opacity-100 transition-opacity text-xs">
         {isExternal ? "↗" : "→"}
       </span>
-    </Link>
-  );
-}
-
-function NotPlaying() {
-  return (
-    <div className="flex items-center gap-3 py-1">
-      <SiSpotify className="w-5 h-5 text-gray-400 dark:text-gray-600 flex-shrink-0" />
-      <div>
-        <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
-          Not Playing
-        </p>
-        <p className="text-xs font-mono text-gray-500 dark:text-gray-500">
-          Spotify
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function WhenPlaying({ song }: { song: Song }) {
-  return (
-    <Link
-      href={song.songUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group flex items-center gap-4 py-1"
-    >
-      <div className="relative flex-shrink-0">
-        <Image
-          alt={song.title}
-          src={song.albumImageUrl}
-          width={40}
-          height={40}
-          quality={50}
-          className="rounded-sm grayscale group-hover:grayscale-0 transition-all duration-500"
-        />
-      </div>
-      <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold text-gray-900 dark:text-white truncate group-hover:underline underline-offset-2 decoration-gray-400">
-          {song.title}
-        </p>
-        <p className="text-xs text-gray-500 dark:text-gray-400 font-mono truncate mt-0.5">
-          {song.artist}
-        </p>
-      </div>
-      {/* Equaliser bars */}
-      <div className="flex items-end gap-0.5 flex-shrink-0 h-5">
-        {[3, 4, 2, 5].map((h, i) => (
-          <motion.span
-            key={i}
-            animate={{ height: [`${h * 3}px`, `${h * 4.5}px`, `${h * 3}px`] }}
-            transition={{
-              duration: 0.8,
-              repeat: Infinity,
-              delay: i * 0.15,
-              ease: "easeInOut",
-            }}
-            className="w-0.5 bg-emerald-500 rounded-full inline-block"
-          />
-        ))}
-      </div>
     </Link>
   );
 }

@@ -1,20 +1,16 @@
-// import { SpotifyArtist, SpotifyTrack } from "@lib/types";
-
-// import Artist from "@components/Stats/Artist";
 import GitHubActivityGraph from "@components/GitHubActivityGraph";
 import GitHubCalendar from "react-github-calendar";
 import MetaData from "@components/MetaData";
-import MonkeyTypeStats from "@components/Stats/MonkeyTypeStats";
 import PageHeader from "@components/PageHeader";
 import React from "react";
 import StatsCard from "@components/Stats/StatsCard";
-console.log("Stats page rendered");
-// import Track from "@components/Stats/Track";
 import fetcher from "@lib/fetcher";
 import pageMeta from "@content/meta";
 import { motion } from "framer-motion";
 import { useDarkMode } from "@context/darkModeContext";
 import useSWR from "swr";
+import siteConfig from "@content/siteConfig";
+import { getAllMeta } from "@lib/content";
 
 type Stats = {
   title: string;
@@ -73,20 +69,19 @@ function SectionHeading({
   );
 }
 
-export default function Stats() {
+export default function Stats({
+  writing,
+}: {
+  writing: { posts: number; words: number; minutes: number };
+}) {
   const { isDarkMode } = useDarkMode();
 
-  // const { data: topTracks } = useSWR("/api/stats/tracks", fetcher);
-  // const { data: artists } = useSWR("/api/stats/artists", fetcher);
-  const { data: devto } = useSWR("/api/stats/devto", fetcher);
   const { data: github } = useSWR("/api/stats/github", fetcher);
 
-  const devtoStats: Stats[] = [
-    { title: "Total Posts", value: devto?.posts.toLocaleString() },
-    { title: "Followers", value: devto?.followers.toLocaleString() },
-    { title: "Reactions", value: devto?.likes.toLocaleString() },
-    { title: "Views", value: devto?.views.toLocaleString() },
-    { title: "Comments", value: devto?.comments.toLocaleString() },
+  const writingStats: Stats[] = [
+    { title: "Total Posts", value: writing.posts.toLocaleString("en-US") },
+    { title: "Words", value: writing.words.toLocaleString("en-US") },
+    { title: "Reading Minutes", value: writing.minutes.toLocaleString("en-US") },
   ];
 
   const githubStats: Stats[] = [
@@ -110,26 +105,26 @@ export default function Stats() {
         watermark="stats"
         eyebrow="Dashboard — 001"
         title="Statistics"
-        description="Personal stats about my Dev.to blogs, GitHub activity, and typing performance."
+        description="Stats about my writing and GitHub activity."
         className="pb-24"
       >
         {/* ═══════════════════════════════════════════ */}
-        {/* Dev.to Section                              */}
+        {/* Writing Section                             */}
         {/* ═══════════════════════════════════════════ */}
         <div className="mb-20">
           <SectionHeading
-            eyebrow="Dev.to"
+            eyebrow="Writing"
             title="Blog Statistics"
-            description="Writing metrics from my Dev.to blog including posts, followers, reactions, views, and comments."
+            description="Articles published on this site."
           />
           <motion.div
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
-            className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-px bg-gray-200 dark:bg-darkSecondary border border-gray-200 dark:border-darkSecondary"
+            className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-3 gap-px bg-gray-200 dark:bg-darkSecondary border border-gray-200 dark:border-darkSecondary"
           >
-            {devtoStats.map((stat, index) => (
+            {writingStats.map((stat, index) => (
               <StatsCard key={index} title={stat.title} value={stat.value} />
             ))}
           </motion.div>
@@ -160,7 +155,7 @@ export default function Stats() {
           <div className="mb-12">
             <div className="overflow-x-auto text-black dark:text-white">
               <GitHubCalendar
-                username="j471n"
+                username={siteConfig.githubUser}
                 colorScheme={isDarkMode ? "dark" : "light"}
               />
             </div>
@@ -169,139 +164,22 @@ export default function Stats() {
           {/* GitHub charts — 2 col grid */}
           <GitHubActivityGraph />
         </div>
-
-        {/* ═══════════════════════════════════════════ */}
-        {/* MonkeyType Section                          */}
-        {/* ═══════════════════════════════════════════ */}
-        <MonkeyTypeStats />
-
-        {/* ── Top Tracks ── */}
-        {/* <div className="mb-16">
-          <SectionHeading
-            eyebrow="Spotify"
-            title="Top Streamed Songs"
-            description={
-              <>
-                {topTracks ? (
-                  <>
-                    <span className="font-semibold text-gray-900 dark:text-white">
-                      {topTracks?.[0]?.title}
-                    </span>
-                    {" is my most streamed track in the last 4 weeks."}
-                  </>
-                ) : (
-                  "My top tracks on Spotify, updated daily."
-                )}
-              </>
-            }
-          />
-          <div className="flex flex-col border border-gray-200 dark:border-neutral-700">
-            {topTracks ? (
-              topTracks.map((track: SpotifyTrack, index: number) => (
-                <Track
-                  key={index}
-                  id={index}
-                  url={track.url}
-                  title={track.title}
-                  coverImage={track.coverImage.url}
-                  artist={track.artist}
-                />
-              ))
-            ) : (
-              <LoadingSongs />
-            )}
-          </div>
-        </div> */}
-
-        {/* ── Top Artists ── */}
-        {/* <div className="mb-4">
-          <SectionHeading
-            eyebrow="Spotify"
-            title="Top Artists"
-            description={
-              <>
-                {artists ? (
-                  <>
-                    {"My most listened artist is "}
-                    <span className="font-semibold text-gray-900 dark:text-white">
-                      {artists?.[0]?.name}
-                    </span>
-                    {" in the last 4 weeks."}
-                  </>
-                ) : (
-                  "My most listened artists on Spotify in the last 4 weeks."
-                )}
-              </>
-            }
-          />
-          <div className="flex flex-col border border-gray-200 dark:border-neutral-700">
-            {artists ? (
-              artists.length === 0 ? (
-                <p className="p-6 text-sm font-mono text-gray-500 dark:text-gray-500">
-                  Not enough data to show.
-                </p>
-              ) : (
-                artists.map((artist: SpotifyArtist, index: number) => (
-                  <Artist
-                    key={index}
-                    id={index}
-                    name={artist.name!}
-                    url={artist.url}
-                    coverImage={artist.coverImage.url}
-                    popularity={artist.popularity!}
-                  />
-                ))
-              )
-            ) : (
-              <LoadingArtists />
-            )}
-          </div>
-        </div> */}
       </PageHeader>
     </>
   );
 }
 
-// function LoadingSongs() {
-//   return (
-//     <>
-//       {Array.from({ length: 10 }, (_, i) => (
-//         <div
-//           key={i}
-//           className="flex items-center gap-4 p-4 border-b border-gray-200 dark:border-neutral-700 bg-white dark:bg-darkPrimary"
-//         >
-//           <span className="font-mono text-[10px] text-gray-400 dark:text-gray-600 w-6 text-right flex-shrink-0">
-//             {i + 1}
-//           </span>
-//           <div className="w-10 h-10 bg-gray-200 dark:bg-neutral-700 animate-pulse flex-shrink-0" />
-//           <div className="flex flex-col gap-1.5 flex-1">
-//             <div className="h-3.5 w-40 bg-gray-200 dark:bg-neutral-700 animate-pulse" />
-//             <div className="h-2.5 w-24 bg-gray-200 dark:bg-neutral-700 animate-pulse" />
-//           </div>
-//         </div>
-//       ))}
-//     </>
-//   );
-// }
-
-// function LoadingArtists() {
-//   return (
-//     <>
-//       {Array.from({ length: 5 }, (_, i) => (
-//         <div
-//           key={i}
-//           className="flex items-center gap-4 p-4 border-b border-gray-200 dark:border-neutral-700 bg-white dark:bg-darkPrimary"
-//         >
-//           <span className="font-mono text-[10px] text-gray-400 dark:text-gray-600 w-6 text-right flex-shrink-0">
-//             {i + 1}
-//           </span>
-//           <div className="w-12 h-12 rounded-full bg-gray-200 dark:bg-neutral-700 animate-pulse flex-shrink-0" />
-//           <div className="flex flex-col gap-1.5 flex-1">
-//             <div className="h-3.5 w-40 bg-gray-200 dark:bg-neutral-700 animate-pulse" />
-//             <div className="h-2.5 w-24 bg-gray-200 dark:bg-neutral-700 animate-pulse" />
-//           </div>
-//         </div>
-//       ))}
-//     </>
-//   );
-// }
+export async function getStaticProps() {
+  const posts = getAllMeta("blogs");
+  return {
+    props: {
+      writing: {
+        posts: posts.length,
+        words: posts.reduce((sum, p) => sum + p.readingTime.words, 0),
+        minutes: Math.ceil(
+          posts.reduce((sum, p) => sum + p.readingTime.minutes, 0),
+        ),
+      },
+    },
+  };
+}

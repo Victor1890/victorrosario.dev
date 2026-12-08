@@ -12,54 +12,11 @@ export type AnimatedTAGProps = {
   infinity?: boolean;
 };
 
-/* Spotify Track  */
-export type SpotifyTrack = {
-  id: number;
-  title: string;
-  url: string;
-  coverImage: {
-    url: string;
-  };
-  artist: string;
-};
-
-/* Spotify Artist  */
-export type SpotifyArtist = {
-  id: number;
-  name: string;
-  url: string;
-  coverImage: {
-    url: string;
-  };
-  popularity: number;
-};
-
-export type ProjectType = {
-  id: string;
-  name: string;
-  coverImage: string;
-  description: string;
-  githubURL: string;
-  previewURL?: string;
-  tools?: string[];
-  pinned?: boolean;
-};
-
 export type SkillType = {
   name: string;
   Icon: IconType;
   level?: number; // Proficiency level 1-100
   category?: string; // Frontend, Backend, Database, etc.
-};
-
-export type CertificateType = {
-  id: string;
-  title: string;
-  issuedDate: string;
-  orgName: string;
-  orgLogo: string;
-  url: string;
-  pinned: boolean;
 };
 
 export type SocialPlatform = {
@@ -93,11 +50,13 @@ export type FrontMatter = {
   date: string;
   keywords: string;
   image: string;
-  org?: string | null;
+  order?: number;
+  tools?: string[];
+  githubURL?: string;
+  previewURL?: string;
 };
 
-export type PostType = {
-  meta: FrontMatter;
+export type Post = FrontMatter & {
   source: MDXRemoteSerializeResult;
   tableOfContents: TableOfContents[];
 };
@@ -108,21 +67,6 @@ export type TableOfContents = {
   heading: string;
 };
 
-export type SupportMe = {
-  name: string;
-  url: string;
-  Icon: IconType;
-};
-
-export type Song = {
-  album: string;
-  artist: string;
-  albumImageUrl: string;
-  isPlaying: boolean;
-  songUrl: string;
-  title: string;
-};
-
 export type FormInput = {
   to_name: string;
   first_name: string;
@@ -130,10 +74,6 @@ export type FormInput = {
   email: string;
   subject: string;
   message: string;
-};
-
-export type SpotifyAccessToken = {
-  access_token: string;
 };
 
 export type GithubRepo = {
@@ -149,66 +89,5 @@ export type PageData = {
   keywords: string;
 };
 
-export type PageMeta = {
-  home: PageData;
-  stats: PageData;
-  utilities: PageData;
-  blogs: PageData;
-  bookmark: PageData;
-  certificates: PageData;
-  projects: PageData;
-  about: PageData;
-  privacy: PageData;
-  snippets: PageData;
-  books: PageData;
-  epigraphs: PageData;
-};
+export type PageMeta = Record<string, PageData>;
 
-export type BookStatusId = 1 | 2 | 3;
-
-export type HardcoverBook = {
-  id: number;
-  statusId: BookStatusId;
-  title: string;
-  subtitle: string | null;
-  slug: string;
-  pages: number | null;
-  releaseYear: number | null;
-  rating: number | null;
-  userRating: number | null;
-  coverUrl: string | null;
-  authors: string[];
-  updatedAt: string | null;
-  finishedAt: string | null;
-};
-
-export type HardcoverProfile = {
-  username: string;
-  name: string;
-  booksCount: number;
-  currentYearGoal: {
-    target: number;
-    progress: number;
-    metric: string;
-    state: string;
-    year: number;
-  } | null;
-};
-
-export type Snippet = {
-  slug: string;
-  title: string;
-  date: string;
-  excerpt: string;
-  image: string;
-};
-
-export type MovieType = {
-  id: number;
-  name: string;
-  image: string;
-  url: string;
-  year: number;
-  watched: boolean;
-  rating: number;
-};

@@ -1,42 +1,26 @@
-import { getAllSlugs } from "./sanityContent";
-import { globby } from "globby";
 import { writeFileSync } from "fs";
+import siteConfig from "@content/siteConfig";
+import { getSlugs } from "./content";
 
-export default async function generate() {
-  const pages = await globby([
-    "pages/*.tsx",
-    "!pages/_*.tsx",
-    "!pages/api",
-    "!pages/404.tsx",
-  ]);
+export default function generate() {
+  const routes = [
+    "",
+    "/about",
+    "/projects",
+    "/blogs",
+    "/stats",
+    "/utilities",
+    "/privacy",
+    ...getSlugs("blogs").map((slug) => `/blogs/${slug}`),
+    ...getSlugs("projects").map((slug) => `/projects/${slug}`),
+  ];
 
-  const postsSlugs = (await getAllSlugs({ type: "post" })).map(
-    (item) => `/blogs/${item}`
+  const urls = routes
+    .map((route) => `  <url><loc>${siteConfig.url}${route}</loc></url>`)
+    .join("\n");
+
+  writeFileSync(
+    "public/sitemap.xml",
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
   );
-  const snippetsSlugs = (await getAllSlugs({ type: "snippet" })).map(
-    (item) => `/snippets/${item}`
-  );
-
-  const pagesRoute = pages.map((page) => {
-    const path = page.replace("pages", "").replace(".tsx", "");
-    const route = path === "/index" ? "" : path;
-    return route;
-  });
-
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-        ${[...pagesRoute, ...postsSlugs, ...snippetsSlugs]
-          .map((route) => {
-            return `
-              <url>
-                  <loc>${`https://j471n.in${route}`}</loc>
-              </url>
-            `;
-          })
-          .join("")}
-    </urlset>
-    `;
-
-  // eslint-disable-next-line no-sync
-  writeFileSync("public/sitemap.xml", sitemap);
 }
