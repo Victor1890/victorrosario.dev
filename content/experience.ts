@@ -1,5 +1,6 @@
 export type Experience = {
   company: string;
+  logo?: string;
   position: string;
   date: string;
   location: string;
@@ -10,6 +11,7 @@ export type Experience = {
 export const experiences: Experience[] = [
   {
   "company": "National Competitiveness Council",
+  "logo": "/images/companies/cnc.jpg",
   "position": "Frontend Developer",
   "date": "Sep 2023 – Present",
   "location": "Dominican Republic",
@@ -25,6 +27,7 @@ export const experiences: Experience[] = [
 },
   {
   "company": "Media Revolution, SRL",
+  "logo": "/images/companies/media-revolution.jpg",
   "position": "Full-Stack Developer",
   "date": "Sep 2021 – Sep 2023",
   "location": "Dominican Republic",
