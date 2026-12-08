@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import siteConfig, { featuredSocialLinks } from "@content/siteConfig";
 import pageMeta from "@content/meta";
-import { getAllMeta } from "@lib/content";
+import { listEntries } from "@lib/content";
 import { buildMetadata } from "@lib/metadata";
 import Home from "@views/Home";
 
@@ -18,7 +18,7 @@ const person = {
 };
 
 export default function Page() {
-  const blogs = getAllMeta("blogs");
+  const blogs = listEntries("blog");
 
   return (
     <>

@@ -2,7 +2,7 @@
 
 import Project from "@components/Project";
 import PageHeader from "@components/PageHeader";
-import { FrontMatter } from "@lib/types";
+import type { Project as ProjectEntry } from "@lib/content";
 import { motion } from "framer-motion";
 
 const containerVariants = {
@@ -10,7 +10,7 @@ const containerVariants = {
   visible: { transition: { staggerChildren: 0.06 } },
 };
 
-export default function Projects({ projects }: { projects: FrontMatter[] }) {
+export default function Projects({ projects }: { projects: ProjectEntry[] }) {
   return (
     <>
 

@@ -1,7 +1,7 @@
 import RSS from "rss";
 import siteConfig from "@content/siteConfig";
 import pageMeta from "@content/meta";
-import { getAllMeta } from "@lib/content";
+import { listEntries } from "@lib/content";
 
 export const dynamic = "force-static";
 
@@ -17,10 +17,10 @@ export function GET() {
     copyright: `All rights reserved ${new Date().getFullYear()}, ${person.name}`,
   });
 
-  getAllMeta("blogs").forEach((post) =>
+  listEntries("blog").forEach((post) =>
     feed.item({
       title: post.title,
-      url: `${url}/blogs/${post.slug}`,
+      url: `${url}${post.href}`,
       date: post.date,
       description: post.excerpt,
     }),

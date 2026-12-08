@@ -5,24 +5,23 @@ import Link from "next/link";
 import { BsListUl } from "react-icons/bs";
 import { MdClose } from "react-icons/md";
 import { CgSearch } from "react-icons/cg";
-import { TableOfContents as TableOfContentType } from "@lib/types";
-import { stringToSlug } from "@lib/toc";
+import type { Heading } from "@lib/content";
 
 export default function TableOfContents({
-  tableOfContents,
+  headings,
 }: {
-  tableOfContents: TableOfContentType[];
+  headings: Heading[];
 }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
 
-  if (!tableOfContents.length) return null;
+  if (!headings.length) return null;
 
   const filtered = search.trim()
-    ? tableOfContents.filter((t) =>
-        t.heading.toLowerCase().includes(search.trim().toLowerCase()),
+    ? headings.filter((t) =>
+        t.text.toLowerCase().includes(search.trim().toLowerCase()),
       )
-    : tableOfContents;
+    : headings;
 
   return (
     <>
@@ -110,23 +109,23 @@ export default function TableOfContents({
               ) : (
                 filtered.map((item) => (
                   <Link
-                    key={item.id}
-                    href={`#${stringToSlug(item.id)}`}
+                    key={item.anchor}
+                    href={`#${item.anchor}`}
                     onClick={() => {
                       setOpen(false);
                       setSearch("");
                     }}
-                    style={{ paddingLeft: `${(item.level - 1) * 14 + 20}px` }}
+                    style={{ paddingLeft: `${(item.depth - 2) * 14 + 20}px` }}
                     className={`flex items-start gap-2.5 py-3 pr-6 text-sm border-l-2 transition-all group ${
-                      item.level === 1
+                      item.depth === 2
                         ? "border-transparent hover:border-gray-900 dark:hover:border-white text-gray-900 dark:text-white font-medium hover:bg-gray-50 dark:hover:bg-white/5"
                         : "border-transparent hover:border-gray-400 dark:hover:border-gray-600 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/5"
                     }`}
                   >
-                    {item.level > 1 && (
+                    {item.depth > 2 && (
                       <span className="mt-[6px] w-1 h-1 rounded-full bg-current flex-shrink-0 opacity-50 group-hover:opacity-100 transition-opacity" />
                     )}
-                    <span className="leading-snug">{item.heading}</span>
+                    <span className="leading-snug">{item.text}</span>
                   </Link>
                 ))
               )}

@@ -1,4 +1,4 @@
-import { FrontMatter } from "@lib/types";
+import type { Post } from "@lib/content";
 import siteConfig from "@content/siteConfig";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,7 +20,7 @@ export default function Blog({
   animate = false,
   index,
 }: {
-  blog: FrontMatter;
+  blog: Post;
   animate?: boolean;
   index?: number;
 }) {
@@ -36,7 +36,7 @@ export default function Blog({
       <div className="absolute left-0 inset-y-0 w-0.5 bg-gray-900 dark:bg-white origin-center scale-y-0 group-hover:scale-y-100 transition-transform duration-200 rounded-sm" />
 
       <Link
-        href={`/blogs/${blog.slug}`}
+        href={blog.href}
         className="flex items-center gap-4 sm:gap-6 py-6 pl-4 pr-2 hover:bg-gray-50/70 dark:hover:bg-gray-900/20 transition-colors duration-150 rounded-r-xl"
       >
         {/* Article index */}

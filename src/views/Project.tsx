@@ -3,13 +3,13 @@
 import Link from "next/link";
 import PageHeader from "@components/PageHeader";
 import TableOfContents from "@components/TableOfContents";
-import { Post } from "@lib/types";
+import type { Entry } from "@lib/content";
 
 export default function Project({
   project,
   children,
 }: {
-  project: Post;
+  project: Omit<Entry<"project">, "body">;
   children: React.ReactNode;
 }) {
   const links = [
@@ -19,7 +19,7 @@ export default function Project({
 
   return (
     <>
-      <TableOfContents tableOfContents={project.tableOfContents} />
+      <TableOfContents headings={project.headings} />
 
       <PageHeader
         watermark="work"

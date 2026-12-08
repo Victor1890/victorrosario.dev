@@ -46,6 +46,7 @@
     ],
     "allowJs": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "incremental": true,
     "moduleResolution": "node",
     "resolveJsonModule": true,

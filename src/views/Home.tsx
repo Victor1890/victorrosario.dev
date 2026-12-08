@@ -1,6 +1,6 @@
 "use client";
 
-import { FrontMatter } from "@lib/types";
+import type { Post } from "@lib/content";
 import BlogsSection from "@components/Home/BlogsSection";
 import Contact from "@components/Contact";
 import HeroSection from "@components/Home/HeroSection";
@@ -10,7 +10,7 @@ export default function Home({
   blogs,
   totalBlogs,
 }: {
-  blogs: FrontMatter[];
+  blogs: Post[];
   totalBlogs: number;
 }) {
   return (

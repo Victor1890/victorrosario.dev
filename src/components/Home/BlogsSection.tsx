@@ -1,5 +1,5 @@
 import Blog from "../Blog";
-import { FrontMatter } from "@lib/types";
+import type { Post } from "@lib/content";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
@@ -14,7 +14,7 @@ export default function BlogsSection({
   blogs,
   totalBlogs,
 }: {
-  blogs: FrontMatter[];
+  blogs: Post[];
   totalBlogs: number;
 }) {
   const { blogsSection } = siteConfig.home;
