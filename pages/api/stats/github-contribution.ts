@@ -5,6 +5,10 @@ export default async function handler(
   _req: NextApiRequest,
   res: NextApiResponse
 ) {
+  // GitHub's GraphQL API requires a token.
+  if (!process.env.GITHUB_TOKEN) {
+    return res.status(503).json({ error: "GITHUB_TOKEN is not set" });
+  }
   const data = await getGithubContribution();
 
   res.setHeader(

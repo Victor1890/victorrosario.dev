@@ -1,4 +1,5 @@
-import { BlogPost } from "@lib/interface/sanity";
+import { FrontMatter } from "@lib/types";
+import siteConfig from "@content/siteConfig";
 import Image from "next/image";
 import Link from "next/link";
 import { getFormattedDate } from "@utils/date";
@@ -19,7 +20,7 @@ export default function Blog({
   animate = false,
   index,
 }: {
-  blog: BlogPost;
+  blog: FrontMatter;
   animate?: boolean;
   index?: number;
 }) {
@@ -35,7 +36,7 @@ export default function Blog({
       <div className="absolute left-0 inset-y-0 w-0.5 bg-gray-900 dark:bg-white origin-center scale-y-0 group-hover:scale-y-100 transition-transform duration-200 rounded-sm" />
 
       <Link
-        href={`/blogs/${blog.slug.current}`}
+        href={`/blogs/${blog.slug}`}
         className="flex items-center gap-4 sm:gap-6 py-6 pl-4 pr-2 hover:bg-gray-50/70 dark:hover:bg-gray-900/20 transition-colors duration-150 rounded-r-xl"
       >
         {/* Article index */}
@@ -57,45 +58,21 @@ export default function Blog({
           <div className="flex items-center gap-2 pt-0.5 flex-wrap">
             <div className="relative w-4 h-4 rounded-full overflow-hidden flex-shrink-0">
               <Image
-                alt={blog.author.name}
+                alt={siteConfig.person.name}
                 fill
-                src={
-                  blog.organization
-                    ? blog.organization.image.asset.url
-                    : blog.author.image.asset.url
-                }
-                className="object-cover"
+                src={siteConfig.person.profileImage}
+                className="object-cover object-top"
               />
             </div>
             <span className="text-[11px] font-mono text-gray-400 dark:text-gray-600">
-              {blog.author.name}
+              {siteConfig.person.name}
             </span>
-            {blog.organization && (
-              <>
-                <span className="text-gray-200 dark:text-neutral-700">·</span>
-                <span className="text-[11px] font-mono text-gray-400 dark:text-gray-600">
-                  {blog.organization.name}
-                </span>
-              </>
-            )}
             <span className="text-gray-200 dark:text-neutral-700">·</span>
             <span className="text-[11px] font-mono text-gray-400 dark:text-gray-600">
-              {getFormattedDate(new Date(blog.publishedAt))}
+              {getFormattedDate(new Date(blog.date))}
             </span>
           </div>
         </div>
-
-        {/* Thumbnail — grayscale at rest, color on hover */}
-        {/* <div className="relative w-20 h-16 sm:w-28 sm:h-20 rounded-xl overflow-hidden flex-shrink-0 border border-gray-100 dark:border-neutral-700 shadow-sm">
-          <Image
-            title={blog.title}
-            alt={blog.title}
-            src={blog.mainImage.asset.url}
-            fill
-            quality={80}
-            className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-          />
-        </div> */}
 
         {/* Arrow */}
         <FiArrowRight className="w-4 h-4 text-gray-300 dark:text-gray-700 group-hover:text-gray-900 dark:group-hover:text-white group-hover:translate-x-0.5 transition-all flex-shrink-0 hidden sm:block" />

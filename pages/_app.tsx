@@ -38,7 +38,7 @@ function MyApp({ Component, pageProps }: AppProps) {
   return (
     <DarkModeProvider>
       <Layout>
-        {process.env.NODE_ENV === "production" && (
+        {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
           <GoogleAnalytics strategy="lazyOnload" />
         )}
         <Component {...pageProps} />

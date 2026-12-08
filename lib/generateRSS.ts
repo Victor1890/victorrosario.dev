@@ -1,34 +1,29 @@
 import RSS from "rss";
-import { getAllPostsMeta } from "./sanityContent";
 import { writeFileSync } from "fs";
+import siteConfig from "@content/siteConfig";
+import pageMeta from "@content/meta";
+import { getAllMeta } from "./content";
 
-export default async function getRSS() {
-  const siteURL = "https://j471n.in";
-  const allBlogs = await getAllPostsMeta();
-
-  // Create a new RSS object
+export default function getRSS() {
+  const { url, person } = siteConfig;
   const feed = new RSS({
-    title: "Jatin Sharma",
-    description: `I've been writing online since 2021, mostly about web development
-            and tech careers. In total, I've written ${allBlogs.length} articles
-            till now.`,
-    site_url: siteURL,
-    feed_url: `${siteURL}/feed.xml`,
+    title: person.name,
+    description: pageMeta.blogs.description,
+    site_url: url,
+    feed_url: `${url}/feed.xml`,
     language: "en",
     pubDate: new Date(),
-    copyright: `All rights reserved ${new Date().getFullYear()}, Jatin Sharma`,
+    copyright: `All rights reserved ${new Date().getFullYear()}, ${person.name}`,
   });
 
-  // Add all blog posts to the RSS feed
-  allBlogs?.map((post) => {
+  getAllMeta("blogs").forEach((post) =>
     feed.item({
       title: post.title,
-      url: `${siteURL}/blogs/${post.slug.current}`,
-      date: post.publishedAt,
-      description: post!.excerpt,
-    });
-  });
+      url: `${url}/blogs/${post.slug}`,
+      date: post.date,
+      description: post.excerpt,
+    }),
+  );
 
-  // Write the RSS feed to a file
   writeFileSync("./public/feed.xml", feed.xml({ indent: true }));
 }

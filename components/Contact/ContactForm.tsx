@@ -54,6 +54,13 @@ export default function Form() {
         toastId: FailToastId,
       });
 
+    // Without EmailJS keys, hand the message to the visitor's own email app.
+    if (!process.env.NEXT_PUBLIC_YOUR_SERVICE_ID) {
+      const body = `${emailData.message}\n\n${emailData.first_name} ${emailData.last_name} <${emailData.email}>`;
+      window.location.href = `mailto:${siteConfig.person.email}?subject=${encodeURIComponent(emailData.subject)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+
     setIsSubmitting(true);
     sendButtonRef.current.setAttribute("disabled", "true");
 

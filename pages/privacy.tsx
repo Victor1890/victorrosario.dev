@@ -1,24 +1,12 @@
-import { IStaticPage } from "@lib/interface/sanity";
 import StaticPage from "@components/StaticPage";
-import { getStaticPageFromSlug } from "@lib/sanityContent";
 import pageMeta from "@content/meta";
-import { TIME_IN_SECONDS } from "@utils/utils";
+import { getPost } from "@lib/content";
+import { Post } from "@lib/types";
 
-export default function Privacy({
-  privacyPolicy,
-}: {
-  privacyPolicy: IStaticPage;
-}) {
-  return <StaticPage metadata={pageMeta.privacy} page={privacyPolicy} />;
+export default function Privacy({ page }: { page: Post }) {
+  return <StaticPage metadata={pageMeta.privacy} page={page} />;
 }
 
 export async function getStaticProps() {
-  const privacyPolicy = await getStaticPageFromSlug("privacy");
-
-  return {
-    props: {
-      privacyPolicy,
-    },
-    revalidate: TIME_IN_SECONDS.ONE_WEEK,
-  };
+  return { props: { page: await getPost("pages", "privacy") } };
 }

@@ -1,4 +1,5 @@
-import { BlogPost } from "@lib/interface/sanity";
+import { Post } from "@lib/types";
+import siteConfig from "@content/siteConfig";
 import { FiPrinter } from "react-icons/fi";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,7 +12,7 @@ export default function BlogLayout({
   post,
   children,
 }: {
-  post: BlogPost;
+  post: Post;
   children: JSX.Element | string;
 }) {
   return (
@@ -23,32 +24,6 @@ export default function BlogLayout({
       <div className="max-w-3xl mx-auto px-5 sm:px-8 xl:px-0 pb-20">
         {/* Article header */}
         <header className="pt-10 pb-8 border-b border-gray-200 dark:border-neutral-700 space-y-6">
-          {/* Tags / org badge */}
-          {post.organization && (
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="flex items-center gap-2"
-            >
-              <div className="flex items-center gap-2 border border-gray-200 dark:border-neutral-700 px-2.5 py-1">
-                <div className="relative w-4 h-4 overflow-hidden">
-                  <Image
-                    fill
-                    alt={post.organization.name}
-                    src={post.organization.image.asset.url}
-                    className="object-contain"
-                  />
-                </div>
-                <Link
-                  href={post.organization.website}
-                  className="font-mono text-[10px] tracking-[0.35em] uppercase text-gray-500 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors"
-                >
-                  {post.organization.name}
-                </Link>
-              </div>
-            </motion.div>
-          )}
-
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -79,8 +54,8 @@ export default function BlogLayout({
               <div className="relative w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border border-gray-200 dark:border-gray-700">
                 <Image
                   fill
-                  alt={post.author.name}
-                  src={post.author.image.asset.url}
+                  alt={siteConfig.person.name}
+                  src={siteConfig.person.profileImage}
                   className="object-cover"
                 />
               </div>
@@ -89,10 +64,10 @@ export default function BlogLayout({
                   href="/about"
                   className="text-sm font-semibold text-gray-900 dark:text-white hover:underline"
                 >
-                  {post.author.name}
+                  {siteConfig.person.name}
                 </Link>
                 <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-500 dark:text-gray-500">
-                  {getFormattedDate(new Date(post.publishedAt))}
+                  {getFormattedDate(new Date(post.date))}
                 </p>
               </div>
             </div>

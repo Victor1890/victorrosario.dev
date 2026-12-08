@@ -1,30 +1,14 @@
-export const DEFAULT_IMAGE_URL: string = "https://imgur.com/5dYYce8.png";
-export const AvatarImage: string = "https://imgur.com/VAXEwKT.png";
-export const homeProfileImage: string = "/images/user/jatin.png";
-
 export const navigationRoutes: string[] = [
   "home",
   "about",
+  "projects",
+  "blogs",
   "stats",
   "utilities",
-  "blogs",
-  "books",
-  "certificates",
-  "projects",
-  "snippets",
-  "epigraphs",
   "privacy",
-  "newsletter",
   "rss",
+  "cv",
 ];
-
-export const snippetsImages: { [key: string]: string } = {
-  css: "https://imgur.com/ArD8JIg.png",
-  js: "https://imgur.com/lFKi8mB.png",
-  react: "https://imgur.com/m2jv6MK.png",
-  ts: "https://imgur.com/Ux6L5Uh.png",
-  supabase: "https://imgur.com/xgNKVQa.png",
-};
 
 export const TIME_IN_SECONDS = {
   MINUTE: 60,

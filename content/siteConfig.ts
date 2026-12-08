@@ -1,149 +1,69 @@
-import { homeProfileImage } from "@utils/utils";
+export type SocialIconKey = "linkedin" | "github" | "mail";
 
-export type SocialIconKey =
-  | "twitter"
-  | "linkedin"
-  | "github"
-  | "instagram"
-  | "devto"
-  | "codepen"
-  | "facebook"
-  | "mail";
-
-export type StatIconKey = "code" | "users" | "coffee" | "award";
+const email = "victorrosariodeveloper@gmail.com";
 
 const siteConfig = {
+  url: "https://www.victorrosario.dev",
+  githubUser: "Victor1890",
   person: {
-    name: "Jatin Sharma",
-    profileImage: homeProfileImage,
-    email: "work.j471n@gmail.com",
-    location: "Based in India",
-    availability: "Open to new projects",
+    name: "Victor Rosario",
+    firstName: "Victor",
+    lastName: "Rosario",
+    initials: "VR",
+    role: "Senior Software Engineer",
+    profileImage: "/images/portrait.jpg",
+    email,
+    location: "Dominican Republic",
   },
+  description:
+    "Victor Rosario is a Senior Software Engineer from the Dominican Republic building scalable web applications with TypeScript, React, Node.js and PostgreSQL.",
 
   socialLinks: [
     {
-      title: "Twitter",
-      icon: "twitter" as SocialIconKey,
-      url: "https://twitter.com/intent/follow?screen_name=j471n_",
+      title: "Github",
+      icon: "github" as SocialIconKey,
+      url: "https://github.com/Victor1890",
       featured: true,
     },
     {
       title: "LinkedIn",
       icon: "linkedin" as SocialIconKey,
-      url: "https://www.linkedin.com/in/j471n/",
+      url: "https://www.linkedin.com/in/victor-rosario-dev",
       featured: true,
-    },
-    {
-      title: "Github",
-      icon: "github" as SocialIconKey,
-      url: "https://github.com/j471n",
-      featured: true,
-    },
-    {
-      title: "Instagram",
-      icon: "instagram" as SocialIconKey,
-      url: "https://www.instagram.com/j471n_",
-      featured: false,
-    },
-    {
-      title: "Dev.to",
-      icon: "devto" as SocialIconKey,
-      url: "https://dev.to/j471n",
-      featured: false,
-    },
-    {
-      title: "Codepen",
-      icon: "codepen" as SocialIconKey,
-      url: "https://codepen.io/j471n",
-      featured: false,
-    },
-    {
-      title: "Facebook",
-      icon: "facebook" as SocialIconKey,
-      url: "https://www.facebook.com/ja7in/",
-      featured: false,
     },
     {
       title: "Mail",
       icon: "mail" as SocialIconKey,
-      url: "mailto:work.j471n@gmail.com",
+      url: `mailto:${email}`,
       featured: false,
     },
   ],
 
   home: {
     hero: {
-      availabilityBadge: "Building Something Amazing",
+      availabilityBadge: "Available for work",
       greeting: "Hi, I'm",
-      nameHighlight: "Jatin Sharma",
-      rolePrefix: "Engineering Manager at",
-      companyName: "KonnectNXT",
-      companyUrl: "https://www.linkedin.com/company/konnectnxt/",
-      roleSuffix: ". Turning dreams into reality with modern technologies.",
-      primaryCta: {
-        label: "Download Resume",
-        url: "https://bit.ly/j471nCV",
-      },
-      secondaryCta: {
-        label: "Get in Touch",
-        url: "#contact",
-      },
+      roleLine: "Senior Software Engineer",
+      tagline: "Turning your vision into reality with code and design.",
+      primaryCta: { label: "Download CV", url: "/Victor-Rosario-CV.pdf" },
+      secondaryCta: { label: "Get in Touch", url: "#contact" },
       socialLabel: "Connect:",
       experienceBadge: {
-        value: "3+",
+        value: "6+",
         title: "Years",
         description: "Industry Experience",
       },
+      projectsBadge: { value: "20+", title: "Projects" },
     },
-
-    stats: [
-      {
-        icon: "code" as StatIconKey,
-        value: "50+",
-        label: "Projects Completed",
-        description: "Successful deliveries",
-      },
-      {
-        icon: "users" as StatIconKey,
-        value: "20+",
-        label: "Happy Clients",
-        description: "Worldwide satisfaction",
-      },
-      {
-        icon: "coffee" as StatIconKey,
-        value: "1000+",
-        label: "Cups of Coffee",
-        description: "Fueling innovation",
-      },
-      {
-        icon: "award" as StatIconKey,
-        value: "5+",
-        label: "Years Experience",
-        description: "In web development",
-      },
-    ],
-
     skillsSection: {
       eyebrow: "Technical Expertise",
       title: "Skills & Technologies",
-      description:
-        "A comprehensive toolkit of modern technologies I work with to build exceptional digital experiences",
+      description: "The technologies I use to build production-grade web applications",
     },
-
     blogsSection: {
       eyebrow: "Latest Writing",
       title: "Featured Articles",
-      description:
-        "Thoughts on web development, technology trends, and software engineering best practices",
-      ctaLabel: "View All",
-    },
-
-    epigraphsSection: {
-      eyebrow: "Collected Thoughts",
-      title: "Epigraphs",
-      description:
-        "Quotes, passages, and stanzas from books, movies, and life that left a mark",
+      description: "Notes on engineering, performance and things I'm building",
       ctaLabel: "View All",
     },
   },
@@ -152,34 +72,22 @@ const siteConfig = {
     eyebrow: "Let's Work Together",
     title: "Get in Touch",
     description:
-      "Have a project in mind or just want to chat? I'm always open to discussing new opportunities, creative ideas, or partnerships.",
-    email: {
-      title: "Email",
-      responseTime: "Response within 24 hours",
-    },
-    location: {
-      title: "Location",
-      value: "Based in India",
-    },
+      "Have a project, a role or just want to say hi? Send a message and I'll get back to you soon.",
+    email: { title: "Email", responseTime: "Response within 24 hours" },
+    location: { title: "Location", value: "Dominican Republic" },
     availability: {
       title: "Availability",
-      value: "Open to new projects",
+      value: "Open to freelance work and full-time roles",
     },
     socialTitle: "Connect",
     servicesTitle: "Services",
-    services: [
-      "Web Development",
-      "Technical Consulting",
-      "Code Review",
-      "Mentorship",
-    ],
-    privacyNote:
-      "Your information is safe and will never be shared with third parties.",
+    services: ["Web Development", "AI Integration", "Frontend Architecture", "Mentorship"],
+    privacyNote: "Your information is safe and will never be shared with third parties.",
   },
 
   footer: {
     description:
-      "Engineering Manager & Full-Stack Developer passionate about creating beautiful and functional web experiences.",
+      "Senior Software Engineer focused on clean architecture, reliability and performance.",
   },
 } as const;
 

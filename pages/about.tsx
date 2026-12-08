@@ -1,18 +1,12 @@
-import { ILinkedinResponse, ITMDBData } from "@lib/interface";
-import { IStaticPage } from "@lib/interface/sanity";
-import Image from "next/image";
-import MovieCard from "@components/MovieCard";
+import { MDXRemote } from "next-mdx-remote";
+import { motion } from "framer-motion";
 import MetaData from "@components/MetaData";
 import MDXComponents from "@components/MDXComponents";
 import PageHeader from "@components/PageHeader";
-import { MDXRemote } from "next-mdx-remote";
-import { fetchTMDBData } from "@lib/tmdb";
-import { getStaticPageFromSlug } from "@lib/sanityContent";
-import { getUserDataValue } from "@lib/supabase";
-import { months } from "@utils/date";
-import { motion } from "framer-motion";
 import pageMeta from "@content/meta";
-import { TIME_IN_SECONDS } from "@utils/utils";
+import { education, experiences } from "@content/experience";
+import { getPost } from "@lib/content";
+import { Post } from "@lib/types";
 
 const containerVariants = {
   hidden: {},
@@ -28,16 +22,7 @@ const itemVariants = {
   },
 };
 
-export default function About({
-  about,
-  movies,
-  linkedin,
-}: {
-  about: IStaticPage;
-  movies: ITMDBData[];
-  linkedin: string;
-}) {
-  const parsedLinkedIn: ILinkedinResponse = JSON.parse(linkedin);
+export default function About({ about }: { about: Post }) {
   return (
     <>
       <MetaData
@@ -61,18 +46,7 @@ export default function About({
           transition={{ duration: 0.5, delay: 0.2 }}
           className="prose-typography max-w-max"
         >
-          <MDXRemote
-            {...about.content}
-            frontmatter={{
-              slug: about.slug.current,
-              excerpt: about.excerpt,
-              title: about.title,
-              date: about.publishedAt,
-              keywords: about.keywords,
-              image: about.mainImage.asset.url,
-            }}
-            components={MDXComponents}
-          />
+          <MDXRemote {...about.source} components={MDXComponents} />
         </motion.div>
       </PageHeader>
 
@@ -112,135 +86,64 @@ export default function About({
             viewport={{ once: true, margin: "-60px" }}
             className="flex flex-col gap-px bg-gray-200 dark:bg-neutral-700 border border-gray-200 dark:border-neutral-700"
           >
-            {parsedLinkedIn.experiences.map((experience) => (
+            {experiences.map((experience) => (
               <motion.div
-                key={experience.company_linkedin_profile_url}
+                key={experience.company}
                 variants={itemVariants}
-                className="bg-white dark:bg-darkPrimary p-6 flex gap-5 flex-col xs:flex-row"
+                className="bg-white dark:bg-darkPrimary p-6 flex flex-col gap-3"
               >
-                {/* Logo */}
-                <div className="flex-shrink-0 w-12 h-12 border border-gray-200 dark:border-gray-700 overflow-hidden flex items-center justify-center bg-white">
-                  <Image
-                    src={experience.logo_url}
-                    width={48}
-                    height={48}
-                    className="object-contain w-full h-full"
-                    alt={experience.company}
-                  />
-                </div>
-
-                {/* Content */}
-                <div
-                  className={`flex flex-col gap-3 flex-grow ${
-                    experience.job_titles.length > 1 ? "ml-8" : ""
-                  }`}
-                >
-                  {experience.job_titles.length > 1 && (
-                    <h2 className="text-base font-bold text-gray-900 dark:text-white -ml-8 font-mono uppercase tracking-wider">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
+                  <div>
+                    <h3 className="text-base font-semibold text-gray-900 dark:text-white">
+                      {experience.position}
+                    </h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">
                       {experience.company}
-                    </h2>
-                  )}
-
-                  {experience.job_titles.map((job, i) => (
-                    <div key={job.title} className="relative w-full">
-                      {experience.job_titles.length > 1 && (
-                        <span
-                          className={`absolute -left-[25px] w-px bg-gray-300 dark:bg-gray-700 ${
-                            i === experience.job_titles.length - 1
-                              ? "h-3 top-2"
-                              : "h-full top-2"
-                          }`}
-                        />
-                      )}
-                      {experience.job_titles.length > 1 && (
-                        <span className="absolute -left-[28.5px] top-[9px] h-1.5 w-1.5 rounded-full bg-gray-400 dark:bg-gray-600 ring-2 ring-white dark:ring-darkPrimary" />
-                      )}
-
-                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
-                        <div>
-                          <h3 className="text-base font-semibold text-gray-900 dark:text-white">
-                            {job.title}
-                          </h3>
-                          {experience.job_titles.length === 1 && (
-                            <p className="text-sm text-gray-600 dark:text-gray-400">
-                              {experience.company}
-                            </p>
-                          )}
-                          {job.location && (
-                            <p className="text-xs font-mono text-gray-500 dark:text-gray-500 mt-0.5">
-                              {job.location}
-                            </p>
-                          )}
-                        </div>
-                        <p className="text-xs font-mono text-gray-500 dark:text-gray-500 whitespace-nowrap sm:text-right flex-shrink-0">
-                          {months[job.starts_at.month - 1]} {job.starts_at.year}
-                          {" — "}
-                          {!job.ends_at
-                            ? "Present"
-                            : `${months[job.ends_at.month - 1]} ${job.ends_at.year}`}
-                        </p>
-                      </div>
-
-                      {job.description && (
-                        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 leading-relaxed whitespace-pre-wrap border-l-2 border-gray-200 dark:border-gray-700 pl-3">
-                          {job.description}
-                        </p>
-                      )}
-                    </div>
-                  ))}
+                    </p>
+                    <p className="text-xs font-mono text-gray-500 mt-0.5">
+                      {experience.location}
+                    </p>
+                  </div>
+                  <p className="text-xs font-mono text-gray-500 whitespace-nowrap">
+                    {experience.date}
+                  </p>
                 </div>
+                <ul className="list-disc text-sm text-gray-600 dark:text-gray-400 leading-relaxed border-l-2 border-gray-200 dark:border-gray-700 pl-8">
+                  {experience.description.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+                <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-500">
+                  {experience.skills.join(" · ")}
+                </p>
               </motion.div>
             ))}
           </motion.div>
         </div>
       </div>
 
-      {/* ── Movies & TV ── */}
-      <div className="relative w-full px-6 sm:px-8 lg:px-12 pb-24 print:hidden overflow-hidden">
+      {/* ── Education ── */}
+      <div className="relative w-full px-6 sm:px-8 lg:px-12 pb-24">
         <div className="max-w-7xl mx-auto">
-          {/* Section header */}
-          <div className="flex items-center gap-4 mb-10">
-            <motion.div
-              initial={{ opacity: 0, x: -16 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="flex items-center gap-3"
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-10">
+            Education
+          </h2>
+          {education.map((item) => (
+            <div
+              key={item.title}
+              className="border border-gray-200 dark:border-neutral-700 p-6"
             >
-              <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
-              <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-500 dark:text-gray-500">
-                Watching
-              </span>
-            </motion.div>
-            <motion.h2
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.08 }}
-              className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white"
-            >
-              Movies & TV Series
-            </motion.h2>
-            <div className="h-px flex-1 bg-gray-200 dark:bg-neutral-700 hidden sm:block" />
-          </div>
-
-          {/* Horizontal scroll strip */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
-            className="flex items-stretch gap-3 overflow-x-auto pb-4 horizontal-scrollbar"
-          >
-            {movies.length !== 0 ? (
-              movies.map((movie) => <MovieCard key={movie.id} movie={movie} />)
-            ) : (
-              <div className="flex items- w-full h-10 bg-gray-100 dark:bg-darkPrimary rounded-md">
-                <p className="text-gray-500 dark:text-gray-400">
-                  No recent activity.
-                </p>
-              </div>
-            )}
-          </motion.div>
+              <h3 className="text-base font-semibold text-gray-900 dark:text-white">
+                {item.title}
+              </h3>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                {item.school}
+              </p>
+              <p className="text-xs font-mono text-gray-500 mt-0.5">
+                {item.date} · {item.location}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </>
@@ -248,17 +151,5 @@ export default function About({
 }
 
 export async function getStaticProps() {
-  const about = await getStaticPageFromSlug("about");
-
-  const movies = await fetchTMDBData();
-  const { data: linkedin } = await getUserDataValue("linkedin");
-
-  return {
-    props: {
-      about,
-      movies,
-      linkedin,
-    },
-    revalidate: TIME_IN_SECONDS.ONE_DAY, // Revalidate every 24 hours
-  };
+  return { props: { about: await getPost("pages", "about") } };
 }
