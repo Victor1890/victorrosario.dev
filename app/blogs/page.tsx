@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import pageMeta from "@content/meta";
 import { getAllMeta } from "@lib/content";
-import buildMetadata from "@lib/metadata";
+import { buildMetadata } from "@lib/metadata";
 import Blogs from "@views/Blogs";
 
 export const metadata: Metadata = buildMetadata(pageMeta.blogs, "/blogs");

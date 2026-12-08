@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import siteConfig, { featuredSocialLinks } from "@content/siteConfig";
 import pageMeta from "@content/meta";
 import { getAllMeta } from "@lib/content";
-import buildMetadata from "@lib/metadata";
+import { buildMetadata } from "@lib/metadata";
 import Home from "@views/Home";
 
 export const metadata: Metadata = buildMetadata(pageMeta.home, "/");
