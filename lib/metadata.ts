@@ -3,7 +3,7 @@ import siteConfig from "@content/siteConfig";
 import { PageData } from "./types";
 
 /* Next replaces nested objects instead of merging them, so each page gets the full set. */
-export default function metadata(
+export default function buildMetadata(
   { title, description, image, keywords }: PageData,
   path: string,
 ): Metadata {

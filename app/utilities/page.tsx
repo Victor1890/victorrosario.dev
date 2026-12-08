@@ -1,8 +1,9 @@
+import type { Metadata } from "next";
 import pageMeta from "@content/meta";
-import metadata from "@lib/metadata";
+import buildMetadata from "@lib/metadata";
 import Utilities from "@views/Utilities";
 
-export const generateMetadata = () => metadata(pageMeta.utilities, "/utilities");
+export const metadata: Metadata = buildMetadata(pageMeta.utilities, "/utilities");
 
 export default function Page() {
   return <Utilities />;
