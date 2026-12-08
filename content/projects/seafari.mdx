@@ -1,0 +1,52 @@
+---
+title: "Seafari – Safari Clone Built on Firefox"
+excerpt: "A Safari-style browser built on top of Mozilla Firefox, replicating the look and feel of Safari for Linux users. Seafari pulls daily updates from Mozilla source code, staying current with Firefox security patches while maintaining its distinctive Safari-inspired UI."
+date: "2026-07-14"
+image: "/images/projects/seafari/logo-seafari.png"
+keywords: "Open Source, DevOps, Automation, Bash, GitHub CLI"
+published: true
+order: 8
+tools: ["JavaScript", "Node.js", "Bash", "GitHub CLI", "Firefox", "Shell Scripting", "CI/CD"]
+githubURL: "https://github.com/InledGroup/seafari"
+---
+
+A Safari-style browser built on top of Mozilla Firefox, replicating the look and feel of Safari for Linux users. Seafari pulls daily updates from Mozilla source code, staying current with Firefox security patches while maintaining its distinctive Safari-inspired UI.
+
+![Seafari Logo](/images/projects/seafari/logo-seafari.png)
+
+## Overview
+
+### The Challenge
+
+Seafari needed a reliable, automated changelog and release process. Each release required manually tracking commits, identifying contributors, writing changelogs, and preparing binaries — a tedious, error-prone workflow that slowed down the release cadence.
+
+### Links
+
+- Website: [inled.es/apps/seafari](https://inled.es/apps/seafari)
+- GitHub: [InledGroup/seafari](https://github.com/InledGroup/seafari)
+
+## My Contribution
+
+### What I Worked On
+
+As a **contributor**, I built an automated changelog and release preparation system:
+
+- **Changelog automation script** — created a shell script using GitHub CLI (`gh`) that automatically reads commits between releases, categorizes changes, and generates structured changelogs.
+- **Contributor recognition** — the script identifies all contributors involved in each release, giving proper credit to everyone who participated.
+- **Release preparation** — automated the process of compiling changelogs and preparing the release section with final binaries, reducing manual effort and human error.
+
+### Built With
+
+- [Bash](https://www.gnu.org/software/bash/) — automation scripts
+- [GitHub CLI](https://cli.github.com/) — API interaction for commits, releases, contributors
+- [Firefox](https://www.mozilla.org/firefox/) — base browser engine
+- [Shell Scripting](https://www.gnu.org/software/bash/) — automation and orchestration
+- [CI/CD](https://github.com/features/actions) — GitHub Actions for automated builds
+
+### What I Learned
+
+Working on Seafari's release automation taught me about **GitHub CLI capabilities** for automating repository workflows and the importance of **consistent, automated changelogs** for open-source project sustainability. I learned how shell scripting can orchestrate complex multi-step release processes.
+
+## Gallery
+
+![Seafari Demo](/images/projects/seafari/demo.png)

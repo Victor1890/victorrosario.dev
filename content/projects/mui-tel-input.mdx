@@ -1,0 +1,49 @@
+---
+title: "MUI-Tel-Input – Phone Number Input for Material UI"
+excerpt: "A phone number input component designed for MUI (Material UI), built with libphonenumber-js for parsing and formatting. 208+ GitHub stars, MIT licensed."
+date: "2026-07-14"
+image: "/images/projects/mui-tel-input/mui-tel-input.gif"
+keywords: "Open Source, React, MUI, TypeScript, Documentation"
+published: true
+order: 4
+tools: ["React", "TypeScript", "MUI", "Next.js", "libphonenumber-js"]
+previewURL: "https://viclafouch.github.io/mui-tel-input/"
+githubURL: "https://github.com/viclafouch/mui-tel-input"
+---
+
+A phone number input component designed for [MUI (Material UI)](https://mui.com/), built with [libphonenumber-js](https://www.npmjs.com/package/libphonenumber-js) for parsing and formatting. 208+ GitHub stars, MIT licensed.
+
+![MUI-Tel-Input Demo](/images/projects/mui-tel-input/mui-tel-input.gif)
+
+## Overview
+
+### The Challenge
+
+MUI-Tel-Input is an ESM package that didn't work correctly with Next.js out of the box. Users integrating the component into Next.js projects encountered compatibility issues because Next.js requires explicit transpilation of ESM packages.
+
+### Links
+
+- Documentation: [MUI-Tel-Input Docs](https://viclafouch.github.io/mui-tel-input/)
+- GitHub: [viclafouch/mui-tel-input](https://github.com/viclafouch/mui-tel-input) (208 stars)
+
+## My Contribution
+
+### What I Worked On
+
+As a **contributor**, I identified and resolved the Next.js compatibility issue by:
+
+- **Diagnosing the ESM compatibility problem** — recognized that `mui-tel-input` as an ESM package wasn't being transpiled correctly by Next.js, causing runtime errors.
+- **Documenting the solution** — added a comprehensive "Next.js integration" section to the official documentation, explaining how to configure `transpilePackages` in `next.config.js` to ensure compatibility in both development and production.
+- **Improving developer experience** — provided clear, copy-pasteable code examples that developers can immediately use to integrate the component into their Next.js projects.
+
+### Built With
+
+- [React](https://react.dev/) — UI library
+- [TypeScript](https://www.typescriptlang.org/) — type-safe development
+- [MUI (Material UI)](https://mui.com/) — component library
+- [libphonenumber-js](https://www.npmjs.com/package/libphonenumber-js) — phone number parsing
+- [Next.js](https://nextjs.org/) — framework (integration target)
+
+### What I Learned
+
+Contributing to MUI-Tel-Input taught me about **ESM package compatibility** issues in modern JavaScript ecosystems and how different frameworks handle module transpilation. I learned the importance of **clear documentation** for library adoption and how a well-written integration guide can significantly reduce friction for users.
