@@ -11,5 +11,5 @@ export default defineConfig([
       "react-hooks/set-state-in-effect": "warn",
     },
   },
-  globalIgnores([".next/**", ".next-dev/**", "out/**", "build/**", "public/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", ".next-dev/**", ".agents/**", ".claude/**", "out/**", "build/**", "public/**", "next-env.d.ts"]),
 ]);

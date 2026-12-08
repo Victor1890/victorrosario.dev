@@ -1,9 +1,9 @@
 module.exports = {
   content: [
-    "./app/**/*.{js,ts,jsx,tsx}",
-    "./views/**/*.{js,ts,jsx,tsx}",
-    "./components/**/*.{js,ts,jsx,tsx}",
-    "./layout/*.{js,jsx,ts,tsx}",
+    "./src/app/**/*.{js,ts,jsx,tsx}",
+    "./src/views/**/*.{js,ts,jsx,tsx}",
+    "./src/components/**/*.{js,ts,jsx,tsx}",
+    "./src/layout/*.{js,jsx,ts,tsx}",
   ],
   darkMode: "class", // or 'media' or 'class'
   theme: {

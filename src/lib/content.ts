@@ -34,7 +34,7 @@ export const mdxOptions = { format: "md" as const, rehypePlugins };
 
 type Folder = "blogs" | "projects" | "pages";
 
-const dir = (folder: Folder) => path.join(process.cwd(), "content", folder);
+const dir = (folder: Folder) => path.join(process.cwd(), "src", "content", folder);
 
 function read(folder: Folder, slug: string) {
   const { content, data } = matter(
