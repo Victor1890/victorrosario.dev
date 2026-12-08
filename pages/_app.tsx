@@ -1,12 +1,10 @@
 import "@styles/globals.css";
-import "react-toastify/dist/ReactToastify.css";
 import Layout from "@layout/Layout";
 import { useEffect } from "react";
 import { useRouter } from "next/router";
 import NProgress from "nprogress";
 import "nprogress/nprogress.css";
 import { DarkModeProvider } from "@context/darkModeContext";
-import { GoogleAnalytics } from "nextjs-google-analytics";
 import { AppProps } from "next/app";
 
 NProgress.configure({
@@ -38,9 +36,6 @@ function MyApp({ Component, pageProps }: AppProps) {
   return (
     <DarkModeProvider>
       <Layout>
-        {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
-          <GoogleAnalytics strategy="lazyOnload" />
-        )}
         <Component {...pageProps} />
       </Layout>
     </DarkModeProvider>
