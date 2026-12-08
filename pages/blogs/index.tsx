@@ -88,7 +88,7 @@ export default function Blogs({ blogs }: { blogs: FrontMatter[] }) {
         </div>
 
         {/* Blog list */}
-        <AnimatePresence exitBeforeEnter>
+        <AnimatePresence mode="wait">
           {filteredBlogs.length > 0 ? (
             <motion.div
               key="results"

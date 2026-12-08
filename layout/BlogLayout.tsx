@@ -13,7 +13,7 @@ export default function BlogLayout({
   children,
 }: {
   post: Post;
-  children: JSX.Element | string;
+  children: React.ReactNode;
 }) {
   return (
     <div className="relative mt-[44px] md:mt-[60px]">
