@@ -2,8 +2,6 @@
  * @type {import('next').NextConfig}
  */
 module.exports = {
-  // Keep production builds from replacing files used by the dev server.
-  distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
   reactStrictMode: true,
   async redirects() {
     return [

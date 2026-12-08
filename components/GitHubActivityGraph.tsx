@@ -16,7 +16,6 @@ import {
 } from "recharts/types/component/DefaultTooltipContent";
 
 import { motion } from "framer-motion";
-import React from "react";
 import fetcher from "@lib/fetcher";
 import { getFormattedDate } from "@utils/date";
 import { useDarkMode } from "@context/darkModeContext";

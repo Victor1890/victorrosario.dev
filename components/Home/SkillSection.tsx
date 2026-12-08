@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import siteConfig from "@content/siteConfig";
 import skills from "@content/skillsData";
-import React, { useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 
 const containerVariants = {
   hidden: {},

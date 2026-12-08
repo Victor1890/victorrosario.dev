@@ -1,4 +1,3 @@
-import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -209,7 +208,6 @@ export default function HeroSection() {
                   className="object-cover object-top w-full h-full grayscale hover:grayscale-0 transition-all duration-700"
                   fill
                   alt={siteConfig.person.name}
-                  quality={95}
                   priority
                 />
                 <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/35 to-transparent pointer-events-none" />
