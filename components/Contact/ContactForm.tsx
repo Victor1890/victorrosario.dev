@@ -1,9 +1,5 @@
-import React, { useRef, useState } from "react";
-import { ToastContainer, toast } from "react-toastify";
-import { useDarkMode } from "@context/darkModeContext";
-import emailjs from "@emailjs/browser";
-import { motion, AnimatePresence } from "framer-motion";
-import { FormInput } from "@lib/types";
+import React, { useState } from "react";
+import { motion } from "framer-motion";
 import siteConfig from "@content/siteConfig";
 import { FiSend } from "react-icons/fi";
 
@@ -20,87 +16,17 @@ const inputVariants = {
 };
 
 export default function Form() {
-  const { isDarkMode } = useDarkMode();
-  const sendButtonRef = useRef<HTMLButtonElement>(null!);
-  const formRef = useRef<HTMLFormElement>(null!);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const { contact } = siteConfig;
 
-  const FailToastId: string = "failed";
-
-  function sendEmail(e: React.SyntheticEvent) {
+  // Hands the message to the visitor's own email app. Inputs are `required`.
+  function sendEmail(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const field = (name: string) => String(data.get(name)).trim();
+    const body = `${field("message")}\n\n${field("first_name")} ${field("last_name")} <${field("email")}>`;
 
-    const target = e.target as typeof e.target & {
-      first_name: { value: string };
-      last_name: { value: string };
-      email: { value: string };
-      subject: { value: string };
-      message: { value: string };
-    };
-
-    const emailData = {
-      to_name: siteConfig.person.name,
-      first_name: target.first_name.value.trim(),
-      last_name: target.last_name.value.trim(),
-      email: target.email.value.trim(),
-      subject: target.subject.value.trim(),
-      message: target.message.value.trim(),
-    };
-
-    if (!validateForm(emailData) && !toast.isActive(FailToastId))
-      return toast.error("Please fill in all required fields", {
-        toastId: FailToastId,
-      });
-
-    // Without EmailJS keys, hand the message to the visitor's own email app.
-    if (!process.env.NEXT_PUBLIC_YOUR_SERVICE_ID) {
-      const body = `${emailData.message}\n\n${emailData.first_name} ${emailData.last_name} <${emailData.email}>`;
-      window.location.href = `mailto:${siteConfig.person.email}?subject=${encodeURIComponent(emailData.subject)}&body=${encodeURIComponent(body)}`;
-      return;
-    }
-
-    setIsSubmitting(true);
-    sendButtonRef.current.setAttribute("disabled", "true");
-
-    const toastId = toast.loading("Sending your message...");
-
-    emailjs
-      .send(
-        process.env.NEXT_PUBLIC_YOUR_SERVICE_ID!,
-        process.env.NEXT_PUBLIC_YOUR_TEMPLATE_ID!,
-        emailData!,
-        process.env.NEXT_PUBLIC_YOUR_USER_ID,
-      )
-      .then(() => {
-        formRef.current.reset();
-        toast.update(toastId, {
-          render: "Message sent successfully!",
-          type: "success",
-          isLoading: false,
-          autoClose: 4000,
-        });
-        setIsSubmitting(false);
-        sendButtonRef.current.removeAttribute("disabled");
-      })
-      .catch(() => {
-        toast.update(toastId, {
-          render: "Failed to send message. Please try again.",
-          type: "error",
-          isLoading: false,
-          autoClose: 4000,
-        });
-        setIsSubmitting(false);
-        sendButtonRef.current.removeAttribute("disabled");
-      });
-  }
-
-  function validateForm(data: FormInput): boolean {
-    for (const key in data) {
-      if (data[key as keyof FormInput] === "") return false;
-    }
-    return true;
+    window.location.href = `mailto:${siteConfig.person.email}?subject=${encodeURIComponent(field("subject"))}&body=${encodeURIComponent(body)}`;
   }
 
   /* Shared field class — borderless top/sides, only bottom rule */
@@ -114,7 +40,6 @@ export default function Form() {
   return (
     <>
       <motion.form
-        ref={formRef}
         initial="hidden"
         animate="visible"
         className="space-y-0"
@@ -226,58 +151,14 @@ export default function Form() {
         {/* Submit */}
         <motion.div variants={inputVariants} className="pt-8">
           <button
-            ref={sendButtonRef}
             type="submit"
-            disabled={isSubmitting}
-            className="group relative inline-flex items-center gap-3 px-7 py-3 border border-gray-900 dark:border-white text-gray-900 dark:text-white font-semibold text-sm tracking-wide overflow-hidden hover:text-white dark:hover:text-gray-900 focus:outline-none transition-colors duration-300 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="group relative inline-flex items-center gap-3 px-7 py-3 border border-gray-900 dark:border-white text-gray-900 dark:text-white font-semibold text-sm tracking-wide overflow-hidden hover:text-white dark:hover:text-gray-900 focus:outline-none transition-colors duration-300"
           >
             {/* fill layer */}
             <span className="absolute inset-0 bg-gray-900 dark:bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" />
             <span className="relative z-10 flex items-center gap-2">
-              <AnimatePresence>
-                {isSubmitting ? (
-                  <motion.span
-                    key="submitting"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
-                    className="flex items-center gap-2"
-                  >
-                    <svg
-                      className="animate-spin h-4 w-4"
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                    >
-                      <circle
-                        className="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        strokeWidth="4"
-                      />
-                      <path
-                        className="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                      />
-                    </svg>
-                    Sending...
-                  </motion.span>
-                ) : (
-                  <motion.span
-                    key="send"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
-                    className="flex items-center gap-2"
-                  >
-                    Send Message
-                    <FiSend className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </motion.span>
-                )}
-              </AnimatePresence>
+              Send Message
+              <FiSend className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </span>
           </button>
         </motion.div>
@@ -290,13 +171,6 @@ export default function Form() {
           {contact.privacyNote}
         </motion.p>
       </motion.form>
-
-      <ToastContainer
-        theme={isDarkMode ? "dark" : "light"}
-        position="bottom-right"
-        style={{ zIndex: 1000 }}
-        toastClassName="!rounded-xl !shadow-2xl"
-      />
     </>
   );
 }

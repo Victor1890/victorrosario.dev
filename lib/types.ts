@@ -67,15 +67,6 @@ export type TableOfContents = {
   heading: string;
 };
 
-export type FormInput = {
-  to_name: string;
-  first_name: string;
-  last_name: string;
-  email: string;
-  subject: string;
-  message: string;
-};
-
 export type GithubRepo = {
   stargazers_count: number;
   fork: boolean;
