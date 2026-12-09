@@ -11,7 +11,7 @@ Performance optimization is a critical aspect of building robust React applicati
 
 In this blog, we'll explore how to install and configure react-scan, leverage its APIs, and apply practical optimization techniques for your React components.
 
-![Say Goodbye to Slow Renders](/images/blogs/say-goodbye-slow-renders-react-scan.jpg)
+![Longboarders racing down a forest road](/images/blogs/say-goodbye-slow-renders-react-scan.jpg)
 
 ## What is `react-scan`?
 `react-scan` is a diagnostic tool for React apps, designed to analyze performance issues and identify unnecessary renders. It logs detailed information about component render cycles and generates reports to help you address bottlenecks efficiently.
@@ -83,7 +83,8 @@ export default function Document() {
 Embed the script in your `app/layout.tsx`:
 
 ```jsx
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+type RootLayoutProps = { children: React.ReactNode };
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
       <head>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import siteConfig from "@/content/siteConfig";
 import { buildMetadata } from "@/shared/libs/metadata";
 import EntryDetailPage from "../pages/EntryDetailPage";
 import { content } from "./entries";
@@ -7,7 +6,7 @@ import { createEntryResolution } from "./entryResolution";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const resolution = createEntryResolution(content, siteConfig.person.name);
+const resolution = createEntryResolution(content);
 
 /* Everything a `[slug]` route needs for one kind of entry. */
 export function entryRoute(kind: "blog" | "project") {

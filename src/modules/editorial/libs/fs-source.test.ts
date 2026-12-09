@@ -5,7 +5,7 @@ import { createEntryResolution } from "./entryResolution.ts";
 import { fsSource } from "./fs-source.ts";
 
 // Reads src/content, so run from the repository root.
-const resolution = createEntryResolution(createContent(fsSource), "Site Owner");
+const resolution = createEntryResolution(createContent(fsSource));
 
 for (const kind of ["blog", "project"] as const)
   test(`every ${kind} slug in src/content resolves`, () => {

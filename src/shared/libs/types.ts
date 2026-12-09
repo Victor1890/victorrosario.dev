@@ -11,6 +11,8 @@ export type PageData = {
   description: string;
   image: string;
   keywords: string;
+  /* Set for dated entries: YYYY-MM-DD. */
+  published?: string;
 };
 
 export type PageMeta = Record<string, PageData>;

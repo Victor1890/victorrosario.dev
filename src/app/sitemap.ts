@@ -11,8 +11,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/stats",
     "/utilities",
     "/privacy",
-    ...getSitemapEntries(),
   ];
 
-  return routes.map((route) => ({ url: `${siteConfig.url}${route}` }));
+  return [
+    ...routes.map((route) => ({ url: `${siteConfig.url}${route}` })),
+    ...getSitemapEntries().map(({ href, date }) => ({
+      url: `${siteConfig.url}${href}`,
+      lastModified: date,
+    })),
+  ];
 }
