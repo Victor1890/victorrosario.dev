@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { preload } from "react-dom";
+import localFont from "next/font/local";
 import siteConfig from "@/content/siteConfig";
 import Layout from "@/shared/components/Layout";
 import Providers from "./providers";
@@ -13,25 +13,38 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#000000" };
 
-const fonts = [
-  "/fonts/Barlow/Barlow-400.woff2",
-  "/fonts/Barlow/Barlow-500.woff2",
-  "/fonts/Barlow/Barlow-600.woff2",
-  "/fonts/Barlow/Barlow-700.woff2",
-  "/fonts/Barlow/Barlow-800.woff2",
-  "/fonts/Inter-var.woff2",
-  "/fonts/Sarina/Sarina-400.woff2",
-];
+const inter = localFont({
+  src: "../shared/fonts/Inter-var.woff2",
+  weight: "100 900",
+  variable: "--font-inter",
+});
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  fonts.forEach((font) =>
-    preload(font, { as: "font", type: "font/woff2", crossOrigin: "anonymous" }),
-  );
+// Only article bodies use Barlow, so it loads when a page needs it.
+const barlow = localFont({
+  src: [
+    { path: "../shared/fonts/Barlow-400.woff2", weight: "400" },
+    { path: "../shared/fonts/Barlow-500.woff2", weight: "500" },
+    { path: "../shared/fonts/Barlow-600.woff2", weight: "600" },
+    { path: "../shared/fonts/Barlow-700.woff2", weight: "700" },
+    { path: "../shared/fonts/Barlow-800.woff2", weight: "800" },
+  ],
+  variable: "--font-barlow",
+  preload: false,
+});
 
+// Sets the theme before the first paint, so dark mode does not flash.
+const themeScript = `try{if(localStorage.getItem("isDarkMode")==="true")document.body.classList.add("dark")}catch{}`;
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${barlow.variable}`}>
       {/* The theme class is added to <body> in the browser. */}
       <body suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <Providers>
           <Layout>{children}</Layout>
         </Providers>

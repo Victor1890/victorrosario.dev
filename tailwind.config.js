@@ -7,9 +7,8 @@ module.exports = {
   darkMode: "class", // or 'media' or 'class'
   theme: {
     fontFamily: {
-      inter: ["Inter", "sans-serif"],
-      sarina: ["Sarina", "cursive"],
-      barlow: ["Barlow", "sans-serif"],
+      inter: ["var(--font-inter)", "sans-serif"],
+      barlow: ["var(--font-barlow)", "sans-serif"],
       mono: ["monospace"],
     },
     extend: {

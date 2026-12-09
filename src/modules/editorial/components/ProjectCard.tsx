@@ -2,17 +2,7 @@ import { BsGithub } from "react-icons/bs";
 import { MdOutlineLink } from "react-icons/md";
 import Link from "next/link";
 import Image from "next/image";
-import * as motion from "framer-motion/client";
 import type { Project as ProjectEntry } from "../libs/core";
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring" as const, stiffness: 260, damping: 24 },
-  },
-};
 
 export default function Project({
   project,
@@ -22,8 +12,7 @@ export default function Project({
   featured?: boolean;
 }) {
   return (
-    <motion.div
-      variants={itemVariants}
+    <div
       className={`flex border border-gray-200 dark:border-neutral-700 bg-white dark:bg-darkPrimary hover:bg-gray-50 dark:hover:bg-darkSecondary transition-colors group ${
         featured
           ? "sm:col-span-2 lg:col-span-3 flex-col md:flex-row"
@@ -43,6 +32,13 @@ export default function Project({
             src={project.image}
             alt={project.title}
             fill
+            preload={featured}
+            fetchPriority={featured ? "high" : undefined}
+            sizes={
+              featured
+                ? "(min-width: 1024px) 420px, (min-width: 768px) 320px, 100vw"
+                : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            }
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </div>
@@ -105,16 +101,16 @@ export default function Project({
           </Link>
 
           {project.githubURL && (
-          <Link
-            href={project.githubURL}
-            title="Source Code on GitHub"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
-          >
-            <BsGithub className="w-3.5 h-3.5" />
-            Code
-          </Link>
+            <Link
+              href={project.githubURL}
+              title="Source Code on GitHub"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+            >
+              <BsGithub className="w-3.5 h-3.5" />
+              Code
+            </Link>
           )}
 
           {project.previewURL && (
@@ -131,6 +127,6 @@ export default function Project({
           )}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

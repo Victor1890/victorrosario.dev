@@ -38,6 +38,7 @@ export default function PostArticle({
               <div className="relative w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border border-gray-200 dark:border-gray-700">
                 <Image
                   fill
+                  sizes="32px"
                   alt=""
                   src={siteConfig.person.profileImage}
                   className="object-cover"

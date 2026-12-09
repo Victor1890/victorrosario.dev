@@ -17,7 +17,7 @@ export type ContributionCalendar = {
   weeks: { contributionDays: ContributionDay[] }[];
 };
 
-/* What `/api/stats/github` answers. */
+/* Profile and repository totals. */
 export type GitHubSummary = {
   repos: number;
   gists: number;
@@ -26,7 +26,7 @@ export type GitHubSummary = {
   forks: number;
 };
 
-/* What `/api/stats/github-contribution` answers. */
+/* Recent contributions, ready for the charts. */
 export type ContributionActivity = {
   name: string;
   contributions: (ContributionDay & { shortDate: string })[];
