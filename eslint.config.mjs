@@ -4,8 +4,9 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 const modules = ["editorial", "stats", "profile", "utilities"];
 
 // Layout rules: see docs/adr/0001-routes-compose-independent-modules.md
-const restrict = (files, regex, message) => ({
+const restrict = (files, regex, message, ignores = []) => ({
   files: [files],
+  ignores,
   rules: {
     "no-restricted-imports": ["error", { patterns: [{ regex, message }] }],
   },
@@ -34,10 +35,12 @@ export default defineConfig([
     "^(@/|(\\.\\./)+)modules(/|$)",
     "shared and content never import a module.",
   ),
+  // Everything else, such as src/app, sees only a module's two entry points.
   restrict(
-    "src/app/**",
-    "^@/modules/[^/]+/(?!server$)",
+    "src/**",
+    "^(@/|\\.{1,2}/(.*/)?)modules/[^/]+/(?!server$)",
     "Import a module through its index.ts or server.ts.",
+    ["src/{modules,shared,content}/**"],
   ),
   globalIgnores([".next/**", ".next-dev/**", ".agents/**", ".claude/**", "out/**", "build/**", "public/**", "next-env.d.ts"]),
 ]);
