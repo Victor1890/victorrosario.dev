@@ -6,7 +6,13 @@ import { contentConfig } from "../constants/contentConfig.ts";
 export type Kind = "blog" | "project" | "page";
 
 type Base = { slug: string; href: string; title: string; excerpt: string };
-type Dated = Base & { date: string; image: string; keywords: string };
+type Dated = Base & {
+  date: string;
+  image: string;
+  keywords: string;
+  /* A shorter text for search results, when the excerpt is too long. */
+  description?: string;
+};
 
 export type Post = Dated & {
   readingTime: { text: string; words: number; minutes: number };
@@ -75,6 +81,7 @@ function validate(kind: Kind, doc: RawDocument) {
   );
   check("image", optional(isString), "a string");
   check("keywords", optional(isString), "a string");
+  check("description", optional(isString), "a string");
   if (kind === "blog") return;
 
   check(
@@ -107,6 +114,7 @@ function toSummary<K extends Kind>(
     date: data.date,
     image: data.image ?? "",
     keywords: data.keywords ?? "",
+    ...(data.description && { description: data.description }),
   };
   if (kind === "blog") {
     const { text, words, minutes } = readTime(markdown);

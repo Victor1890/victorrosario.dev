@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import pageMeta from "@/content/meta";
 import siteConfig from "@/content/siteConfig";
 import Layout from "@/shared/components/Layout";
 import Providers from "./providers";
@@ -7,6 +8,10 @@ import "@/styles/globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  title: {
+    default: pageMeta.home.title,
+    template: `%s - ${siteConfig.person.name}`,
+  },
   description: siteConfig.description,
   authors: [{ name: siteConfig.person.name, url: siteConfig.url }],
 };
@@ -33,7 +38,7 @@ const barlow = localFont({
 });
 
 // Sets the theme before the first paint, so dark mode does not flash.
-const themeScript = `try{if(localStorage.getItem("isDarkMode")==="true")document.body.classList.add("dark")}catch{}`;
+const themeScript = `try{if(localStorage.getItem("isDarkMode")==="true");document.body.classList.add("dark");}catch{}`;
 
 export default function RootLayout({
   children,

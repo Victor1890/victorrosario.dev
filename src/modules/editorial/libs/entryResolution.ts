@@ -5,7 +5,6 @@ type Routed = Exclude<Kind, "page">;
 /* What a `[slug]` route needs to know about the entries behind it. */
 export function createEntryResolution(
   content: ReturnType<typeof createContent>,
-  siteName: string,
 ) {
   return {
     staticParams: (kind: Routed) =>
@@ -17,10 +16,11 @@ export function createEntryResolution(
 
       return {
         data: {
-          title: `${entry.title} - ${siteName}`,
-          description: entry.excerpt,
-          image: entry.image,
+          title: entry.title,
+          description: entry.description ?? entry.excerpt,
+          image: entry.image || `/og/${kind}/${slug}`,
           keywords: entry.keywords,
+          published: entry.date,
         },
         path: entry.href,
       };

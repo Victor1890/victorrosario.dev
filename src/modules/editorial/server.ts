@@ -12,9 +12,12 @@ export { default as EntryDetailPage } from "./pages/EntryDetailPage";
 
 export const generateFeed = () => buildFeed(listEntries("blog"));
 
-/* The address of every post and project. */
-export const getSitemapEntries = (): string[] =>
-  [...listEntries("blog"), ...listEntries("project")].map(({ href }) => href);
+/* The address and date of every post and project. */
+export const getSitemapEntries = (): { href: string; date: string }[] =>
+  [...listEntries("blog"), ...listEntries("project")].map(({ href, date }) => ({
+    href,
+    date,
+  }));
 
 export function getWritingStats() {
   const posts = listEntries("blog");
