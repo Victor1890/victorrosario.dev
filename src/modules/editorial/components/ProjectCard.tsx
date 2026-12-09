@@ -55,7 +55,7 @@ export default function Project({
         }`}
       >
         {featured && (
-          <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-400 dark:text-gray-600">
+          <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
             Featured
           </span>
         )}
@@ -86,7 +86,7 @@ export default function Project({
               (tool, index) => (
                 <span
                   key={`${tool}-${index}`}
-                  className="font-mono text-[9px] tracking-[0.3em] uppercase px-2 py-0.5 border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-500"
+                  className="font-mono text-[9px] tracking-[0.3em] uppercase px-2 py-0.5 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400"
                 >
                   {tool}
                 </span>
@@ -99,7 +99,7 @@ export default function Project({
         <div className="flex items-center gap-4 pt-2 border-t border-gray-100 dark:border-neutral-700 mt-auto">
           <Link
             href={project.href}
-            className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-500 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors"
+            className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
           >
             Details
           </Link>
@@ -110,7 +110,7 @@ export default function Project({
             title="Source Code on GitHub"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-500 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors"
+            className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
           >
             <BsGithub className="w-3.5 h-3.5" />
             Code
@@ -123,7 +123,7 @@ export default function Project({
               title="Live Preview"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-500 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors"
+              className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
             >
               <MdOutlineLink className="w-3.5 h-3.5" />
               Preview

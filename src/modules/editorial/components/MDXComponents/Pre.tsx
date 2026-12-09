@@ -27,6 +27,9 @@ const Pre = ({
       data-theme={dataTheme}
       ref={textInput}
     >
+      <span role="status" className="sr-only">
+        {copied ? "Code copied" : ""}
+      </span>
       <button
         aria-label="Copy code"
         type="button"
@@ -34,7 +37,7 @@ const Pre = ({
         className={`absolute top-2 right-2 z-10 flex items-center gap-1.5 px-2.5 py-1.5 border font-mono text-[10px] tracking-[0.3em] uppercase transition-colors ${
           copied
             ? "bg-gray-900 dark:bg-white text-white dark:text-gray-900 border-gray-900 dark:border-white"
-            : "bg-transparent border-gray-400 dark:border-gray-600 text-gray-400 dark:text-gray-500 hover:bg-gray-900 dark:hover:bg-white hover:text-white dark:hover:text-gray-900 hover:border-gray-900 dark:hover:border-white"
+            : "bg-transparent border-gray-400 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:bg-gray-900 dark:hover:bg-white hover:text-white dark:hover:text-gray-900 hover:border-gray-900 dark:hover:border-white"
         }`}
       >
         {copied ? (
@@ -45,7 +48,9 @@ const Pre = ({
         <span className="hidden sm:inline">{copied ? "Copied" : "Copy"}</span>
       </button>
 
-      <pre className="blog-pre !my-0 !w-full !p-0 !py-3 border border-gray-200 dark:border-neutral-700">
+      {/* Focusable so keyboard users can scroll long lines */}
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+      <pre tabIndex={0} className="blog-pre !my-0 !w-full !p-0 !py-3 border border-gray-200 dark:border-neutral-700">
         {children}
       </pre>
     </div>

@@ -43,7 +43,7 @@ export default function LatestPosts({
             className="flex items-center gap-3"
           >
             <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
-            <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-400 dark:text-gray-600">
+            <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
               {blogsSection.eyebrow}
             </span>
           </motion.div>
@@ -81,13 +81,13 @@ export default function LatestPosts({
             <span className="text-5xl sm:text-6xl font-black text-gray-900 dark:text-white leading-none">
               {totalBlogs}
             </span>
-            <span className="text-xs font-mono uppercase tracking-widest text-gray-500 dark:text-gray-500 mb-2">
+            <span className="text-xs font-mono uppercase tracking-widest text-gray-600 dark:text-gray-400 mb-2">
               Articles
             </span>
           </div>
           <Link
             href="/blogs"
-            className="group inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-gray-500 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors"
+            className="group inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
           >
             {blogsSection.ctaLabel}
             <FiArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />

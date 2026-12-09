@@ -28,7 +28,7 @@ export default function Utilities() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="mt-16 font-mono text-[10px] tracking-[0.35em] uppercase text-gray-400 dark:text-gray-600"
+          className="mt-16 font-mono text-[10px] tracking-[0.35em] uppercase text-gray-600 dark:text-gray-400"
         >
           Last updated — {utilities.lastUpdate}
         </motion.p>

@@ -77,7 +77,7 @@ export default function HeroSection() {
             {/* Availability badge — inverted */}
             <motion.div variants={opacityVariant}>
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gray-900 dark:bg-white text-[11px] font-semibold tracking-[0.1em] uppercase text-white dark:text-gray-900">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse [animation-iteration-count:2] flex-shrink-0" />
                 {hero.availabilityBadge}
               </span>
             </motion.div>
@@ -86,7 +86,7 @@ export default function HeroSection() {
             <div>
               <motion.p
                 variants={opacityVariant}
-                className="text-xs sm:text-sm font-light tracking-[0.5em] uppercase text-gray-500 dark:text-gray-500 mb-4"
+                className="text-xs sm:text-sm font-light tracking-[0.5em] uppercase text-gray-600 dark:text-gray-400 mb-4"
               >
                 {hero.greeting}
               </motion.p>
@@ -111,7 +111,7 @@ export default function HeroSection() {
               className="flex items-center gap-4 justify-center lg:justify-start"
             >
               <div className="h-px w-8 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
-              <p className="text-xs font-mono uppercase tracking-widest text-gray-500 dark:text-gray-500 whitespace-nowrap">
+              <p className="text-xs font-mono uppercase tracking-widest text-gray-600 dark:text-gray-400 whitespace-nowrap">
                 {hero.roleLine}
               </p>
               <div className="h-px flex-1 bg-gray-200 dark:bg-neutral-700 hidden sm:block" />
@@ -157,7 +157,7 @@ export default function HeroSection() {
               variants={opacityVariant}
               className="flex items-center gap-3 justify-center lg:justify-start"
             >
-              <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-gray-500 dark:text-gray-500">
+              <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-gray-600 dark:text-gray-400">
                 {hero.socialLabel}
               </span>
               <div className="w-px h-4 bg-gray-300 dark:bg-gray-700 flex-shrink-0" />
@@ -224,7 +224,7 @@ export default function HeroSection() {
                 <span className="text-[10px] uppercase tracking-[0.14em] text-gray-700 dark:text-gray-300 mt-1.5 font-bold">
                   {hero.experienceBadge.title}
                 </span>
-                <span className="text-[10px] text-gray-500 dark:text-gray-500">
+                <span className="text-[10px] text-gray-600 dark:text-gray-400">
                   {hero.experienceBadge.description}
                 </span>
               </motion.div>
@@ -250,12 +250,12 @@ export default function HeroSection() {
           variants={opacityVariant}
           className="hidden lg:flex flex-col items-center gap-2 absolute -bottom-4 left-1/2 -translate-x-1/2"
         >
-          <span className="text-[9px] font-mono uppercase tracking-[0.4em] text-gray-500 dark:text-gray-500">
+          <span className="text-[9px] font-mono uppercase tracking-[0.4em] text-gray-600 dark:text-gray-400">
             Scroll
           </span>
           <motion.div
             animate={{ scaleY: [0.4, 1, 0.4], opacity: [0.3, 0.9, 0.3] }}
-            transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+            transition={{ duration: 2.5, repeat: 1, ease: "easeInOut" }}
             className="w-px h-10 bg-gradient-to-b from-gray-500 dark:from-gray-400 to-transparent origin-top"
           />
         </motion.div>

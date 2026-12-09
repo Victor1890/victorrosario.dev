@@ -31,7 +31,7 @@ export default function Form() {
 
   /* Shared field class — borderless top/sides, only bottom rule */
   const fieldCls = (name: string) =>
-    `block w-full bg-transparent border-0 border-b py-3 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none transition-colors duration-200 ${
+    `block w-full bg-transparent border-0 border-b py-3 text-gray-900 dark:text-white placeholder-gray-600 dark:placeholder-gray-400 transition-colors duration-200 ${
       focusedField === name
         ? "border-gray-900 dark:border-white"
         : "border-gray-300 dark:border-gray-700"
@@ -51,7 +51,7 @@ export default function Form() {
           <motion.div variants={inputVariants} className="py-2">
             <label
               htmlFor="first_name"
-              className="block font-mono text-[9px] tracking-[0.4em] uppercase text-gray-500 dark:text-gray-500 mb-1"
+              className="block font-mono text-[9px] tracking-[0.4em] uppercase text-gray-600 dark:text-gray-400 mb-1"
             >
               First Name
             </label>
@@ -71,7 +71,7 @@ export default function Form() {
           <motion.div variants={inputVariants} className="py-2">
             <label
               htmlFor="last_name"
-              className="block font-mono text-[9px] tracking-[0.4em] uppercase text-gray-500 dark:text-gray-500 mb-1"
+              className="block font-mono text-[9px] tracking-[0.4em] uppercase text-gray-600 dark:text-gray-400 mb-1"
             >
               Last Name
             </label>
@@ -92,7 +92,7 @@ export default function Form() {
         <motion.div variants={inputVariants} className="py-2">
           <label
             htmlFor="email"
-            className="block font-mono text-[9px] tracking-[0.4em] uppercase text-gray-500 dark:text-gray-500 mb-1"
+            className="block font-mono text-[9px] tracking-[0.4em] uppercase text-gray-600 dark:text-gray-400 mb-1"
           >
             Email Address
           </label>
@@ -112,7 +112,7 @@ export default function Form() {
         <motion.div variants={inputVariants} className="py-2">
           <label
             htmlFor="subject"
-            className="block font-mono text-[9px] tracking-[0.4em] uppercase text-gray-500 dark:text-gray-500 mb-1"
+            className="block font-mono text-[9px] tracking-[0.4em] uppercase text-gray-600 dark:text-gray-400 mb-1"
           >
             Subject
           </label>
@@ -132,7 +132,7 @@ export default function Form() {
         <motion.div variants={inputVariants} className="py-2">
           <label
             htmlFor="message"
-            className="block font-mono text-[9px] tracking-[0.4em] uppercase text-gray-500 dark:text-gray-500 mb-1"
+            className="block font-mono text-[9px] tracking-[0.4em] uppercase text-gray-600 dark:text-gray-400 mb-1"
           >
             Message
           </label>
@@ -152,7 +152,7 @@ export default function Form() {
         <motion.div variants={inputVariants} className="pt-8">
           <button
             type="submit"
-            className="group relative inline-flex items-center gap-3 px-7 py-3 border border-gray-900 dark:border-white text-gray-900 dark:text-white font-semibold text-sm tracking-wide overflow-hidden hover:text-white dark:hover:text-gray-900 focus:outline-none transition-colors duration-300"
+            className="group relative inline-flex items-center gap-3 px-7 py-3 border border-gray-900 dark:border-white text-gray-900 dark:text-white font-semibold text-sm tracking-wide overflow-hidden hover:text-white dark:hover:text-gray-900 transition-colors duration-300"
           >
             {/* fill layer */}
             <span className="absolute inset-0 bg-gray-900 dark:bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" />
@@ -166,7 +166,7 @@ export default function Form() {
         {/* Privacy note */}
         <motion.p
           variants={inputVariants}
-          className="pt-5 font-mono text-[9px] tracking-[0.3em] uppercase text-gray-400 dark:text-gray-600"
+          className="pt-5 font-mono text-[9px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400"
         >
           {contact.privacyNote}
         </motion.p>

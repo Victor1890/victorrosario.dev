@@ -29,7 +29,7 @@ export default function ExperienceTimeline() {
             className="flex items-center gap-3"
           >
             <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
-            <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-500 dark:text-gray-500">
+            <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
               Career
             </span>
           </motion.div>
@@ -60,14 +60,14 @@ export default function ExperienceTimeline() {
               className="bg-white dark:bg-darkPrimary p-6 flex flex-col xs:flex-row gap-5"
             >
               {/* Logo, or the initial when the company has none */}
-              <div className="flex-shrink-0 w-12 h-12 border border-gray-200 dark:border-gray-700 overflow-hidden flex items-center justify-center bg-white font-bold text-gray-500">
+              <div className="flex-shrink-0 w-12 h-12 border border-gray-200 dark:border-gray-700 overflow-hidden flex items-center justify-center bg-white font-bold text-gray-600">
                 {experience.logo ? (
                   <Image
                     src={experience.logo}
                     width={48}
                     height={48}
                     className="object-contain w-full h-full"
-                    alt={experience.company}
+                    alt={`${experience.company} logo`}
                   />
                 ) : (
                   <span aria-hidden="true">{experience.company[0]}</span>
@@ -82,11 +82,11 @@ export default function ExperienceTimeline() {
                   <p className="text-sm text-gray-600 dark:text-gray-400">
                     {experience.company}
                   </p>
-                  <p className="text-xs font-mono text-gray-500 mt-0.5">
+                  <p className="text-xs font-mono text-gray-600 dark:text-gray-400 mt-0.5">
                     {experience.location}
                   </p>
                 </div>
-                <p className="text-xs font-mono text-gray-500 whitespace-nowrap">
+                <p className="text-xs font-mono text-gray-600 dark:text-gray-400 whitespace-nowrap">
                   {experience.date}
                 </p>
               </div>
@@ -95,7 +95,7 @@ export default function ExperienceTimeline() {
                   {experience.description}
                 </p>
               )}
-              <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-500">
+              <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400">
                 {experience.skills?.join(" · ")}
               </p>
               </div>

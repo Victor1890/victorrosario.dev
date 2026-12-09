@@ -25,7 +25,7 @@ export default function PageNotFound() {
             className="flex items-center gap-3"
           >
             <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
-            <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-500 dark:text-gray-500">
+            <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
               Error — 404
             </span>
           </motion.div>
