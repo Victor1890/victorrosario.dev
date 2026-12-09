@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { preload } from "react-dom";
 import siteConfig from "@/content/siteConfig";
+import Layout from "@/shared/components/Layout";
 import Providers from "./providers";
 import "@/styles/globals.css";
 
@@ -31,7 +32,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       {/* The theme class is added to <body> in the browser. */}
       <body suppressHydrationWarning>
-        <Providers>{children}</Providers>
+        <Providers>
+          <Layout>{children}</Layout>
+        </Providers>
       </body>
     </html>
   );

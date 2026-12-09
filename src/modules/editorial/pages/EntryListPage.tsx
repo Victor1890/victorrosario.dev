@@ -1,5 +1,3 @@
-"use client";
-
 import PageHeader from "@/shared/components/PageHeader";
 import PostSearchList from "../components/PostSearchList";
 import ProjectGrid from "../components/ProjectGrid";

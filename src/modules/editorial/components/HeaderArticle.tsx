@@ -1,5 +1,3 @@
-"use client";
-
 import PageHeader from "@/shared/components/PageHeader";
 import type { Heading } from "../libs/core";
 import TableOfContents from "./TableOfContents";

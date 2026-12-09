@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import type { Project } from "../libs/core";
 import ProjectCard from "./ProjectCard";
 

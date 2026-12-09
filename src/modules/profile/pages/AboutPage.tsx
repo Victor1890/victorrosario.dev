@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import PageHeader from "@/shared/components/PageHeader";
 import { education } from "../constants/experience";
 import ExperienceTimeline from "../components/ExperienceTimeline";
@@ -23,14 +20,9 @@ export default function About({
         className="pb-16"
       >
         {/* Prose content */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="prose-typography max-w-max"
-        >
+        <div className="animate-rise prose-typography max-w-max">
           {children}
-        </motion.div>
+        </div>
       </PageHeader>
 
       <ExperienceTimeline />

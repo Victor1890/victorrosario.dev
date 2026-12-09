@@ -1,3 +1,5 @@
+"use client";
+
 import GitHubCalendar from "react-github-calendar";
 import siteConfig from "@/content/siteConfig";
 import { useDarkMode } from "@/shared/context/darkModeContext";

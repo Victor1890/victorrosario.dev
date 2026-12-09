@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { FiExternalLink } from "react-icons/fi";
 import type { UtilityType } from "../constants/utilitiesData";
 

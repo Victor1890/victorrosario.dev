@@ -1,7 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 
 export default function PageNotFound() {
   return (

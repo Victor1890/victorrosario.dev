@@ -1,14 +1,11 @@
-"use client";
-
 import type { Entry } from "../libs/entries";
 import siteConfig from "@/content/siteConfig";
-import { FiPrinter } from "react-icons/fi";
+import PrintButton from "./PrintButton";
 import Image from "next/image";
 import Link from "next/link";
 import ScrollProgressBar from "./ScrollProgressBar";
 import TableOfContents from "./TableOfContents";
 import { getFormattedDate } from "@/shared/libs/date";
-import { motion } from "framer-motion";
 
 export default function PostArticle({
   post,
@@ -25,32 +22,17 @@ export default function PostArticle({
       {/* Page wrapper */}
       <div className="max-w-3xl mx-auto px-5 sm:px-8 xl:px-0 pb-20">
         {/* Article header */}
-        <header className="pt-10 pb-8 border-b border-gray-200 dark:border-neutral-700 space-y-6">
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.04 }}
-            className="text-4xl sm:text-5xl font-bold tracking-tight text-gray-900 dark:text-white leading-tight"
-          >
+        <header className="animate-rise pt-10 pb-8 border-b border-gray-200 dark:border-neutral-700 space-y-6">
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-gray-900 dark:text-white leading-tight">
             {post.title}
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.1 }}
-            className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed border-l-2 border-gray-300 dark:border-gray-700 pl-4"
-          >
+          <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed border-l-2 border-gray-300 dark:border-gray-700 pl-4">
             {post.excerpt}
-          </motion.p>
+          </p>
 
           {/* Meta */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.16 }}
-            className="flex flex-wrap items-center justify-between gap-4"
-          >
+          <div className="flex flex-wrap items-center justify-between gap-4">
             {/* Author */}
             <div className="flex items-center gap-3">
               <div className="relative w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border border-gray-200 dark:border-gray-700">
@@ -83,16 +65,9 @@ export default function PostArticle({
               <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400">
                 {post.readingTime.words} words
               </span>
-              <button
-                title="Print"
-                aria-label="Print"
-                onClick={() => window.print()}
-                className="ml-1 w-7 h-7 flex items-center justify-center border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:border-gray-400 dark:hover:border-gray-500 transition-colors print:hidden"
-              >
-                <FiPrinter className="w-3 h-3" />
-              </button>
+              <PrintButton />
             </div>
-          </motion.div>
+          </div>
         </header>
 
         {/* MDX body */}

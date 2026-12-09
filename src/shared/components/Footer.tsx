@@ -2,16 +2,10 @@ import Link from "next/link";
 import socialMedia from "@/content/socialMedia";
 import siteConfig from "@/content/siteConfig";
 import { navigationRoutes } from "@/shared/libs/navigation";
-import { motion } from "framer-motion";
-import { HiOutlineQrcode } from "react-icons/hi";
+import * as motion from "framer-motion/client";
+import QRCodeContainer from "@/shared/components/QRCodeContainer";
 
-export default function Footer({
-  setShowQR,
-  showQR,
-}: {
-  setShowQR: (value: boolean) => void;
-  showQR: boolean;
-}) {
+export default function Footer() {
   const navLinks = navigationRoutes.slice(0, 6);
   const moreLinks = navigationRoutes.slice(6);
 
@@ -33,7 +27,6 @@ export default function Footer({
               {siteConfig.footer.description}
             </p>
           </motion.div>
-
         </div>
 
         {/* ── Divider ── */}
@@ -78,7 +71,11 @@ export default function Footer({
                 <FooterLink
                   key={i}
                   href={`/${route}`}
-                  text={route === "rss" || route === "cv" ? route.toUpperCase() : route}
+                  text={
+                    route === "rss" || route === "cv"
+                      ? route.toUpperCase()
+                      : route
+                  }
                   isExternal={false}
                 />
               ))}
@@ -145,21 +142,7 @@ export default function Footer({
             </span>
           </div>
 
-          {/* QR button — matches contact CTA invert style */}
-          <motion.button
-            whileTap={{ scale: 0.96 }}
-            onClick={() => setShowQR(true)}
-            aria-haspopup="dialog"
-            aria-expanded={showQR}
-            className="group relative inline-flex items-center gap-2 px-4 py-2 border border-gray-900 dark:border-white text-gray-900 dark:text-white text-sm font-semibold overflow-hidden hover:text-white dark:hover:text-gray-900 transition-colors duration-300"
-            aria-label="Show QR Code"
-          >
-            <span className="absolute inset-0 bg-gray-900 dark:bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" />
-            <span className="relative z-10 flex items-center gap-2">
-              <HiOutlineQrcode className="w-4 h-4" />
-              QR Code
-            </span>
-          </motion.button>
+          <QRCodeContainer />
         </motion.div>
       </div>
     </footer>

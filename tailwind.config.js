@@ -26,8 +26,12 @@ module.exports = {
       animation: {
         wiggle: "wiggle 1s ease-in-out infinite",
         "photo-spin": "photo-spin 2s 1 linear forwards",
+        rise: "rise 0.45s ease-out",
       },
       keyframes: {
+        rise: {
+          from: { transform: "translateY(16px)" },
+        },
         wiggle: {
           "0%, 100%": { transform: "rotate(-3deg)" },
           "50%": { transform: "rotate(3deg)" },

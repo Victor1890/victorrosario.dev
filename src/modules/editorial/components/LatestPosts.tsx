@@ -1,9 +1,7 @@
-"use client";
-
 import type { Post } from "../libs/core";
 import Blog from "./PostCard";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { FiArrowRight } from "react-icons/fi";
 import siteConfig from "@/content/siteConfig";
 
