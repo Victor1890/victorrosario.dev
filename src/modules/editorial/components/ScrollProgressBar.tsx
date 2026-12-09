@@ -1,3 +1,5 @@
+"use client";
+
 import useScrollPercentage from "@/shared/hooks/useScrollPercentage";
 
 export default function ScrollProgressBar() {

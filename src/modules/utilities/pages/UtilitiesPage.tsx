@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import PageHeader from "@/shared/components/PageHeader";
 import utilities from "../constants/utilitiesData";
 import UtilitySection from "../components/UtilitySection";

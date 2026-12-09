@@ -1,3 +1,5 @@
+"use client";
+
 import { IoIosArrowUp } from "react-icons/io";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";

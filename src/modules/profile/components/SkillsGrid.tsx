@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import siteConfig from "@/content/siteConfig";
 import skills from "../constants/skillsData";

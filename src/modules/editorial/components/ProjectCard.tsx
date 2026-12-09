@@ -2,7 +2,7 @@ import { BsGithub } from "react-icons/bs";
 import { MdOutlineLink } from "react-icons/md";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import type { Project as ProjectEntry } from "../libs/core";
 
 const itemVariants = {

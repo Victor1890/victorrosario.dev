@@ -1,12 +1,10 @@
-"use client";
-
 import GitHubActivityGraph from "@/modules/stats/components/GitHubActivityGraph";
 import PageHeader from "@/shared/components/PageHeader";
 import React from "react";
 import StatsCard from "@/modules/stats/components/StatsCard";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import ContributionCalendar from "../components/ContributionCalendar";
-import { useGitHubSummary } from "../hooks/useGitHubStats";
+import GitHubSummaryCards from "../components/GitHubSummaryCards";
 
 type Stats = {
   title: string;
@@ -70,25 +68,17 @@ export default function Stats({
 }: {
   writing: { posts: number; words: number; minutes: number };
 }) {
-  const { data: github } = useGitHubSummary();
-
   const writingStats: Stats[] = [
     { title: "Total Posts", value: writing.posts.toLocaleString("en-US") },
     { title: "Words", value: writing.words.toLocaleString("en-US") },
-    { title: "Reading Minutes", value: writing.minutes.toLocaleString("en-US") },
-  ];
-
-  const githubStats: Stats[] = [
-    { title: "Repos", value: github?.repos },
-    { title: "Gists", value: github?.gists },
-    { title: "Followers", value: github?.followers },
-    { title: "Stars", value: github?.githubStars },
-    { title: "Forked", value: github?.forks },
+    {
+      title: "Reading Minutes",
+      value: writing.minutes.toLocaleString("en-US"),
+    },
   ];
 
   return (
     <>
-
       <PageHeader
         watermark="stats"
         eyebrow="Dashboard — 001"
@@ -127,17 +117,7 @@ export default function Stats({
             title="GitHub Activity"
             description="Open source contributions, repositories, and coding activity on GitHub."
           />
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
-            className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-px bg-gray-200 dark:bg-darkSecondary border border-gray-200 dark:border-darkSecondary mb-12"
-          >
-            {githubStats.map((stat, index) => (
-              <StatsCard key={index} title={stat.title} value={stat.value} />
-            ))}
-          </motion.div>
+          <GitHubSummaryCards />
 
           {/* Contribution calendar */}
           <div className="mb-12">

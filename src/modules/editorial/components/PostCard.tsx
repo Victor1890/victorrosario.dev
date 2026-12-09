@@ -3,7 +3,7 @@ import siteConfig from "@/content/siteConfig";
 import Image from "next/image";
 import Link from "next/link";
 import { getFormattedDate } from "@/shared/libs/date";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { FiArrowRight } from "react-icons/fi";
 
 const cardVariants = {

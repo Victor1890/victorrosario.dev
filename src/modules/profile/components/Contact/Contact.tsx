@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import ContactForm from "./ContactForm";
 import siteConfig from "@/content/siteConfig";
 

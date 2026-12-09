@@ -1,3 +1,5 @@
+"use client";
+
 /* Importing Modules */
 import { useEffect, useState, useRef, useCallback } from "react";
 import Link from "next/link";

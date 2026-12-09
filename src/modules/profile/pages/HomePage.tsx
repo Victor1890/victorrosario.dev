@@ -1,5 +1,3 @@
-"use client";
-
 import Contact from "@/modules/profile/components/Contact";
 import HeroSection from "@/modules/profile/components/Hero";
 import SkillSection from "@/modules/profile/components/SkillsGrid";
