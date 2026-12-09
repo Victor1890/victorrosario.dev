@@ -8,6 +8,7 @@ import { buildFeed } from "./libs/feedBuilder";
 
 export { getEntry, listEntries } from "./libs/entries";
 export { entryRoute } from "./libs/entryRoute";
+export { default as EntryDetailPage } from "./pages/EntryDetailPage";
 
 export const generateFeed = () => buildFeed(listEntries("blog"));
 

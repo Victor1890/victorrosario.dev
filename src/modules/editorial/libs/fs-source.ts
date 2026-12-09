@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "fs";
 import path from "path";
 import matter from "gray-matter";
-import { contentConfig } from "../constants/contentConfig";
+import { contentConfig } from "../constants/contentConfig.ts";
 import type { ContentSource } from "./core";
 
 export const fsSource: ContentSource = (kind) => {
