@@ -26,9 +26,9 @@ export default function Footer({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
               {siteConfig.person.name}
-            </h3>
+            </h2>
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-6 leading-relaxed max-w-xs">
               {siteConfig.footer.description}
             </p>
@@ -48,7 +48,7 @@ export default function Footer({
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
           >
-            <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-500 dark:text-gray-500 mb-3 block">
+            <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-600 dark:text-gray-400 mb-3 block">
               Navigation
             </span>
             <div className="divide-y divide-gray-200 dark:divide-neutral-700">
@@ -70,7 +70,7 @@ export default function Footer({
             viewport={{ once: true }}
             transition={{ delay: 0.15 }}
           >
-            <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-500 dark:text-gray-500 mb-3 block">
+            <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-600 dark:text-gray-400 mb-3 block">
               More
             </span>
             <div className="divide-y divide-gray-200 dark:divide-neutral-700">
@@ -92,7 +92,7 @@ export default function Footer({
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
           >
-            <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-500 dark:text-gray-500 mb-3 block">
+            <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-600 dark:text-gray-400 mb-3 block">
               Connect
             </span>
             <div className="divide-y divide-gray-200 dark:divide-neutral-700">
@@ -120,10 +120,10 @@ export default function Footer({
             <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400">
               © {new Date().getFullYear()} {siteConfig.person.name}
             </span>
-            <span className="text-gray-300 dark:text-gray-700 text-xs hidden sm:inline">
+            <span className="text-gray-600 dark:text-gray-400 text-xs hidden sm:inline">
               ·
             </span>
-            <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-gray-500 dark:text-gray-500">
+            <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-gray-600 dark:text-gray-400">
               Built with{" "}
               <Link
                 href="https://nextjs.org"
@@ -148,8 +148,10 @@ export default function Footer({
           {/* QR button — matches contact CTA invert style */}
           <motion.button
             whileTap={{ scale: 0.96 }}
-            onClick={() => setShowQR(!showQR)}
-            className="group relative inline-flex items-center gap-2 px-4 py-2 border border-gray-900 dark:border-white text-gray-900 dark:text-white text-sm font-semibold overflow-hidden hover:text-white dark:hover:text-gray-900 focus:outline-none transition-colors duration-300"
+            onClick={() => setShowQR(true)}
+            aria-haspopup="dialog"
+            aria-expanded={showQR}
+            className="group relative inline-flex items-center gap-2 px-4 py-2 border border-gray-900 dark:border-white text-gray-900 dark:text-white text-sm font-semibold overflow-hidden hover:text-white dark:hover:text-gray-900 transition-colors duration-300"
             aria-label="Show QR Code"
           >
             <span className="absolute inset-0 bg-gray-900 dark:bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" />

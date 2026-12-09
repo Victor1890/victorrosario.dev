@@ -8,7 +8,7 @@ export default function ProjectLinks({ project }: { project: Project }) {
   ].filter((link) => link.href);
 
   return (
-    <div className="flex flex-wrap gap-4 mb-10 font-mono text-[11px] tracking-[0.3em] uppercase">
+    <div className="flex flex-wrap gap-4 mb-10 text-gray-900 dark:text-white font-mono text-[11px] tracking-[0.3em] uppercase">
       <Link href="/projects">← All projects</Link>
       {links.map((link) => (
         <Link

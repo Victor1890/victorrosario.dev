@@ -56,7 +56,7 @@ export default function PostArticle({
               <div className="relative w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border border-gray-200 dark:border-gray-700">
                 <Image
                   fill
-                  alt={siteConfig.person.name}
+                  alt=""
                   src={siteConfig.person.profileImage}
                   className="object-cover"
                 />
@@ -68,7 +68,7 @@ export default function PostArticle({
                 >
                   {siteConfig.person.name}
                 </Link>
-                <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-500 dark:text-gray-500">
+                <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400">
                   {getFormattedDate(new Date(post.date))}
                 </p>
               </div>
@@ -76,17 +76,18 @@ export default function PostArticle({
 
             {/* Reading stats + print */}
             <div className="flex items-center gap-3">
-              <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-500 dark:text-gray-500">
+              <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400">
                 {post.readingTime.text}
               </span>
-              <span className="text-gray-300 dark:text-gray-700">·</span>
-              <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-500 dark:text-gray-500">
+              <span className="text-gray-600 dark:text-gray-400">·</span>
+              <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400">
                 {post.readingTime.words} words
               </span>
               <button
                 title="Print"
+                aria-label="Print"
                 onClick={() => window.print()}
-                className="ml-1 w-7 h-7 flex items-center justify-center border border-gray-200 dark:border-gray-700 text-gray-400 hover:text-gray-900 dark:hover:text-white hover:border-gray-400 dark:hover:border-gray-500 transition-colors print:hidden"
+                className="ml-1 w-7 h-7 flex items-center justify-center border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:border-gray-400 dark:hover:border-gray-500 transition-colors print:hidden"
               >
                 <FiPrinter className="w-3 h-3" />
               </button>

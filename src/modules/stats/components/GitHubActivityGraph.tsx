@@ -36,7 +36,7 @@ function ChartSectionHeading({
         className="flex items-center gap-3"
       >
         <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
-        <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-500 dark:text-gray-500">
+        <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
           Activity
         </span>
       </motion.div>
@@ -82,6 +82,8 @@ export default function GitHubActivityGraph() {
               width={730}
               height={250}
               data={githubActivity?.contributions}
+              title="GitHub contributions per day"
+              accessibilityLayer
               margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
             >
               <defs>
@@ -111,7 +113,6 @@ export default function GitHubActivityGraph() {
                 strokeWidth={3}
                 type="monotone"
                 dataKey="contributionCount"
-                aria-label="count"
                 stroke={isDarkMode ? "#26a641" : "#216e39"}
                 fillOpacity={1}
                 fill="url(#colorUv)"
@@ -134,6 +135,8 @@ export default function GitHubActivityGraph() {
               width={730}
               height={250}
               data={githubActivity?.contributionCountByDayOfWeek}
+              title="GitHub contributions per weekday"
+              accessibilityLayer
               margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
             >
               <CartesianGrid
@@ -304,7 +307,6 @@ function LoadingAreaChart() {
           strokeWidth={3}
           type="monotone"
           dataKey="contributionCount"
-          aria-label="count"
           stroke={isDarkMode ? "#404040" : "#ababab"}
           fillOpacity={1}
           fill="url(#colorUv)"

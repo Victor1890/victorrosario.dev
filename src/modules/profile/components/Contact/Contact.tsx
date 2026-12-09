@@ -34,7 +34,7 @@ export default function Contact() {
               className="flex items-center gap-3"
             >
               <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
-              <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-400 dark:text-gray-600">
+              <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
                 {contact.eyebrow}
               </span>
             </motion.div>
@@ -68,7 +68,7 @@ export default function Contact() {
             transition={{ delay: 0.15 }}
             className="flex flex-col items-start lg:items-end gap-1 flex-shrink-0"
           >
-            <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-gray-400 dark:text-gray-600">
+            <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-gray-600 dark:text-gray-400">
               Or reach me directly
             </span>
             <a
@@ -88,7 +88,7 @@ export default function Contact() {
           className="flex items-center gap-4 mb-12"
         >
           <div className="h-px flex-1 bg-gray-300 dark:bg-neutral-700" />
-          <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-500 dark:text-gray-700">
+          <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-600 dark:text-gray-400">
             Send a Message
           </span>
           <div className="h-px flex-1 bg-gray-300 dark:bg-neutral-700" />
@@ -117,12 +117,12 @@ export default function Contact() {
           >
             {/* Status */}
             <div className="pb-6">
-              <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-400 dark:text-gray-600 mb-3 block">
+              <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-600 dark:text-gray-400 mb-3 block">
                 Current Status
               </span>
               <div className="flex items-center gap-2.5">
                 <span className="relative flex h-2.5 w-2.5 flex-shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
+                  <span className="animate-ping [animation-iteration-count:5] absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
                 </span>
                 <span className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -144,7 +144,7 @@ export default function Contact() {
                   transition={{ delay: 0.35 + i * 0.06 }}
                   className="flex justify-between items-center py-4"
                 >
-                  <span className="font-mono text-[9px] tracking-[0.35em] uppercase text-gray-400 dark:text-gray-500">
+                  <span className="font-mono text-[9px] tracking-[0.35em] uppercase text-gray-600 dark:text-gray-400">
                     {label}
                   </span>
                   <span className="text-sm font-medium text-gray-900 dark:text-white">

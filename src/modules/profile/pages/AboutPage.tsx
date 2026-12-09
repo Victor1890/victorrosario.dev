@@ -52,7 +52,7 @@ export default function About({
               <p className="text-sm text-gray-600 dark:text-gray-400">
                 {item.school}
               </p>
-              <p className="text-xs font-mono text-gray-500 mt-0.5">
+              <p className="text-xs font-mono text-gray-600 dark:text-gray-400 mt-0.5">
                 {item.date} · {item.location}
               </p>
             </div>

@@ -1,5 +1,6 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
+import jsxA11y from "eslint-plugin-jsx-a11y";
 
 const modules = ["editorial", "stats", "profile", "utilities"];
 
@@ -14,6 +15,8 @@ const restrict = (files, regex, message, ignores = []) => ({
 
 export default defineConfig([
   ...nextVitals,
+  // eslint-config-next already registers the plugin, so add only its rules.
+  { rules: jsxA11y.flatConfigs.recommended.rules },
   {
     rules: {
       "react/no-unescaped-entities": "off",

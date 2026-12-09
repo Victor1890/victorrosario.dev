@@ -97,8 +97,26 @@ body.dark {
   background-color: #393e41;
 }
 
-.lock-scroll {
-  overflow: hidden !important;
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid #111827;
+  outline-offset: 2px;
+}
+.dark :focus-visible {
+  outline-color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* For preventing the blue highlight color box on tap(click) */
@@ -212,6 +230,9 @@ div[data-theme="light"] {
   animation: marquee 40s linear infinite;
   will-change: transform;
 }
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
 
 /* Hero section diagonal stripe decorator */
 .hero-stripe {
@@ -246,9 +267,6 @@ div[data-theme="light"] {
 @layer base {
   body {
     @apply font-inter bg-darkWhite;
-  }
-  button {
-    @apply outline-none;
   }
   hr {
     @apply !mx-auto !w-1/2 h-0.5 !bg-gray-700 dark:!bg-gray-300 border-0 !rounded-full;

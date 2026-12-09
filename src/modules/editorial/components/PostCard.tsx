@@ -19,10 +19,12 @@ export default function Blog({
   blog,
   animate = false,
   index,
+  heading: Heading = "h3",
 }: {
   blog: Post;
   animate?: boolean;
   index?: number;
+  heading?: "h2" | "h3";
 }) {
   return (
     <motion.article
@@ -41,41 +43,41 @@ export default function Blog({
       >
         {/* Article index */}
         {index !== undefined && (
-          <span className="text-[10px] font-mono text-gray-300 dark:text-gray-700 w-5 flex-shrink-0 select-none self-start mt-1.5">
+          <span className="text-[10px] font-mono text-gray-600 dark:text-gray-400 w-5 flex-shrink-0 select-none self-start mt-1.5">
             {String(index + 1).padStart(2, "0")}
           </span>
         )}
 
         {/* Content */}
         <div className="flex-1 min-w-0 space-y-2">
-          <h3 className="font-bold text-lg leading-snug text-gray-900 dark:text-white line-clamp-2 group-hover:text-gray-700 dark:group-hover:text-gray-300 transition-colors">
+          <Heading className="font-bold text-lg leading-snug text-gray-900 dark:text-white line-clamp-2 group-hover:text-gray-700 dark:group-hover:text-gray-300 transition-colors">
             {blog.title}
-          </h3>
-          <p className="text-sm text-gray-500 dark:text-gray-500 line-clamp-2 leading-relaxed hidden sm:block">
+          </Heading>
+          <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-2 leading-relaxed hidden sm:block">
             {blog.excerpt}
           </p>
           {/* Meta row */}
           <div className="flex items-center gap-2 pt-0.5 flex-wrap">
             <div className="relative w-4 h-4 rounded-full overflow-hidden flex-shrink-0">
               <Image
-                alt={siteConfig.person.name}
+                alt=""
                 fill
                 src={siteConfig.person.profileImage}
                 className="object-cover object-top"
               />
             </div>
-            <span className="text-[11px] font-mono text-gray-400 dark:text-gray-600">
+            <span className="text-[11px] font-mono text-gray-600 dark:text-gray-400">
               {siteConfig.person.name}
             </span>
             <span className="text-gray-200 dark:text-neutral-700">·</span>
-            <span className="text-[11px] font-mono text-gray-400 dark:text-gray-600">
+            <span className="text-[11px] font-mono text-gray-600 dark:text-gray-400">
               {getFormattedDate(new Date(blog.date))}
             </span>
           </div>
         </div>
 
         {/* Arrow */}
-        <FiArrowRight className="w-4 h-4 text-gray-300 dark:text-gray-700 group-hover:text-gray-900 dark:group-hover:text-white group-hover:translate-x-0.5 transition-all flex-shrink-0 hidden sm:block" />
+        <FiArrowRight className="w-4 h-4 text-gray-600 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white group-hover:translate-x-0.5 transition-all flex-shrink-0 hidden sm:block" />
       </Link>
     </motion.article>
   );

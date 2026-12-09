@@ -21,6 +21,7 @@ const itemVariants = {
 
 export default function SkillSection() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [paused, setPaused] = useState(false);
   const { skillsSection } = siteConfig.home;
 
   const categories = useMemo(() => {
@@ -67,7 +68,7 @@ export default function SkillSection() {
             className="flex items-center gap-3"
           >
             <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
-            <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-400 dark:text-gray-500">
+            <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
               {skillsSection.eyebrow}
             </span>
           </motion.div>
@@ -105,7 +106,7 @@ export default function SkillSection() {
             <span className="text-5xl sm:text-6xl font-black text-gray-900 dark:text-white leading-none">
               {skills.length}
             </span>
-            <span className="text-xs font-mono uppercase tracking-widest text-gray-500 dark:text-gray-500 mb-2">
+            <span className="text-xs font-mono uppercase tracking-widest text-gray-600 dark:text-gray-400 mb-2">
               Technologies
             </span>
           </div>
@@ -114,7 +115,8 @@ export default function SkillSection() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500 dark:text-gray-500 hover:text-gray-900 dark:hover:text-gray-200 transition-colors"
+                aria-pressed={selectedCategory === cat}
+                className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 transition-colors"
               >
                 <span
                   className={`w-1 h-1 rounded-full transition-colors ${
@@ -124,7 +126,7 @@ export default function SkillSection() {
                   }`}
                 />
                 {cat}
-                <span className="opacity-60">({categoryCounts[cat]})</span>
+                <span>({categoryCounts[cat]})</span>
               </button>
             ))}
           </div>
@@ -138,7 +140,12 @@ export default function SkillSection() {
         viewport={{ once: true }}
         className="relative my-10 overflow-hidden border-y border-gray-200 dark:border-neutral-700 py-3.5"
       >
-        <div className="flex animate-marquee gap-10 w-max">
+        {/* Decorative: the grid below lists the same skills */}
+        <div
+          className="flex animate-marquee gap-10 w-max"
+          style={paused ? { animationPlayState: "paused" } : undefined}
+          aria-hidden="true"
+        >
           {[...skills, ...skills].map((skill, i) => {
             const Icon = skill.Icon;
             return (
@@ -147,7 +154,7 @@ export default function SkillSection() {
                 className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 select-none"
               >
                 {/* @ts-ignore */}
-                <Icon className="w-3.5 h-3.5 flex-shrink-0" />
+                <Icon className="w-3.5 h-3.5 flex-shrink-0" aria-hidden />
                 <span className="text-[10px] font-mono uppercase tracking-[0.25em] whitespace-nowrap">
                   {skill.name}
                 </span>
@@ -160,6 +167,14 @@ export default function SkillSection() {
         <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-darkWhite dark:from-darkPrimary to-transparent pointer-events-none" />
       </motion.div>
 
+      <button
+        type="button"
+        onClick={() => setPaused(!paused)}
+        className="-mt-8 mb-6 ml-auto block font-mono text-[10px] uppercase tracking-[0.2em] text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white motion-reduce:hidden"
+      >
+        {paused ? "Play" : "Pause"} animation
+      </button>
+
       {/* ── Category filter ── */}
       <motion.div
         initial={{ opacity: 0, y: -8 }}
@@ -171,6 +186,7 @@ export default function SkillSection() {
           <button
             key={cat}
             onClick={() => setSelectedCategory(cat)}
+            aria-pressed={selectedCategory === cat}
             className={`px-4 py-2 text-xs font-semibold font-mono uppercase tracking-wide transition-all duration-200 ${
               selectedCategory === cat
                 ? "bg-gray-900 dark:bg-white text-white dark:text-gray-900"
@@ -178,9 +194,7 @@ export default function SkillSection() {
             }`}
           >
             {cat}
-            <span className="ml-1.5 opacity-50 text-[9px]">
-              {categoryCounts[cat]}
-            </span>
+            <span className="ml-1.5 text-[9px]">{categoryCounts[cat]}</span>
           </button>
         ))}
       </motion.div>
@@ -211,7 +225,10 @@ export default function SkillSection() {
               {/* Icon */}
               <div className="relative flex-shrink-0 w-8 h-8 bg-gray-100 dark:bg-white/10 group-hover:bg-gray-900 dark:group-hover:bg-white flex items-center justify-center transition-colors duration-200">
                 {/* @ts-ignore */}
-                <Icon className="w-4 h-4 text-gray-700 dark:text-gray-300 group-hover:text-white dark:group-hover:text-gray-900 transition-colors duration-200" />
+                <Icon
+                  aria-hidden
+                  className="w-4 h-4 text-gray-700 dark:text-gray-300 group-hover:text-white dark:group-hover:text-gray-900 transition-colors duration-200"
+                />
               </div>
 
               {/* Name */}
