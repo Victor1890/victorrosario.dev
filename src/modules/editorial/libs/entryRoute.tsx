@@ -2,28 +2,21 @@ import type { Metadata } from "next";
 import siteConfig from "@/content/siteConfig";
 import { buildMetadata } from "@/shared/libs/metadata";
 import EntryDetailPage from "../pages/EntryDetailPage";
-import { getEntry, listEntries } from "./entries";
+import { content } from "./entries";
+import { createEntryResolution } from "./entryResolution";
 
 type Props = { params: Promise<{ slug: string }> };
+
+const resolution = createEntryResolution(content, siteConfig.person.name);
 
 /* Everything a `[slug]` route needs for one kind of entry. */
 export function entryRoute(kind: "blog" | "project") {
   return {
-    generateStaticParams: () =>
-      listEntries(kind).map(({ slug }) => ({ slug })),
+    generateStaticParams: () => resolution.staticParams(kind),
 
     async generateMetadata({ params }: Props): Promise<Metadata> {
-      const entry = getEntry(kind, (await params).slug);
-
-      return buildMetadata(
-        {
-          title: `${entry.title} - ${siteConfig.person.name}`,
-          description: entry.excerpt,
-          image: entry.image,
-          keywords: entry.keywords,
-        },
-        entry.href,
-      );
+      const { data, path } = resolution.pageData(kind, (await params).slug);
+      return buildMetadata(data, path);
     },
 
     async Page({ params }: Props) {

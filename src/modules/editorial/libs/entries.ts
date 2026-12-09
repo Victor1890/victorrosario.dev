@@ -10,7 +10,7 @@ export type Entry<K extends Kind> = Summary<K> & {
   body: ReactNode;
 };
 
-const content = createContent(fsSource);
+export const content = createContent(fsSource);
 
 /* Projects in their hand-picked order; everything else newest first. */
 export const listEntries = <K extends Kind>(kind: K): Summary<K>[] =>

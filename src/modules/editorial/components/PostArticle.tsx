@@ -5,12 +5,12 @@ import siteConfig from "@/content/siteConfig";
 import { FiPrinter } from "react-icons/fi";
 import Image from "next/image";
 import Link from "next/link";
-import ScrollProgressBar from "@/modules/editorial/components/ScrollProgressBar";
-import TableOfContents from "@/modules/editorial/components/TableOfContents";
+import ScrollProgressBar from "./ScrollProgressBar";
+import TableOfContents from "./TableOfContents";
 import { getFormattedDate } from "@/shared/libs/date";
 import { motion } from "framer-motion";
 
-export default function BlogLayout({
+export default function PostArticle({
   post,
   children,
 }: {

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import pageMeta from "@/content/meta";
 import { listEntries } from "@/modules/editorial/server";
 import { buildMetadata } from "@/shared/libs/metadata";
-import { PostListPage } from "@/modules/editorial";
+import { EntryListPage } from "@/modules/editorial";
 
 export const metadata: Metadata = buildMetadata(pageMeta.blogs, "/blogs");
 
 export default function Page() {
-  return <PostListPage blogs={listEntries("blog")} />;
+  return <EntryListPage kind="blog" entries={listEntries("blog")} />;
 }
