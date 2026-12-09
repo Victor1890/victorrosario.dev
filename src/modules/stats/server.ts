@@ -1,7 +1,8 @@
-/* GitHub numbers for the `/api/stats/*` routes. Server only. */
+/* GitHub numbers for the stats page. Server only. */
 import "server-only";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import siteConfig from "@/content/siteConfig";
-import { CACHE_CONTROL, CONTRIBUTION_DAYS } from "./constants/statsConfig";
+import { CONTRIBUTION_DAYS } from "./constants/statsConfig";
 import { createGitHubClient, GitHubUnavailable } from "./libs/githubClient";
 import { toContributionActivity, toRepoTotals } from "./libs/statsMapper";
 import type { ContributionActivity, GitHubSummary } from "./libs/types";
@@ -13,26 +14,23 @@ const github = () =>
     fetch,
   });
 
-const unavailable = (error: string) =>
-  Response.json(
-    { error },
-    { status: 503, headers: { "Cache-Control": "no-store" } },
-  );
-
-async function respond(load: () => Promise<unknown>) {
+/*
+ * Returns null when GitHub fails during the build. Later, it throws instead,
+ * so Next.js keeps serving the last page that had numbers.
+ */
+async function load<T>(request: () => Promise<T>): Promise<T | null> {
   try {
-    return Response.json(await load(), {
-      headers: { "Cache-Control": CACHE_CONTROL },
-    });
+    return await request();
   } catch (error) {
-    if (!(error instanceof GitHubUnavailable)) throw error;
+    const building = process.env.NEXT_PHASE === PHASE_PRODUCTION_BUILD;
+    if (!building || !(error instanceof GitHubUnavailable)) throw error;
     console.error(error.message);
-    return unavailable(error.message);
+    return null;
   }
 }
 
-export const githubSummaryResponse = () =>
-  respond(async (): Promise<GitHubSummary> => {
+export const getGitHubSummary = () =>
+  load(async (): Promise<GitHubSummary> => {
     const client = github();
     const [profile, repositories] = await Promise.all([
       client.profile(),
@@ -47,11 +45,11 @@ export const githubSummaryResponse = () =>
     };
   });
 
-export async function githubContributionResponse() {
+export async function getContributionActivity() {
   // GitHub's GraphQL API requires a token.
-  if (!process.env.GITHUB_TOKEN) return unavailable("GITHUB_TOKEN is not set");
+  if (!process.env.GITHUB_TOKEN) return null;
 
-  return respond(async (): Promise<ContributionActivity> => {
+  return load(async (): Promise<ContributionActivity> => {
     const day = 24 * 60 * 60 * 1000;
     // Include the next day in case this server is behind GitHub.
     const calendar = await github().contributions(

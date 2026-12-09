@@ -1,19 +1,12 @@
-import GitHubActivityGraph from "@/modules/stats/components/GitHubActivityGraph";
 import PageHeader from "@/shared/components/PageHeader";
 import React from "react";
 import StatsCard from "@/modules/stats/components/StatsCard";
-import * as motion from "framer-motion/client";
-import ContributionCalendar from "../components/ContributionCalendar";
-import GitHubSummaryCards from "../components/GitHubSummaryCards";
+import LazyCharts from "../components/LazyCharts";
+import type { ContributionActivity, GitHubSummary } from "../libs/types";
 
 type Stats = {
   title: string;
   value?: string | number;
-};
-
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.06 } },
 };
 
 /* Shared section-header used by each sub-section */
@@ -28,36 +21,19 @@ function SectionHeading({
 }) {
   return (
     <div className="mb-8 space-y-3">
-      <motion.div
-        initial={{ opacity: 0, x: -16 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        className="flex items-center gap-3"
-      >
+      <div className="flex items-center gap-3">
         <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
         <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
           {eyebrow}
         </span>
-      </motion.div>
-      <motion.h2
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.08 }}
-        className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white"
-      >
+      </div>
+      <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
         {title}
-      </motion.h2>
+      </h2>
       {description && (
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.14 }}
-          className="text-sm text-gray-600 dark:text-gray-400 border-l-2 border-gray-300 dark:border-gray-700 pl-4 py-0.5 max-w-2xl"
-        >
+        <p className="text-sm text-gray-600 dark:text-gray-400 border-l-2 border-gray-300 dark:border-gray-700 pl-4 py-0.5 max-w-2xl">
           {description}
-        </motion.p>
+        </p>
       )}
     </div>
   );
@@ -65,9 +41,21 @@ function SectionHeading({
 
 export default function Stats({
   writing,
+  github,
+  activity,
 }: {
   writing: { posts: number; words: number; minutes: number };
+  github: GitHubSummary | null;
+  activity: ContributionActivity | null;
 }) {
+  const githubStats: Stats[] = [
+    { title: "Repos", value: github?.repos ?? "—" },
+    { title: "Gists", value: github?.gists ?? "—" },
+    { title: "Followers", value: github?.followers ?? "—" },
+    { title: "Stars", value: github?.githubStars ?? "—" },
+    { title: "Forked", value: github?.forks ?? "—" },
+  ];
+
   const writingStats: Stats[] = [
     { title: "Total Posts", value: writing.posts.toLocaleString("en-US") },
     { title: "Words", value: writing.words.toLocaleString("en-US") },
@@ -95,17 +83,11 @@ export default function Stats({
             title="Blog Statistics"
             description="Articles published on this site."
           />
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
-            className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-3 gap-px bg-gray-200 dark:bg-darkSecondary border border-gray-200 dark:border-darkSecondary"
-          >
+          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-3 gap-px bg-gray-200 dark:bg-darkSecondary border border-gray-200 dark:border-darkSecondary">
             {writingStats.map((stat, index) => (
               <StatsCard key={index} title={stat.title} value={stat.value} />
             ))}
-          </motion.div>
+          </div>
         </div>
 
         {/* ═══════════════════════════════════════════ */}
@@ -117,15 +99,13 @@ export default function Stats({
             title="GitHub Activity"
             description="Open source contributions, repositories, and coding activity on GitHub."
           />
-          <GitHubSummaryCards />
-
-          {/* Contribution calendar */}
-          <div className="mb-12">
-            <ContributionCalendar />
+          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-px bg-gray-200 dark:bg-darkSecondary border border-gray-200 dark:border-darkSecondary mb-12">
+            {githubStats.map((stat) => (
+              <StatsCard key={stat.title} {...stat} />
+            ))}
           </div>
 
-          {/* GitHub charts — 2 col grid */}
-          <GitHubActivityGraph />
+          <LazyCharts activity={activity} />
         </div>
       </PageHeader>
     </>

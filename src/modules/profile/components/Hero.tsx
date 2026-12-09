@@ -1,15 +1,13 @@
 import Image from "next/image";
+import localFont from "next/font/local";
 import Link from "next/link";
 import * as motion from "framer-motion/client";
-import {
-  FiDownload,
-  FiArrowRight,
-  FiGithub,
-  FiLinkedin,
-} from "react-icons/fi";
+import { FiDownload, FiArrowRight, FiGithub, FiLinkedin } from "react-icons/fi";
 import { opacityVariant, popUp } from "@/shared/libs/motionVariants";
 import { featuredSocialLinks } from "@/content/siteConfig";
 import siteConfig from "@/content/siteConfig";
+
+const sarina = localFont({ src: "../fonts/Sarina-400.woff2", weight: "400" });
 
 const socialIconMap = {
   github: FiGithub,
@@ -99,7 +97,9 @@ export default function HeroSection() {
                   {siteConfig.person.firstName}
                 </span>
                 <br />
-                <span className="font-sarina font-normal text-gray-900 dark:text-white">
+                <span
+                  className={`${sarina.className} font-normal text-gray-900 dark:text-white`}
+                >
                   {siteConfig.person.lastName}
                 </span>
               </motion.h1>
@@ -209,6 +209,8 @@ export default function HeroSection() {
                   fill
                   alt={siteConfig.person.name}
                   preload
+                  fetchPriority="high"
+                  sizes="(min-width: 1280px) 350px, (min-width: 1024px) 240px, (min-width: 640px) 290px, 260px"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/35 to-transparent pointer-events-none" />
               </div>

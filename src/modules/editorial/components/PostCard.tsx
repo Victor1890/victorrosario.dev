@@ -62,6 +62,7 @@ export default function Blog({
               <Image
                 alt=""
                 fill
+                sizes="16px"
                 src={siteConfig.person.profileImage}
                 className="object-cover object-top"
               />
