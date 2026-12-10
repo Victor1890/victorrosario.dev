@@ -23,7 +23,7 @@ export default function LatestPosts({
     <section className="pt-20 sm:pt-24 relative overflow-hidden">
       {/* Section number watermark */}
       <div
-        className="absolute -right-2 top-6 font-black select-none pointer-events-none leading-none tracking-tighter bg-gradient-to-b from-gray-200 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
+        className="absolute -right-2 top-6 font-black select-none pointer-events-none leading-none tracking-tighter bg-linear-to-b from-gray-200 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
         style={{ fontSize: "clamp(5rem, 16vw, 13rem)" }}
         aria-hidden="true"
       >
@@ -40,7 +40,7 @@ export default function LatestPosts({
             viewport={{ once: true }}
             className="flex items-center gap-3"
           >
-            <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
+            <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 shrink-0" />
             <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
               {blogsSection.eyebrow}
             </span>
@@ -73,7 +73,7 @@ export default function LatestPosts({
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.15 }}
-          className="flex flex-col items-start lg:items-end gap-3 flex-shrink-0"
+          className="flex flex-col items-start lg:items-end gap-3 shrink-0"
         >
           <div className="flex items-end gap-2">
             <span className="text-5xl sm:text-6xl font-black text-gray-900 dark:text-white leading-none">

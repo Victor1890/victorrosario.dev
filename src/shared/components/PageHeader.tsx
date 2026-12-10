@@ -29,7 +29,7 @@ export default function PageHeader({
     >
       {/* Watermark */}
       <div
-        className="absolute -right-2 top-8 font-black select-none pointer-events-none leading-none tracking-tighter bg-gradient-to-b from-gray-300 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
+        className="absolute -right-2 top-8 font-black select-none pointer-events-none leading-none tracking-tighter bg-linear-to-b from-gray-300 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
         style={{ fontSize: "clamp(5rem, 16vw, 13rem)" }}
         aria-hidden="true"
       >
@@ -40,7 +40,7 @@ export default function PageHeader({
         {/* Header */}
         <div className="animate-rise space-y-4 mb-12 max-w-2xl">
           <div className="flex items-center gap-3">
-            <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
+            <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 shrink-0" />
             <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
               {eyebrow}
             </span>

@@ -77,7 +77,7 @@ export default function TopNavbar() {
           <Link
             href="/"
             aria-label="Home"
-            className="flex items-center gap-2.5 flex-shrink-0"
+            className="flex items-center gap-2.5 shrink-0"
           >
             <Logo className="w-7 h-7 text-black dark:text-white" />
           </Link>
@@ -230,7 +230,7 @@ const MobileMenu = ({
 
       {/* Watermark */}
       <div
-        className="absolute right-4 top-16 font-black select-none pointer-events-none leading-none tracking-tighter bg-gradient-to-b from-gray-200 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
+        className="absolute right-4 top-16 font-black select-none pointer-events-none leading-none tracking-tighter bg-linear-to-b from-gray-200 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
         style={{ fontSize: "clamp(4rem, 20vw, 7rem)" }}
         aria-hidden="true"
       >

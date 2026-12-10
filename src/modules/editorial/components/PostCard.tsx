@@ -35,7 +35,7 @@ export default function Blog({
       className="group relative border-b border-gray-300 dark:border-neutral-700 last:border-0"
     >
       {/* Left accent bar */}
-      <div className="absolute left-0 inset-y-0 w-0.5 bg-gray-900 dark:bg-white origin-center scale-y-0 group-hover:scale-y-100 transition-transform duration-200 rounded-sm" />
+      <div className="absolute left-0 inset-y-0 w-0.5 bg-gray-900 dark:bg-white origin-center scale-y-0 group-hover:scale-y-100 transition-transform duration-200 rounded-xs" />
 
       <Link
         href={blog.href}
@@ -43,7 +43,7 @@ export default function Blog({
       >
         {/* Article index */}
         {index !== undefined && (
-          <span className="text-[10px] font-mono text-gray-600 dark:text-gray-400 w-5 flex-shrink-0 select-none self-start mt-1.5">
+          <span className="text-[10px] font-mono text-gray-600 dark:text-gray-400 w-5 shrink-0 select-none self-start mt-1.5">
             {String(index + 1).padStart(2, "0")}
           </span>
         )}
@@ -58,7 +58,7 @@ export default function Blog({
           </p>
           {/* Meta row */}
           <div className="flex items-center gap-2 pt-0.5 flex-wrap">
-            <div className="relative w-4 h-4 rounded-full overflow-hidden flex-shrink-0">
+            <div className="relative w-4 h-4 rounded-full overflow-hidden shrink-0">
               <Image
                 alt=""
                 fill
@@ -78,7 +78,7 @@ export default function Blog({
         </div>
 
         {/* Arrow */}
-        <FiArrowRight className="w-4 h-4 text-gray-600 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white group-hover:translate-x-0.5 transition-all flex-shrink-0 hidden sm:block" />
+        <FiArrowRight className="w-4 h-4 text-gray-600 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0 hidden sm:block" />
       </Link>
     </motion.article>
   );

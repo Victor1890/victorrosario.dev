@@ -38,11 +38,11 @@ export default function HeroSection() {
       />
 
       {/* ── Bottom fade ── */}
-      <div className="absolute bottom-0 inset-x-0 h-56 bg-gradient-to-t from-white dark:from-darkPrimary to-transparent pointer-events-none" />
+      <div className="absolute bottom-0 inset-x-0 h-56 bg-linear-to-t from-white dark:from-darkPrimary to-transparent pointer-events-none" />
 
       {/* ── Initials — gradient emboss ── */}
       <div
-        className="absolute -right-4 top-1/2 -translate-y-1/2 font-black select-none pointer-events-none leading-none tracking-tighter bg-gradient-to-b from-gray-200 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
+        className="absolute -right-4 top-1/2 -translate-y-1/2 font-black select-none pointer-events-none leading-none tracking-tighter bg-linear-to-b from-gray-200 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
         style={{ fontSize: "clamp(8rem, 24vw, 22rem)" }}
         aria-hidden="true"
       >
@@ -74,8 +74,8 @@ export default function HeroSection() {
           <div className="lg:col-span-3 flex flex-col gap-7 text-center lg:text-left">
             {/* Availability badge — inverted */}
             <motion.div variants={opacityVariant}>
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gray-900 dark:bg-white text-[11px] font-semibold tracking-[0.1em] uppercase text-white dark:text-gray-900">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse [animation-iteration-count:2] flex-shrink-0" />
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gray-900 dark:bg-white text-[11px] font-semibold tracking-widest uppercase text-white dark:text-gray-900">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse [animation-iteration-count:2] shrink-0" />
                 {hero.availabilityBadge}
               </span>
             </motion.div>
@@ -110,7 +110,7 @@ export default function HeroSection() {
               variants={opacityVariant}
               className="flex items-center gap-4 justify-center lg:justify-start"
             >
-              <div className="h-px w-8 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
+              <div className="h-px w-8 bg-gray-400 dark:bg-gray-600 shrink-0" />
               <p className="text-xs font-mono uppercase tracking-widest text-gray-600 dark:text-gray-400 whitespace-nowrap">
                 {hero.roleLine}
               </p>
@@ -120,7 +120,7 @@ export default function HeroSection() {
             {/* Bio — left accent border */}
             <motion.p
               variants={opacityVariant}
-              className="text-base sm:text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-lg mx-auto lg:mx-0 border-l-2 border-gray-300 dark:border-gray-700 pl-5 py-1"
+              className="text-base sm:text-lg text-gray-600 dark:text-gray-400 leading-relaxed sm:leading-7 max-w-lg mx-auto lg:mx-0 border-l-2 border-gray-300 dark:border-gray-700 pl-5 py-1"
             >
               {hero.tagline}
             </motion.p>
@@ -160,7 +160,7 @@ export default function HeroSection() {
               <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-gray-600 dark:text-gray-400">
                 {hero.socialLabel}
               </span>
-              <div className="w-px h-4 bg-gray-300 dark:bg-gray-700 flex-shrink-0" />
+              <div className="w-px h-4 bg-gray-300 dark:bg-gray-700 shrink-0" />
               {featuredSocialLinks.map((socialLink) => {
                 const Icon =
                   socialIconMap[socialLink.icon as keyof typeof socialIconMap];
@@ -202,7 +202,7 @@ export default function HeroSection() {
               />
 
               {/* Profile image */}
-              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-2xl shadow-gray-300 dark:shadow-black/60">
+              <div className="relative aspect-3/4 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-2xl shadow-gray-300 dark:shadow-black/60">
                 <Image
                   src={siteConfig.person.profileImage}
                   className="object-cover object-top w-full h-full grayscale hover:grayscale-0 transition-all duration-700"
@@ -212,7 +212,7 @@ export default function HeroSection() {
                   fetchPriority="high"
                   sizes="(min-width: 1280px) 350px, (min-width: 1024px) 240px, (min-width: 640px) 290px, 260px"
                 />
-                <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/35 to-transparent pointer-events-none" />
+                <div className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-black/35 to-transparent pointer-events-none" />
               </div>
 
               {/* Floating card — years */}
@@ -258,7 +258,7 @@ export default function HeroSection() {
           <motion.div
             animate={{ scaleY: [0.4, 1, 0.4], opacity: [0.3, 0.9, 0.3] }}
             transition={{ duration: 2.5, repeat: 1, ease: "easeInOut" }}
-            className="w-px h-10 bg-gradient-to-b from-gray-500 dark:from-gray-400 to-transparent origin-top"
+            className="w-px h-10 bg-linear-to-b from-gray-500 dark:from-gray-400 to-transparent origin-top"
           />
         </motion.div>
       </div>

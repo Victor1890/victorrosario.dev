@@ -1,216 +1,289 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-body,
-html {
-  overflow-x: hidden;
-  scroll-behavior: auto;
-}
-body::-webkit-scrollbar {
-  width: 6px;
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-*: initial;
+  --font-inter: var(--font-inter-face), sans-serif;
+  --font-barlow: var(--font-barlow-face), sans-serif;
+  --font-mono: monospace;
+
+  --color-darkPrimary: #181a1b;
+  --color-darkSecondary: #25282a;
+  --color-darkWhite: #f2f5fa;
+  --color-dark-3: #b8b8b8;
+
+  --list-style-type-square: square;
+  --list-style-type-roman: upper-roman;
+
+  --animate-wiggle: wiggle 1s ease-in-out infinite;
+  --animate-photo-spin: photo-spin 2s 1 linear forwards;
+  --animate-rise: rise 0.45s ease-out;
+
+  --breakpoint-3xl: 2000px;
+  --breakpoint-xs: 480px;
+
+  @keyframes rise {
+    from {
+      transform: translateY(16px);
+    }
+  }
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(-3deg);
+    }
+    50% {
+      transform: rotate(3deg);
+    }
+  }
+  @keyframes photo-spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
 }
 
-/* Adding Scroll Margin for top */
-* {
-  scroll-margin-top: 80px;
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
 }
-@media screen and (max-width: 640px) {
-  * {
-    scroll-margin-top: 60px;
+
+/* Keeps the pointer cursor that Tailwind v3 gave buttons. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility blog-container {
+  @apply w-full! dark:text-neutral-400 my-5 font-medium;
+}
+
+@utility prose-typography {
+  @apply prose dark:prose-invert sm:prose-lg blog-container prose-pre:bg-white dark:prose-pre:bg-darkSecondary prose-pre:saturate-150 dark:prose-pre:saturate-100 marker:text-black dark:marker:text-white prose-img:mx-auto prose-img:rounded-md prose-headings:text-gray-900 dark:prose-headings:text-white prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-a:text-gray-900 dark:prose-a:text-white prose-strong:text-gray-900 dark:prose-strong:text-white  prose-code:text-black dark:prose-code:text-gray-200 prose-blockquote:border-gray-300 dark:prose-blockquote:border-gray-700 prose-blockquote:text-gray-600 dark:prose-blockquote:text-gray-400;
+}
+
+@layer utilities {
+  body,
+  html {
+    overflow-x: hidden;
+    scroll-behavior: auto;
   }
   body::-webkit-scrollbar {
-    width: 2px;
+    width: 6px;
   }
-}
 
-pre::-webkit-scrollbar {
-  display: none;
-}
-
-body.dark {
-  background-color: #181a1b;
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background-color: #b3b3b3;
-}
-
-.dark::-webkit-scrollbar-thumb {
-  background-color: #393e41;
-}
-
-html:has(dialog[open]) {
-  overflow: hidden;
-}
-
-:focus-visible {
-  outline: 2px solid #111827;
-  outline-offset: 2px;
-}
-.dark :focus-visible {
-  outline-color: #fff;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  ::before,
-  ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  /* Adding Scroll Margin for top */
+  * {
+    scroll-margin-top: 80px;
   }
-}
-
-/* For preventing the blue highlight color box on tap(click) */
-* {
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* Code Line Highlighting START */
-code {
-  counter-reset: line;
-}
-
-code span.line {
-  padding: 0px 12px;
-  border-left: 4px solid transparent;
-}
-
-span.line > span {
-  padding: 2px 0;
-  width: 100%;
-}
-
-span.line > span:last-child {
-  padding-right: 50px;
-}
-code > .line::before {
-  counter-increment: line;
-  content: counter(line);
-
-  /* Other styling */
-  display: inline-block;
-  width: 1rem;
-  margin-right: 1rem;
-  text-align: right;
-  color: gray;
-  font-weight: 500;
-  border-right: 4px solid transparent;
-}
-
-.highlighted {
-  background: rgba(200, 200, 255, 0.1);
-  border-left: 4px solid #3777de !important;
-  filter: saturate(1.5);
-}
-/* Code Line Highlighting ENDS */
-
-/* Nprogress bar Custom Styling (force) : ENDS */
-
-.blog-pre {
-  border-radius: 0;
-}
-
-.blog-pre > code {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Dual-theme switching: show light by default, dark when body.dark is set */
-div[data-theme="dark"] {
-  display: none;
-}
-div[data-theme="light"] {
-  display: block;
-}
-.dark div[data-theme="dark"] {
-  display: block;
-}
-.dark div[data-theme="light"] {
-  display: none;
-}
-.react-activity-calendar__calendar {
-  width: 100%;
-  height: 100%;
-}
-.react-activity-calendar {
-  max-width: 100% !important;
-}
-
-@keyframes loadingAnimation {
-  0% {
-    left: -100%; /* Move the bar to the left of the container */
+  @media screen and (max-width: 640px) {
+    * {
+      scroll-margin-top: 60px;
+    }
+    body::-webkit-scrollbar {
+      width: 2px;
+    }
   }
-  100% {
-    left: 100%; /* Move the bar to the right of the container */
-  }
-}
 
-@keyframes pulse-slow {
-  0%,
-  100% {
-    opacity: 0.2;
-    transform: scale(1);
+  pre::-webkit-scrollbar {
+    display: none;
   }
-  50% {
-    opacity: 0.3;
-    transform: scale(1.05);
-  }
-}
 
-/* Skills marquee scroll */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
+  body.dark {
+    background-color: #181a1b;
   }
-  to {
-    transform: translateX(-50%);
-  }
-}
-.animate-marquee {
-  animation: marquee 40s linear infinite;
-  will-change: transform;
-}
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
 
-/* Hero section diagonal stripe decorator */
-.hero-stripe {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 16px,
-    rgba(0, 0, 0, 0.03) 16px,
-    rgba(0, 0, 0, 0.03) 17px
-  );
-}
-.dark .hero-stripe {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 16px,
-    rgba(255, 255, 255, 0.03) 16px,
-    rgba(255, 255, 255, 0.03) 17px
-  );
-}
-
-/* Layers Components or the custom class extends with tailwind */
-@layer components {
-  .blog-container {
-    @apply !w-full dark:text-neutral-400 my-5 font-medium;
+  ::-webkit-scrollbar {
+    width: 6px;
   }
-  .prose-typography {
-    @apply prose dark:prose-invert sm:prose-lg blog-container prose-pre:bg-white dark:prose-pre:bg-darkSecondary prose-pre:saturate-150 dark:prose-pre:saturate-100 marker:text-black dark:marker:text-white prose-img:mx-auto prose-img:rounded-md prose-headings:text-gray-900 dark:prose-headings:text-white prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-a:text-gray-900 dark:prose-a:text-white prose-strong:text-gray-900 dark:prose-strong:text-white  prose-code:text-black dark:prose-code:text-gray-200 prose-blockquote:border-gray-300 dark:prose-blockquote:border-gray-700 prose-blockquote:text-gray-600 dark:prose-blockquote:text-gray-400;
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: #b3b3b3;
+  }
+
+  .dark::-webkit-scrollbar-thumb {
+    background-color: #393e41;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #111827;
+    outline-offset: 2px;
+  }
+  .dark :focus-visible {
+    outline-color: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* For preventing the blue highlight color box on tap(click) */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Code Line Highlighting START */
+  code {
+    counter-reset: line;
+  }
+
+  code span.line {
+    padding: 0px 12px;
+    border-left: 4px solid transparent;
+  }
+
+  span.line > span {
+    padding: 2px 0;
+    width: 100%;
+  }
+
+  span.line > span:last-child {
+    padding-right: 50px;
+  }
+  code > .line::before {
+    counter-increment: line;
+    content: counter(line);
+
+    /* Other styling */
+    display: inline-block;
+    width: 1rem;
+    margin-right: 1rem;
+    text-align: right;
+    color: gray;
+    font-weight: 500;
+    border-right: 4px solid transparent;
+  }
+
+  .highlighted {
+    background: rgba(200, 200, 255, 0.1);
+    border-left: 4px solid #3777de !important;
+    filter: saturate(1.5);
+  }
+  /* Code Line Highlighting ENDS */
+
+  /* Nprogress bar Custom Styling (force) : ENDS */
+
+  .blog-pre {
+    border-radius: 0;
+  }
+
+  .blog-pre > code {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Dual-theme switching: show light by default, dark when body.dark is set */
+  div[data-theme='dark'] {
+    display: none;
+  }
+  div[data-theme='light'] {
+    display: block;
+  }
+  .dark div[data-theme='dark'] {
+    display: block;
+  }
+  .dark div[data-theme='light'] {
+    display: none;
+  }
+  .react-activity-calendar__calendar {
+    width: 100%;
+    height: 100%;
+  }
+  .react-activity-calendar {
+    max-width: 100% !important;
+  }
+
+  @keyframes loadingAnimation {
+    0% {
+      left: -100%; /* Move the bar to the left of the container */
+    }
+    100% {
+      left: 100%; /* Move the bar to the right of the container */
+    }
+  }
+
+  @keyframes pulse-slow {
+    0%,
+    100% {
+      opacity: 0.2;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.3;
+      transform: scale(1.05);
+    }
+  }
+
+  /* Skills marquee scroll */
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+    will-change: transform;
+  }
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  /* Hero section diagonal stripe decorator */
+  .hero-stripe {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 16px,
+      rgba(0, 0, 0, 0.03) 16px,
+      rgba(0, 0, 0, 0.03) 17px
+    );
+  }
+  .dark .hero-stripe {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 16px,
+      rgba(255, 255, 255, 0.03) 16px,
+      rgba(255, 255, 255, 0.03) 17px
+    );
   }
 }
 
@@ -219,16 +292,16 @@ div[data-theme="light"] {
     @apply font-inter bg-darkWhite;
   }
   hr {
-    @apply !mx-auto !w-1/2 h-0.5 !bg-gray-700 dark:!bg-gray-300 border-0 !rounded-full;
+    @apply mx-auto! w-1/2! h-0.5 bg-gray-700! dark:bg-gray-300! border-0 rounded-full!;
   }
 
   table {
-    @apply !border-collapse text-left;
+    @apply border-collapse! text-left;
   }
 
   table thead tr > th,
   table tbody tr > td {
-    @apply !p-2 border border-gray-400 align-middle;
+    @apply p-2! border border-gray-400 align-middle;
   }
 
   table thead tr > th {
@@ -242,11 +315,11 @@ div[data-theme="light"] {
     @apply font-bold;
   }
   table a {
-    @apply !text-blue-500 dark:!text-blue-400;
+    @apply text-blue-500! dark:text-blue-400!;
   }
 
   strong {
-    @apply !text-black dark:!text-white !font-bold;
+    @apply text-black! dark:text-white! font-bold!;
   }
 
   /* For Blog page to remove the underline  */
@@ -255,7 +328,7 @@ div[data-theme="light"] {
   h4 > a,
   h5 > a,
   h6 > a {
-    @apply !text-black dark:!text-white !font-bold !no-underline;
+    @apply text-black! dark:text-white! font-bold! no-underline!;
   }
 }
 
