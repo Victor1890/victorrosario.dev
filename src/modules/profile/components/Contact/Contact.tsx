@@ -17,7 +17,7 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Section number watermark */}
         <div
-          className="absolute -right-2 top-6 font-black select-none pointer-events-none leading-none tracking-tighter bg-gradient-to-b from-gray-200 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
+          className="absolute -right-2 top-6 font-black select-none pointer-events-none leading-none tracking-tighter bg-linear-to-b from-gray-200 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
           style={{ fontSize: "clamp(5rem, 16vw, 13rem)" }}
           aria-hidden="true"
         >
@@ -33,7 +33,7 @@ export default function Contact() {
               viewport={{ once: true }}
               className="flex items-center gap-3"
             >
-              <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
+              <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 shrink-0" />
               <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
                 {contact.eyebrow}
               </span>
@@ -66,7 +66,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.15 }}
-            className="flex flex-col items-start lg:items-end gap-1 flex-shrink-0"
+            className="flex flex-col items-start lg:items-end gap-1 shrink-0"
           >
             <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-gray-600 dark:text-gray-400">
               Or reach me directly
@@ -121,7 +121,7 @@ export default function Contact() {
                 Current Status
               </span>
               <div className="flex items-center gap-2.5">
-                <span className="relative flex h-2.5 w-2.5 flex-shrink-0">
+                <span className="relative flex h-2.5 w-2.5 shrink-0">
                   <span className="animate-ping [animation-iteration-count:5] absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
                 </span>
@@ -159,7 +159,7 @@ export default function Contact() {
             {/* Decorative type */}
             <div className="pt-8 select-none" aria-hidden="true">
               <p
-                className="font-black leading-none tracking-tighter bg-gradient-to-b from-gray-300 to-gray-100 dark:from-[#2e3133] dark:to-darkPrimary bg-clip-text text-transparent"
+                className="font-black leading-none tracking-tighter bg-linear-to-b from-gray-300 to-gray-100 dark:from-[#2e3133] dark:to-darkPrimary bg-clip-text text-transparent"
                 style={{ fontSize: "clamp(2.8rem, 6vw, 4.5rem)" }}
               >
                 LET&apos;S

@@ -43,4 +43,6 @@ A module has `pages/`, `components/`, `hooks/`, `libs/`, `constants/` only when 
 
 A module never imports another module; routes combine them. Outside a module, import only its `index.ts` (client-safe) or `server.ts` (server only). `pnpm run lint` enforces both (see `docs/adr/`).
 
+Before adding a module or passing data between modules, read `docs/architecture.md`.
+
 Tests sit next to the code as `*.test.ts` and run with `pnpm run test`. A file that a test imports at runtime uses relative imports with the `.ts` extension.

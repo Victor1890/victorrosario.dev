@@ -22,7 +22,7 @@ export default function Project({
       {/* Cover image */}
       {project.image && (
         <div
-          className={`relative overflow-hidden flex-shrink-0 border-gray-200 dark:border-neutral-700 ${
+          className={`relative overflow-hidden shrink-0 border-gray-200 dark:border-neutral-700 ${
             featured
               ? "w-full h-56 md:h-auto md:w-80 lg:w-[420px] border-b md:border-b-0 md:border-l order-first md:order-last"
               : "w-full h-40 border-b"
@@ -59,7 +59,7 @@ export default function Project({
         <div className="flex-1 space-y-2">
           <h2
             className={`font-bold text-gray-900 dark:text-white leading-snug ${
-              featured ? "text-xl sm:text-2xl" : "text-sm"
+              featured ? "text-xl sm:text-2xl sm:leading-8" : "text-sm"
             }`}
           >
             <Link href={project.href} className="hover:underline">
