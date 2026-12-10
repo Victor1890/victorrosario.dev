@@ -1,6 +1,6 @@
 export type SocialIconKey = "linkedin" | "github" | "mail";
 
-const email = "victorrosariodeveloper@gmail.com";
+const email = "hello@victorrosario.dev";
 
 const siteConfig = {
   url: "https://www.victorrosario.dev",
