@@ -8,7 +8,7 @@ export default function PageNotFound() {
       <div className="relative w-full min-h-screen pt-20 px-6 sm:px-8 lg:px-12 overflow-hidden flex items-center">
         {/* Watermark */}
         <div
-          className="absolute -right-2 top-8 font-black select-none pointer-events-none leading-none tracking-tighter bg-gradient-to-b from-gray-300 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
+          className="absolute -right-2 top-8 font-black select-none pointer-events-none leading-none tracking-tighter bg-linear-to-b from-gray-300 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
           style={{ fontSize: "clamp(5rem, 20vw, 16rem)" }}
           aria-hidden="true"
         >
@@ -22,7 +22,7 @@ export default function PageNotFound() {
             transition={{ duration: 0.4 }}
             className="flex items-center gap-3"
           >
-            <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
+            <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 shrink-0" />
             <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
               Error — 404
             </span>

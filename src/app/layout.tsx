@@ -21,7 +21,7 @@ export const viewport: Viewport = { themeColor: "#000000" };
 const inter = localFont({
   src: "../shared/fonts/Inter-var.woff2",
   weight: "100 900",
-  variable: "--font-inter",
+  variable: "--font-inter-face",
 });
 
 // Only article bodies use Barlow, so it loads when a page needs it.
@@ -33,12 +33,12 @@ const barlow = localFont({
     { path: "../shared/fonts/Barlow-700.woff2", weight: "700" },
     { path: "../shared/fonts/Barlow-800.woff2", weight: "800" },
   ],
-  variable: "--font-barlow",
+  variable: "--font-barlow-face",
   preload: false,
 });
 
 // Sets the theme before the first paint, so dark mode does not flash.
-const themeScript = `try{if(localStorage.getItem("isDarkMode")==="true");document.body.classList.add("dark");}catch{}`;
+const themeScript = `try{if(localStorage.getItem("isDarkMode")==="true")document.body.classList.add("dark");}catch{}`;
 
 export default function RootLayout({
   children,

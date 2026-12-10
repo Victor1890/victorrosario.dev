@@ -52,7 +52,7 @@ export default function SkillSection() {
     <section className="pt-20 sm:pt-24 relative overflow-hidden">
       {/* Section number watermark */}
       <div
-        className="absolute -right-2 top-6 font-black select-none pointer-events-none leading-none tracking-tighter bg-gradient-to-b from-gray-200 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
+        className="absolute -right-2 top-6 font-black select-none pointer-events-none leading-none tracking-tighter bg-linear-to-b from-gray-200 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
         style={{ fontSize: "clamp(5rem, 16vw, 13rem)" }}
         aria-hidden="true"
       >
@@ -69,7 +69,7 @@ export default function SkillSection() {
             viewport={{ once: true }}
             className="flex items-center gap-3"
           >
-            <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
+            <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 shrink-0" />
             <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
               {skillsSection.eyebrow}
             </span>
@@ -102,7 +102,7 @@ export default function SkillSection() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.15 }}
-          className="flex flex-col items-start lg:items-end gap-3 flex-shrink-0"
+          className="flex flex-col items-start lg:items-end gap-3 shrink-0"
         >
           <div className="flex items-end gap-2">
             <span className="text-5xl sm:text-6xl font-black text-gray-900 dark:text-white leading-none">
@@ -156,7 +156,7 @@ export default function SkillSection() {
                 className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 select-none"
               >
                 {/* @ts-ignore */}
-                <Icon className="w-3.5 h-3.5 flex-shrink-0" aria-hidden />
+                <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden />
                 <span className="text-[10px] font-mono uppercase tracking-[0.25em] whitespace-nowrap">
                   {skill.name}
                 </span>
@@ -165,8 +165,8 @@ export default function SkillSection() {
           })}
         </div>
         {/* Side fades */}
-        <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-darkWhite dark:from-darkPrimary to-transparent pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-darkWhite dark:from-darkPrimary to-transparent pointer-events-none" />
+        <div className="absolute inset-y-0 left-0 w-16 bg-linear-to-r from-darkWhite dark:from-darkPrimary to-transparent pointer-events-none" />
+        <div className="absolute inset-y-0 right-0 w-16 bg-linear-to-l from-darkWhite dark:from-darkPrimary to-transparent pointer-events-none" />
       </motion.div>
 
       <button
@@ -196,7 +196,7 @@ export default function SkillSection() {
             }`}
           >
             {cat}
-            <span className="ml-1.5 text-[9px]">{categoryCounts[cat]}</span>
+            <span className="ml-1.5 text-[9px] leading-4">{categoryCounts[cat]}</span>
           </button>
         ))}
       </motion.div>
@@ -222,10 +222,10 @@ export default function SkillSection() {
               <div className="absolute inset-0 bg-gray-50 dark:bg-darkPrimary opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
 
               {/* Left accent bar */}
-              <div className="absolute left-0 inset-y-0 w-0.5 bg-gray-900 dark:bg-white origin-center scale-y-0 group-hover:scale-y-100 transition-transform duration-250 rounded-sm" />
+              <div className="absolute left-0 inset-y-0 w-0.5 bg-gray-900 dark:bg-white origin-center scale-y-0 group-hover:scale-y-100 transition-transform duration-250 rounded-xs" />
 
               {/* Icon */}
-              <div className="relative flex-shrink-0 w-8 h-8 bg-gray-100 dark:bg-white/10 group-hover:bg-gray-900 dark:group-hover:bg-white flex items-center justify-center transition-colors duration-200">
+              <div className="relative shrink-0 w-8 h-8 bg-gray-100 dark:bg-white/10 group-hover:bg-gray-900 dark:group-hover:bg-white flex items-center justify-center transition-colors duration-200">
                 {/* @ts-ignore */}
                 <Icon
                   aria-hidden

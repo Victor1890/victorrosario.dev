@@ -23,7 +23,7 @@ const Pre = ({
 
   return (
     <div
-      className="relative mb-3 -mt-[14px]"
+      className="relative mb-3 mt-[-14px]"
       data-theme={dataTheme}
       ref={textInput}
     >
@@ -41,16 +41,16 @@ const Pre = ({
         }`}
       >
         {copied ? (
-          <MdCheck className="w-3 h-3 flex-shrink-0" />
+          <MdCheck className="w-3 h-3 shrink-0" />
         ) : (
-          <MdContentCopy className="w-3 h-3 flex-shrink-0" />
+          <MdContentCopy className="w-3 h-3 shrink-0" />
         )}
         <span className="hidden sm:inline">{copied ? "Copied" : "Copy"}</span>
       </button>
 
       {/* Focusable so keyboard users can scroll long lines */}
       {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
-      <pre tabIndex={0} className="blog-pre !my-0 !w-full !p-0 !py-3 border border-gray-200 dark:border-neutral-700">
+      <pre tabIndex={0} className="blog-pre my-0! w-full! p-0! py-3! border border-gray-200 dark:border-neutral-700">
         {children}
       </pre>
     </div>

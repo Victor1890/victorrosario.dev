@@ -28,7 +28,7 @@ export default function ExperienceTimeline() {
             viewport={{ once: true }}
             className="flex items-center gap-3"
           >
-            <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 flex-shrink-0" />
+            <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 shrink-0" />
             <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
               Career
             </span>
@@ -60,7 +60,7 @@ export default function ExperienceTimeline() {
               className="bg-white dark:bg-darkPrimary p-6 flex flex-col xs:flex-row gap-5"
             >
               {/* Logo, or the initial when the company has none */}
-              <div className="flex-shrink-0 w-12 h-12 border border-gray-200 dark:border-gray-700 overflow-hidden flex items-center justify-center bg-white font-bold text-gray-600">
+              <div className="shrink-0 w-12 h-12 border border-gray-200 dark:border-gray-700 overflow-hidden flex items-center justify-center bg-white font-bold text-gray-600">
                 {experience.logo ? (
                   <Image
                     src={experience.logo}
@@ -73,7 +73,7 @@ export default function ExperienceTimeline() {
                   <span aria-hidden="true">{experience.company[0]}</span>
                 )}
               </div>
-              <div className="flex flex-col gap-3 flex-grow">
+              <div className="flex flex-col gap-3 grow">
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
                 <div>
                   <h3 className="text-base font-semibold text-gray-900 dark:text-white">

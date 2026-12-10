@@ -36,7 +36,7 @@ export default function TableOfContents({ headings }: { headings: Heading[] }) {
           aria-label="Table of Contents"
           className="flex items-center gap-2 px-3 h-9 bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-mono text-[10px] tracking-[0.35em] uppercase print:hidden"
         >
-          <BsListUl className="w-3.5 h-3.5 flex-shrink-0" />
+          <BsListUl className="w-3.5 h-3.5 shrink-0" />
           <span className="hidden sm:inline">Contents</span>
         </button>
       </motion.div>
@@ -51,10 +51,10 @@ export default function TableOfContents({ headings }: { headings: Heading[] }) {
       >
         <div className="flex h-full flex-col">
           {/* Top accent bar */}
-          <div className="h-0.5 w-full bg-gray-900 dark:bg-white flex-shrink-0" />
+          <div className="h-0.5 w-full bg-gray-900 dark:bg-white shrink-0" />
 
           {/* Drawer header */}
-          <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-neutral-700 flex-shrink-0">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-neutral-700 shrink-0">
             <div>
               <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400 block leading-none mb-1">
                 Navigation
@@ -75,7 +75,7 @@ export default function TableOfContents({ headings }: { headings: Heading[] }) {
           </div>
 
           {/* Search */}
-          <div className="px-5 py-3 border-b border-gray-200 dark:border-neutral-700 flex-shrink-0">
+          <div className="px-5 py-3 border-b border-gray-200 dark:border-neutral-700 shrink-0">
             <div className="relative">
               <CgSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-600 dark:text-gray-400 pointer-events-none" />
               <input
@@ -112,7 +112,7 @@ export default function TableOfContents({ headings }: { headings: Heading[] }) {
                   }`}
                 >
                   {item.depth > 2 && (
-                    <span className="mt-[6px] w-1 h-1 rounded-full bg-current flex-shrink-0 opacity-50 group-hover:opacity-100 transition-opacity" />
+                    <span className="mt-[6px] w-1 h-1 rounded-full bg-current shrink-0 opacity-50 group-hover:opacity-100 transition-opacity" />
                   )}
                   <span className="leading-snug">{item.text}</span>
                 </Link>
@@ -121,7 +121,7 @@ export default function TableOfContents({ headings }: { headings: Heading[] }) {
           </nav>
 
           {/* Footer */}
-          <div className="px-5 py-3.5 border-t border-gray-200 dark:border-neutral-700 bg-gray-50 dark:bg-darkSecondary flex-shrink-0 flex items-center justify-between">
+          <div className="px-5 py-3.5 border-t border-gray-200 dark:border-neutral-700 bg-gray-50 dark:bg-darkSecondary shrink-0 flex items-center justify-between">
             <span className="font-mono text-[10px] tracking-[0.35em] uppercase text-gray-600 dark:text-gray-400">
               {filtered.length} section{filtered.length !== 1 ? "s" : ""}
             </span>

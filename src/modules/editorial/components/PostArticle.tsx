@@ -23,7 +23,7 @@ export default function PostArticle({
       <div className="max-w-3xl mx-auto px-5 sm:px-8 xl:px-0 pb-20">
         {/* Article header */}
         <header className="animate-rise pt-10 pb-8 border-b border-gray-200 dark:border-neutral-700 space-y-6">
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-gray-900 dark:text-white leading-tight">
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-gray-900 dark:text-white leading-tight sm:leading-none">
             {post.title}
           </h1>
 
@@ -35,7 +35,7 @@ export default function PostArticle({
           <div className="flex flex-wrap items-center justify-between gap-4">
             {/* Author */}
             <div className="flex items-center gap-3">
-              <div className="relative w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border border-gray-200 dark:border-gray-700">
+              <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 border border-gray-200 dark:border-gray-700">
                 <Image
                   fill
                   sizes="32px"
