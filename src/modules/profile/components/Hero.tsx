@@ -183,7 +183,7 @@ export default function HeroSection() {
 
           {/* ── Right image (2 cols) ── */}
           <div className="lg:col-span-2 relative order-first lg:order-last">
-            <div className="relative mx-auto max-w-[260px] sm:max-w-[290px] lg:max-w-[240px] xl:max-w-[350px]">
+            <div className="relative mx-auto max-w-65 sm:max-w-72.5 lg:max-w-60 xl:max-w-87.5">
               {/* Diagonal stripe behind image */}
               <div
                 className="absolute -inset-8 hero-stripe rounded-3xl pointer-events-none"
