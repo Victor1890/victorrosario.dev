@@ -11,7 +11,9 @@
     "start": "next start",
     "test": "node --test 'src/**/*.test.ts'",
     "tsc-watch": "tsc --watch",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "nuke": "node scripts/nuke.mjs easy",
+    "nuke:all": "node scripts/nuke.mjs all"
   },
   "dependencies": {
     "framer-motion": "^12.43.0",
