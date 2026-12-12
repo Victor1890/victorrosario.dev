@@ -45,7 +45,7 @@ const siteConfig = {
       greeting: "Hi, I'm",
       roleLine: "Senior Software Engineer",
       tagline: "Turning your vision into reality with code and design.",
-      primaryCta: { label: "Download CV", url: "/Victor-Rosario-CV.pdf" },
+      primaryCta: { label: "Download CV", url: "/Victor Rosario - Senior Software Engineer.pdf" },
       secondaryCta: { label: "Get in Touch", url: "#contact" },
       socialLabel: "Connect:",
       experienceBadge: {
