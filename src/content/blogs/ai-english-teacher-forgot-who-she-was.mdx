@@ -1,0 +1,91 @@
+---
+title: "My AI English Teacher Forgot Who She Was After One Minute"
+excerpt: "I built an AI teacher to practice speaking English with. A minute into a call she stopped making sense, and fixing that took me into C++ and then Rust."
+description: "How I built Dundie, a voice app to practice English, and fixed the bugs that made its AI teacher talk nonsense."
+date: "2026-12-29"
+image: "/images/blogs/ai-english-teacher-forgot-who-she-was.jpg"
+keywords: "AI, Voice, Rust, Python, Open Source, Learning"
+published: true
+---
+
+Hi there!
+
+English isn't my first language. I use it at work, but speaking is the hard part, and I wanted someone to practice with who wouldn't mind my mistakes. So I built her.
+
+Her name is **Eimy**, and she's the teacher inside [Dundie](https://dundie.victorrosario.dev/), an open source app I started in June. You start a call, you talk, and she answers out loud. You can interrupt her too. All of it runs on my laptop. And yes, the name comes from the awards in The Office.
+
+![Dundie's start screen, with the headline Say it wrong. Eimy says it right. You keep talking.](/images/blogs/ai-english-teacher-forgot-who-she-was.jpg)
+
+## The first version
+
+If you've ever added voice to an LLM, you probably know the recipe. One model notices that you're speaking. Whisper turns your voice into text, an LLM writes an answer, and another model reads it out loud.
+
+My first version worked like that, and it did work. But every step needs something from the step before it, and I had to write everything in between: cancel the echo so she didn't hear herself, throw away the words Whisper made up, and stop two models at once when I interrupted.
+
+In December I replaced the whole chain with [PersonaPlex](https://huggingface.co/nvidia/personaplex-7b-v1), a model from NVIDIA that takes audio in and gives audio back. It listens and speaks at the same time. Every 80 milliseconds it hears a small piece of me and produces a small piece of her, so nothing has to decide whose turn it is.
+
+A compressed version of it just fits on the 6 GB graphics card in my laptop.
+
+## Then she lost her mind
+
+Our first call started well. She said hello, asked about my free time and wanted to know what city I live in. (She was called Emma back then.) This is what came next, copied from the log:
+
+> So, what do you like to do in the winter? Okay. people people a ofs and the of of the in the people of that
+
+I live in the Dominican Republic, so the winter question was already strange. After that it was almost only "ofs" and "thes" for the rest of the call.
+
+I ran it again with different memory sizes, and it always broke at some point after the memory filled up.
+
+On my card, the model has room for about 60 seconds of conversation. When that space is full, new audio goes over the oldest audio, like a security camera that keeps recording on the same tape. And the oldest thing on the tape was the part that told her which voice to use and that she was an English teacher.
+
+![Diagram of the model's memory: before the fix new audio overwrites the instructions, after it the instructions stay in place](/images/blogs/ai-english-teacher-memory.webp)
+
+The fix was about ten lines of C++: keep the instructions, and only record over the rest. The next test ran for five minutes and she made sense until the end. I [wrote it down as fixed](https://github.com/Victor1890/dundie/issues/18).
+
+## Then she couldn't hear me
+
+She made sense now, but she often answered as if she hadn't heard me. I had two problems at the same time.
+
+The first was another bug in the C++ code. The model receives each piece of my voice as 8 numbers, and 7 of them were being overwritten before it could read them. I played the same recording before and after the fix and counted how often her replies used words from it. It went from 9 times out of 42 to 29.
+
+The second problem was my own microphone. The volume was boosted so high that the sound was distorted even when nobody was talking. I turned the input down to 25% and she could hear me. That's why Dundie now warns you when your microphone is too loud, or when it hears nothing at all.
+
+## Five minutes and twenty seconds
+
+By this point I was moving the model server from C++ to Rust, because I didn't want to keep maintaining patches on top of somebody else's code. In long calls, both servers started talking nonsense at about 5 minutes and 20 seconds.
+
+So it wasn't fixed. The instructions were still in memory this time, but they stayed at the very beginning while the call kept moving away from them. After five minutes the distance was too big for the model.
+
+The Rust server now moves the instructions forward every 40 seconds, so they're never far behind. After that, two recorded calls of 7 and a half minutes made sense all the way through.
+
+The move was worth it for other reasons too. This is the same recording and the same model on my laptop, an RTX 3060 with 6 GB:
+
+- Each 80 ms of audio took 61 ms in C++. In Rust it takes 29 ms.
+- GPU memory went from 5,676 MiB to 4,918 MiB.
+- Loading her voice and instructions went from 4.7 seconds to 2.3.
+
+The first number is the one I care about. If it goes over 80 ms, she can't keep up with the conversation. The same Rust server also runs on my Mac, where the C++ one was about 30 times too slow.
+
+I didn't write all of this by hand. Coding agents wrote a lot of the code, including much of the Rust server. I chose the direction, talked to Eimy until things broke, and measured it on my two machines.
+
+## Is she a good teacher?
+
+For speaking, she's good for me. She asks me something and I have to answer out loud, which is the part I needed to practice.
+
+For grammar, not really. Her instructions say to repeat my sentence correctly when I make a mistake, and most of the time she just keeps chatting. This is a real call, except that I played recorded sentences, with mistakes on purpose, instead of speaking:
+
+![A call with Eimy where she corrects the sentence What do you think? to the same sentence](/images/blogs/ai-english-teacher-call.webp)
+
+"I am working as a developer since five years" got a "Nice!". Then the recording asked what she thought of that sentence, and she told me: "You said, what do you think? You should say, what do you think?"
+
+So when the start screen says "Eimy says it right", take it as a goal.
+
+She also remembers only the last minute of the call, and if the connection drops she starts again as if we had never met.
+
+## Try it
+
+Dundie isn't hosted anywhere, so you need to run it yourself. It works on Linux with an NVIDIA card with 6 GB of memory, or on a Mac with Apple Silicon. The code and the steps are on [GitHub](https://github.com/Victor1890/dundie).
+
+Next I want to bring back the grammar corrections, probably outside the voice model, since she clearly prefers to chat.
+
+Thanks for reading
