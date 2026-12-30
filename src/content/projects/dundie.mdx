@@ -1,0 +1,83 @@
+---
+title: "Dundie – AI English Teacher You Can Interrupt"
+excerpt: "An open source voice app for practicing spoken English. You call Eimy, an AI teacher who listens and speaks at the same time, so you can interrupt her like you would on a real phone call. Everything runs on your own machine."
+description: "Open source voice app to practice English with an AI teacher who listens and speaks at once, on your own machine."
+date: "2026-12-29"
+image: "/images/projects/dundie/preview.jpg"
+keywords: "AI, Voice, Open Source, Full Stack, Rust, Python"
+published: true
+order: 0
+tools: ["React", "TypeScript", "TanStack Start", "Tailwind CSS", "Zustand", "Python", "FastAPI", "WebSocket", "Rust", "Candle", "CUDA", "Metal", "Docker", "AI-Assisted Development"]
+previewURL: "https://dundie.victorrosario.dev/"
+githubURL: "https://github.com/Victor1890/dundie"
+---
+
+An open source voice app for practicing spoken English. You call **Eimy**, an AI teacher who listens and speaks at the same time, so you can interrupt her like you would on a real phone call. Everything runs on your own machine.
+
+![Dundie website with the headline Stop studying English. Start speaking it.](/images/projects/dundie/preview.jpg)
+
+## Overview
+
+### The Challenge
+
+English isn't my first language. I use it at work, but speaking is the hard part, and I wanted someone to practice with who wouldn't mind my mistakes.
+
+The first version was a chain of models: one to detect my voice, one to turn it into text, an LLM to answer and one more to read the answer. In December 2026 I replaced the chain with PersonaPlex, a 7B model from NVIDIA that takes audio in and gives audio back. That made these the hard parts:
+
+- **Real time on a laptop.** The model has to process every 80 ms of audio in less than 80 ms, on a graphics card with 6 GB of memory.
+- **Calls longer than a minute.** At first Eimy forgot her instructions and talked nonsense once the model's memory was full.
+- **Hearing the learner.** Echo, a loud microphone or a silent one can ruin a call, so the app has to notice and say so.
+- **Privacy.** The models run locally and no call is saved.
+
+![Diagram comparing a chain of models, where Eimy waits for every stage, with one model that listens and speaks at once](/images/projects/dundie/full-duplex.webp)
+
+### Screenshots
+
+![Dundie start screen with a suggested first sentence and a Start call button](/images/projects/dundie/start.webp)
+
+![A call with Eimy, with the orb on the left and the transcript on the right](/images/projects/dundie/call.webp)
+
+![Dundie on a phone: the start screen, a call with Eimy and the screen after the call](/images/projects/dundie/phone.webp)
+
+### Links
+
+- Website: [dundie.victorrosario.dev](https://dundie.victorrosario.dev/)
+- GitHub: [Victor1890/dundie](https://github.com/Victor1890/dundie)
+- The story behind it: [My AI English Teacher Forgot Who She Was After One Minute](/blogs/ai-english-teacher-forgot-who-she-was)
+
+## My Process
+
+### My Role
+
+This is my own project, from the idea to the website. It has three programs:
+
+- **Web client.** A React app that captures the microphone, plays Eimy's voice and shows the words of both sides during the call.
+- **Backend.** A small FastAPI service that passes audio between the browser and the model, writes down what the learner says with Whisper, and ends the call after 3 minutes of silence.
+- **Model server.** A Rust program that runs PersonaPlex on an NVIDIA card or on a Mac. It replaced a C++ server, and the time for each 80 ms of audio went from 61 ms to 29 ms on my RTX 3060 laptop.
+
+![Benchmark on the Dundie website: about 30 ms for each 80 ms of audio on an RTX 3060 Laptop](/images/projects/dundie/speed.webp)
+
+Coding agents wrote a lot of this code, including much of the Rust server. I chose the direction, talked to Eimy until things broke, and measured it on my two machines.
+
+### Built With
+
+- [React 19](https://react.dev/) and [TanStack Start](https://tanstack.com/start) for the web client
+- [Tailwind CSS v4](https://tailwindcss.com/) for styles and [Zustand](https://zustand.docs.pmnd.rs/) for state
+- [FastAPI](https://fastapi.tiangolo.com/) and WebSockets for the backend
+- [faster-whisper](https://github.com/SYSTRAN/faster-whisper) for the learner's transcript, on the CPU
+- [PersonaPlex 7B](https://huggingface.co/nvidia/personaplex-7b-v1), compressed to 4 bits, for Eimy
+- [Rust](https://www.rust-lang.org/) and [Candle](https://github.com/huggingface/candle) for the model server, with CUDA on Linux and Metal on macOS
+- [Docker Compose](https://docs.docker.com/compose/) to start everything together
+
+### What Doesn't Work Yet
+
+Dundie is a prototype, and these are the limits you will notice first:
+
+- Eimy rarely corrects your grammar out loud. She's better for practicing conversation than for learning rules.
+- She remembers about the last 60 seconds of the call.
+- If the connection drops, it reconnects as a new conversation.
+- Only one person can call at a time, and there is no hosted version.
+
+### What I Learned
+
+I came to this as a web developer, and most of what I learned was about audio. A model can be fast enough and still fail because of a microphone set too high. I also learned to test for longer than feels necessary: I fixed the nonsense after one minute, called it done, and later found it again at 5 minutes and 20 seconds.
