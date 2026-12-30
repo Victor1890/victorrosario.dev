@@ -21,6 +21,9 @@ import { motion } from "framer-motion";
 import type { ContributionActivity } from "../libs/types";
 import { getFormattedDate } from "@/shared/libs/date";
 import { useDarkMode } from "@/shared/context/darkModeContext";
+import Eyebrow from "@/shared/components/Eyebrow";
+
+const GREEN = "#26a641";
 
 function ChartSectionHeading({
   title,
@@ -35,12 +38,8 @@ function ChartSectionHeading({
         initial={{ opacity: 0, x: -16 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
-        className="flex items-center gap-3"
       >
-        <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 shrink-0" />
-        <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
-          Activity
-        </span>
+        <Eyebrow>Activity</Eyebrow>
       </motion.div>
       <motion.h3
         initial={{ opacity: 0, y: 12 }}
@@ -91,12 +90,12 @@ export default function GitHubActivityGraph({
               <linearGradient id="colorUv" x1="0" y1="0" x2="0" y2="1">
                 <stop
                   offset="5%"
-                  stopColor={isDarkMode ? "#26a64160" : "#26a641"}
+                  stopColor={isDarkMode ? `${GREEN}60` : GREEN}
                   stopOpacity={0.8}
                 />
                 <stop
                   offset="95%"
-                  stopColor={isDarkMode ? "#26a64160" : "#26a641"}
+                  stopColor={isDarkMode ? `${GREEN}60` : GREEN}
                   stopOpacity={0}
                 />
               </linearGradient>
@@ -114,7 +113,7 @@ export default function GitHubActivityGraph({
               strokeWidth={3}
               type="monotone"
               dataKey="contributionCount"
-              stroke={isDarkMode ? "#26a641" : "#216e39"}
+              stroke={isDarkMode ? GREEN : "#216e39"}
               fillOpacity={1}
               fill="url(#colorUv)"
             />
@@ -143,7 +142,7 @@ export default function GitHubActivityGraph({
             <XAxis dataKey="day" />
             <YAxis />
             <Tooltip content={<ContributionCountByDayOfWeekToolTip />} />
-            <Bar dataKey="count" fill="#26a641" />
+            <Bar dataKey="count" fill={GREEN} />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -163,7 +162,7 @@ const ContributionsToolTip = ({
           {getFormattedDate(new Date(payload[0].payload.date))}
         </p>
         <p className="desc">
-          <span className="font-medium">Commit Count :</span> {payload[0].value}
+          <span className="font-medium">Contributions :</span> {payload[0].value}
         </p>
       </div>
     );
@@ -183,7 +182,7 @@ const ContributionCountByDayOfWeekToolTip = ({
           <span className="font-medium">Day :</span> {payload[0].payload.day}
         </p>
         <p className="desc">
-          <span className="font-medium">Commit Count :</span> {payload[0].value}
+          <span className="font-medium">Contributions :</span> {payload[0].value}
         </p>
       </div>
     );

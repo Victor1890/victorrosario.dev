@@ -22,12 +22,12 @@ export default function PostArticle({
       {/* Page wrapper */}
       <div className="max-w-3xl mx-auto px-5 sm:px-8 xl:px-0 pb-20">
         {/* Article header */}
-        <header className="animate-rise pt-10 pb-8 border-b border-gray-200 dark:border-neutral-700 space-y-6">
+        <header className="animate-rise pt-10 pb-8 border-b border-gray-200 dark:border-darkBorder space-y-6">
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-gray-900 dark:text-white leading-tight sm:leading-none">
             {post.title}
           </h1>
 
-          <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed border-l-2 border-gray-300 dark:border-gray-700 pl-4">
+          <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed border-l-2 border-gray-300 dark:border-darkBorder pl-4">
             {post.excerpt}
           </p>
 
@@ -35,7 +35,7 @@ export default function PostArticle({
           <div className="flex flex-wrap items-center justify-between gap-4">
             {/* Author */}
             <div className="flex items-center gap-3">
-              <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 border border-gray-200 dark:border-gray-700">
+              <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 border border-gray-200 dark:border-darkBorder">
                 <Image
                   fill
                   sizes="32px"
@@ -47,7 +47,7 @@ export default function PostArticle({
               <div>
                 <Link
                   href="/about"
-                  className="text-sm font-semibold text-gray-900 dark:text-white hover:underline"
+                  className="text-sm font-semibold text-gray-900 dark:text-white hover:underline pointer-coarse:py-3.5"
                 >
                   {siteConfig.person.name}
                 </Link>

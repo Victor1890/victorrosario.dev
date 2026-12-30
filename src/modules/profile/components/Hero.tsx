@@ -6,6 +6,7 @@ import { FiDownload, FiArrowRight, FiGithub, FiLinkedin } from "react-icons/fi";
 import { opacityVariant, popUp } from "@/shared/libs/motionVariants";
 import { featuredSocialLinks } from "@/content/siteConfig";
 import siteConfig from "@/content/siteConfig";
+import Watermark from "@/shared/components/Watermark";
 
 const sarina = localFont({ src: "../fonts/Sarina-400.woff2", weight: "400" });
 
@@ -41,13 +42,12 @@ export default function HeroSection() {
       <div className="absolute bottom-0 inset-x-0 h-56 bg-linear-to-t from-white dark:from-darkPrimary to-transparent pointer-events-none" />
 
       {/* ── Initials — gradient emboss ── */}
-      <div
-        className="absolute -right-4 top-1/2 -translate-y-1/2 font-black select-none pointer-events-none leading-none tracking-tighter bg-linear-to-b from-gray-200 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
-        style={{ fontSize: "clamp(8rem, 24vw, 22rem)" }}
-        aria-hidden="true"
+      <Watermark
+        className="-right-4 top-1/2 -translate-y-1/2"
+        size="clamp(8rem, 24vw, 22rem)"
       >
         {siteConfig.person.initials}
-      </div>
+      </Watermark>
 
       <div className="relative max-w-7xl mx-auto w-full z-10">
         {/* ── Corner cross-tick marks ── */}
@@ -64,12 +64,12 @@ export default function HeroSection() {
             className={`absolute ${pos} w-5 h-5 pointer-events-none`}
             aria-hidden="true"
           >
-            <div className="absolute top-1/2 -translate-y-1/2 w-full h-px bg-gray-300 dark:bg-gray-700" />
-            <div className="absolute left-1/2 -translate-x-1/2 h-full w-px bg-gray-300 dark:bg-gray-700" />
+            <div className="absolute top-1/2 -translate-y-1/2 w-full h-px bg-gray-300 dark:bg-darkBorder" />
+            <div className="absolute left-1/2 -translate-x-1/2 h-full w-px bg-gray-300 dark:bg-darkBorder" />
           </div>
         ))}
 
-        <div className="grid lg:grid-cols-5 gap-12 lg:gap-8 items-center py-16 lg:py-20">
+        <div className="grid lg:grid-cols-5 gap-12 lg:gap-8 items-center pt-6 pb-16 lg:py-20">
           {/* ── Left content (3 cols) ── */}
           <div className="lg:col-span-3 flex flex-col gap-7 text-center lg:text-left">
             {/* Availability badge — inverted */}
@@ -114,13 +114,13 @@ export default function HeroSection() {
               <p className="text-xs font-mono uppercase tracking-widest text-gray-600 dark:text-gray-400 whitespace-nowrap">
                 {hero.roleLine}
               </p>
-              <div className="h-px flex-1 bg-gray-200 dark:bg-neutral-700 hidden sm:block" />
+              <div className="h-px flex-1 bg-gray-200 dark:bg-darkBorder hidden sm:block" />
             </motion.div>
 
             {/* Bio — left accent border */}
             <motion.p
               variants={opacityVariant}
-              className="text-base sm:text-lg text-gray-600 dark:text-gray-400 leading-relaxed sm:leading-7 max-w-lg mx-auto lg:mx-0 border-l-2 border-gray-300 dark:border-gray-700 pl-5 py-1"
+              className="text-base sm:text-lg text-gray-600 dark:text-gray-400 leading-relaxed sm:leading-7 max-w-lg mx-auto lg:mx-0 border-l-2 border-gray-300 dark:border-darkBorder pl-5 py-1"
             >
               {hero.tagline}
             </motion.p>
@@ -160,7 +160,7 @@ export default function HeroSection() {
               <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-gray-600 dark:text-gray-400">
                 {hero.socialLabel}
               </span>
-              <div className="w-px h-4 bg-gray-300 dark:bg-gray-700 shrink-0" />
+              <div className="w-px h-4 bg-gray-300 dark:bg-darkBorder shrink-0" />
               {featuredSocialLinks.map((socialLink) => {
                 const Icon =
                   socialIconMap[socialLink.icon as keyof typeof socialIconMap];
@@ -172,7 +172,7 @@ export default function HeroSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={socialLink.title}
-                    className="p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white border border-gray-300 dark:border-gray-700 hover:border-gray-700 dark:hover:border-gray-400 hover:bg-gray-50 dark:hover:bg-darkSecondary transition-all"
+                    className="p-2 pointer-coarse:p-3 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white border border-gray-300 dark:border-darkBorder hover:border-gray-700 dark:hover:border-gray-400 hover:bg-gray-50 dark:hover:bg-darkSecondary transition-all"
                   >
                     <Icon className="w-5 h-5" />
                   </a>
@@ -182,7 +182,7 @@ export default function HeroSection() {
           </div>
 
           {/* ── Right image (2 cols) ── */}
-          <div className="lg:col-span-2 relative order-first lg:order-last">
+          <div className="lg:col-span-2 relative">
             <div className="relative mx-auto max-w-65 sm:max-w-72.5 lg:max-w-60 xl:max-w-87.5">
               {/* Diagonal stripe behind image */}
               <div
@@ -197,12 +197,12 @@ export default function HeroSection() {
               />
               {/* Inner solid ring -1° */}
               <div
-                className="absolute inset-0 rounded-2xl border border-gray-300 dark:border-gray-700 -rotate-1 scale-[1.02] pointer-events-none"
+                className="absolute inset-0 rounded-2xl border border-gray-300 dark:border-darkBorder -rotate-1 scale-[1.02] pointer-events-none"
                 aria-hidden="true"
               />
 
               {/* Profile image */}
-              <div className="relative aspect-3/4 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-2xl shadow-gray-300 dark:shadow-black/60">
+              <div className="relative aspect-3/4 rounded-2xl overflow-hidden border border-gray-200 dark:border-darkBorder shadow-2xl shadow-gray-300 dark:shadow-black/60">
                 <Image
                   src={siteConfig.person.profileImage}
                   className="object-cover object-top w-full h-full grayscale hover:grayscale-0 transition-all duration-700"
@@ -218,7 +218,7 @@ export default function HeroSection() {
               {/* Floating card — years */}
               <motion.div
                 variants={popUp}
-                className="absolute -left-12 sm:-left-24 -top-10 sm:top-5 bg-white dark:bg-darkSecondary border border-gray-200 dark:border-gray-700 border-t-[3px] border-t-neutral-700 dark:border-t-gray-200 rounded-2xl px-4 py-3.5 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.18)] dark:shadow-[0_12px_40px_-8px_rgba(0,0,0,0.6)] flex flex-col items-center min-w-[76px]"
+                className="absolute -left-5 sm:-left-24 -top-10 sm:top-5 bg-white dark:bg-darkSecondary border border-gray-200 dark:border-darkBorder border-t-[3px] border-t-neutral-700 dark:border-t-gray-200 rounded-2xl px-4 py-3.5 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.18)] dark:shadow-[0_12px_40px_-8px_rgba(0,0,0,0.6)] flex flex-col items-center min-w-[76px]"
               >
                 <span className="text-3xl font-black text-gray-900 dark:text-white leading-none">
                   {hero.experienceBadge.value}
@@ -234,7 +234,7 @@ export default function HeroSection() {
               {/* Floating card — projects */}
               <motion.div
                 variants={popUp}
-                className="absolute -right-5 sm:-right-10 bottom-10 bg-white dark:bg-darkSecondary border border-gray-200 dark:border-gray-700 border-t-[3px] border-t-neutral-700 dark:border-t-gray-200 rounded-2xl px-4 py-3.5 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.18)] dark:shadow-[0_12px_40px_-8px_rgba(0,0,0,0.6)] flex flex-col items-center min-w-[76px]"
+                className="absolute -right-5 sm:-right-10 bottom-10 bg-white dark:bg-darkSecondary border border-gray-200 dark:border-darkBorder border-t-[3px] border-t-neutral-700 dark:border-t-gray-200 rounded-2xl px-4 py-3.5 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.18)] dark:shadow-[0_12px_40px_-8px_rgba(0,0,0,0.6)] flex flex-col items-center min-w-[76px]"
               >
                 <span className="text-3xl font-black text-gray-900 dark:text-white leading-none">
                   {hero.projectsBadge.value}

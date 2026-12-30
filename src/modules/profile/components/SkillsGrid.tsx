@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import siteConfig from "@/content/siteConfig";
 import skills from "../constants/skillsData";
 import { useState, useMemo } from "react";
+import Watermark from "@/shared/components/Watermark";
+import Eyebrow from "@/shared/components/Eyebrow";
 
 const containerVariants = {
   hidden: {},
@@ -51,13 +53,7 @@ export default function SkillSection() {
   return (
     <section className="pt-20 sm:pt-24 relative overflow-hidden">
       {/* Section number watermark */}
-      <div
-        className="absolute -right-2 top-6 font-black select-none pointer-events-none leading-none tracking-tighter bg-linear-to-b from-gray-200 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
-        style={{ fontSize: "clamp(5rem, 16vw, 13rem)" }}
-        aria-hidden="true"
-      >
-        02
-      </div>
+      <Watermark className="-right-2 top-6">02</Watermark>
 
       {/* ── Header ── */}
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-12">
@@ -67,12 +63,8 @@ export default function SkillSection() {
             initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="flex items-center gap-3"
           >
-            <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 shrink-0" />
-            <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
-              {skillsSection.eyebrow}
-            </span>
+            <Eyebrow>{skillsSection.eyebrow}</Eyebrow>
           </motion.div>
 
           <motion.h2
@@ -90,7 +82,7 @@ export default function SkillSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.15 }}
-            className="text-base text-gray-600 dark:text-gray-400 border-l-2 border-gray-300 dark:border-gray-700 pl-4 py-0.5"
+            className="text-base text-gray-600 dark:text-gray-400 border-l-2 border-gray-300 dark:border-darkBorder pl-4 py-0.5"
           >
             {skillsSection.description}
           </motion.p>
@@ -118,7 +110,7 @@ export default function SkillSection() {
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
                 aria-pressed={selectedCategory === cat}
-                className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 transition-colors"
+                className="inline-flex items-center gap-1.5 pointer-coarse:min-h-11 text-[10px] font-mono uppercase tracking-[0.2em] text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 transition-colors"
               >
                 <span
                   className={`w-1 h-1 rounded-full transition-colors ${
@@ -140,7 +132,7 @@ export default function SkillSection() {
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
-        className="relative my-10 overflow-hidden border-y border-gray-200 dark:border-neutral-700 py-3.5"
+        className="relative my-10 overflow-hidden border-y border-gray-200 dark:border-darkBorder py-3.5"
       >
         {/* Decorative: the grid below lists the same skills */}
         <div
@@ -172,7 +164,7 @@ export default function SkillSection() {
       <button
         type="button"
         onClick={() => setPaused(!paused)}
-        className="-mt-8 mb-6 ml-auto block font-mono text-[10px] uppercase tracking-[0.2em] text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white motion-reduce:hidden"
+        className="-mt-8 mb-6 ml-auto block pointer-coarse:min-h-11 font-mono text-[10px] uppercase tracking-[0.2em] text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white motion-reduce:hidden"
       >
         {paused ? "Play" : "Pause"} animation
       </button>
@@ -189,10 +181,10 @@ export default function SkillSection() {
             key={cat}
             onClick={() => setSelectedCategory(cat)}
             aria-pressed={selectedCategory === cat}
-            className={`px-4 py-2 text-xs font-semibold font-mono uppercase tracking-wide transition-all duration-200 ${
+            className={`px-4 py-2 pointer-coarse:min-h-11 text-xs font-semibold font-mono uppercase tracking-wide transition-all duration-200 ${
               selectedCategory === cat
                 ? "bg-gray-900 dark:bg-white text-white dark:text-gray-900"
-                : "bg-transparent text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700 hover:border-gray-500 dark:hover:border-gray-500 hover:text-gray-900 dark:hover:text-white"
+                : "bg-transparent text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-darkBorder hover:border-gray-500 dark:hover:border-gray-500 hover:text-gray-900 dark:hover:text-white"
             }`}
           >
             {cat}
@@ -216,7 +208,7 @@ export default function SkillSection() {
               key={skill.name}
               variants={itemVariants}
               whileHover={{ y: -4 }}
-              className="group relative flex items-center gap-3 px-4 py-3.5 bg-white dark:bg-darkSecondary border border-gray-200 dark:border-gray-700 hover:border-gray-400 dark:hover:border-gray-600 transition-all duration-200 overflow-hidden cursor-default"
+              className="group relative flex items-center gap-3 px-4 py-3.5 bg-white dark:bg-darkSecondary border border-gray-200 dark:border-darkBorder hover:border-gray-400 dark:hover:border-gray-600 transition-all duration-200 overflow-hidden cursor-default"
             >
               {/* Hover background */}
               <div className="absolute inset-0 bg-gray-50 dark:bg-darkPrimary opacity-0 group-hover:opacity-100 transition-opacity duration-200" />

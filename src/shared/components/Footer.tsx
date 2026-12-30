@@ -10,7 +10,7 @@ export default function Footer() {
   const moreLinks = navigationRoutes.slice(6);
 
   return (
-    <footer className="w-screen font-inter print:hidden border-t border-gray-200 dark:border-neutral-700 mt-20 relative overflow-hidden">
+    <footer className="w-screen font-inter print:hidden border-t border-gray-200 dark:border-darkBorder mt-20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16">
         {/* ── Top: Brand ── */}
         <div className="mb-10">
@@ -30,7 +30,7 @@ export default function Footer() {
         </div>
 
         {/* ── Divider ── */}
-        <div className="h-px bg-gray-200 dark:bg-neutral-700 mb-10" />
+        <div className="h-px bg-gray-200 dark:bg-darkBorder mb-10" />
 
         {/* ── Links grid ── */}
         <div className="grid grid-cols-2 md:grid-cols-3 gap-x-12 gap-y-8 mb-10">
@@ -44,7 +44,7 @@ export default function Footer() {
             <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-600 dark:text-gray-400 mb-3 block">
               Navigation
             </span>
-            <div className="divide-y divide-gray-200 dark:divide-neutral-700">
+            <div className="divide-y divide-gray-200 dark:divide-darkBorder">
               {navLinks.map((text, i) => (
                 <FooterLink
                   key={i}
@@ -66,7 +66,7 @@ export default function Footer() {
             <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-600 dark:text-gray-400 mb-3 block">
               More
             </span>
-            <div className="divide-y divide-gray-200 dark:divide-neutral-700">
+            <div className="divide-y divide-gray-200 dark:divide-darkBorder">
               {moreLinks.map((route, i) => (
                 <FooterLink
                   key={i}
@@ -92,7 +92,7 @@ export default function Footer() {
             <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-600 dark:text-gray-400 mb-3 block">
               Connect
             </span>
-            <div className="divide-y divide-gray-200 dark:divide-neutral-700">
+            <div className="divide-y divide-gray-200 dark:divide-darkBorder">
               {socialMedia.slice(0, 5).map((platform, i) => (
                 <FooterLink
                   key={i}
@@ -106,7 +106,7 @@ export default function Footer() {
         </div>
 
         {/* ── Bottom bar ── */}
-        <div className="h-px bg-gray-200 dark:bg-neutral-700 mb-8" />
+        <div className="h-px bg-gray-200 dark:bg-darkBorder mb-8" />
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -126,7 +126,7 @@ export default function Footer() {
                 href="https://nextjs.org"
                 target="_blank"
                 rel="noreferrer"
-                className="text-neutral-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+                className="pointer-coarse:py-4 text-neutral-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
               >
                 Next.js
               </Link>{" "}
@@ -135,7 +135,7 @@ export default function Footer() {
                 href="https://vercel.com"
                 target="_blank"
                 rel="noreferrer"
-                className="text-neutral-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+                className="pointer-coarse:py-4 text-neutral-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
               >
                 Vercel
               </Link>
@@ -163,7 +163,7 @@ function FooterLink({
       href={href}
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noopener noreferrer" : undefined}
-      className="flex items-center justify-between py-2.5 group text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors capitalize"
+      className="flex items-center justify-between py-2.5 pointer-coarse:min-h-11 group text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors capitalize"
     >
       <span className="relative">
         <span className="absolute bottom-0 left-0 h-px w-0 group-hover:w-full bg-current transition-all duration-300" />

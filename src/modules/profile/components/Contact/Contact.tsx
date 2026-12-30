@@ -1,6 +1,8 @@
 import * as motion from "framer-motion/client";
 import ContactForm from "./ContactForm";
 import siteConfig from "@/content/siteConfig";
+import Watermark from "@/shared/components/Watermark";
+import Eyebrow from "@/shared/components/Eyebrow";
 
 const infoRows = [
   { label: "Response Time", value: "< 24 hours" },
@@ -16,13 +18,7 @@ export default function Contact() {
     <div id="contact" className="relative pt-20 sm:pt-24 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Section number watermark */}
-        <div
-          className="absolute -right-2 top-6 font-black select-none pointer-events-none leading-none tracking-tighter bg-linear-to-b from-gray-200 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
-          style={{ fontSize: "clamp(5rem, 16vw, 13rem)" }}
-          aria-hidden="true"
-        >
-          04
-        </div>
+        <Watermark className="-right-2 top-6">04</Watermark>
 
         {/* ── Header ── */}
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-12">
@@ -31,12 +27,8 @@ export default function Contact() {
               initial={{ opacity: 0, x: -16 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="flex items-center gap-3"
             >
-              <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 shrink-0" />
-              <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
-                {contact.eyebrow}
-              </span>
+              <Eyebrow>{contact.eyebrow}</Eyebrow>
             </motion.div>
 
             <motion.h2
@@ -54,7 +46,7 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.15 }}
-              className="text-base text-gray-600 dark:text-gray-400 border-l-2 border-gray-300 dark:border-gray-700 pl-4 py-0.5"
+              className="text-base text-gray-600 dark:text-gray-400 border-l-2 border-gray-300 dark:border-darkBorder pl-4 py-0.5"
             >
               {contact.description}
             </motion.p>
@@ -73,7 +65,7 @@ export default function Contact() {
             </span>
             <a
               href={`mailto:${siteConfig.person.email}`}
-              className="text-sm font-semibold text-gray-900 dark:text-white hover:underline underline-offset-4 decoration-gray-400 font-mono"
+              className="text-sm pointer-coarse:inline-flex pointer-coarse:items-center pointer-coarse:min-h-11 font-semibold text-gray-900 dark:text-white hover:underline underline-offset-4 decoration-gray-400 font-mono"
             >
               {siteConfig.person.email}
             </a>
@@ -87,11 +79,11 @@ export default function Contact() {
           viewport={{ once: true }}
           className="flex items-center gap-4 mb-12"
         >
-          <div className="h-px flex-1 bg-gray-300 dark:bg-neutral-700" />
+          <div className="h-px flex-1 bg-gray-300 dark:bg-darkBorder" />
           <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-gray-600 dark:text-gray-400">
             Send a Message
           </span>
-          <div className="h-px flex-1 bg-gray-300 dark:bg-neutral-700" />
+          <div className="h-px flex-1 bg-gray-300 dark:bg-darkBorder" />
         </motion.div>
 
         {/* ── Two-column body ── */}
@@ -131,10 +123,10 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="h-px bg-gray-200 dark:bg-neutral-700" />
+            <div className="h-px bg-gray-200 dark:bg-darkBorder" />
 
             {/* Info rows */}
-            <div className="divide-y divide-gray-100 dark:divide-neutral-700">
+            <div className="divide-y divide-gray-100 dark:divide-darkBorder">
               {infoRows.map(({ label, value }, i) => (
                 <motion.div
                   key={label}
@@ -154,12 +146,12 @@ export default function Contact() {
               ))}
             </div>
 
-            <div className="h-px bg-gray-200 dark:bg-neutral-700" />
+            <div className="h-px bg-gray-200 dark:bg-darkBorder" />
 
             {/* Decorative type */}
             <div className="pt-8 select-none" aria-hidden="true">
               <p
-                className="font-black leading-none tracking-tighter bg-linear-to-b from-gray-300 to-gray-100 dark:from-[#2e3133] dark:to-darkPrimary bg-clip-text text-transparent"
+                className="font-black leading-none tracking-tighter bg-linear-to-b from-gray-300 to-gray-100 dark:from-darkDisplay dark:to-darkPrimary bg-clip-text text-transparent"
                 style={{ fontSize: "clamp(2.8rem, 6vw, 4.5rem)" }}
               >
                 LET&apos;S

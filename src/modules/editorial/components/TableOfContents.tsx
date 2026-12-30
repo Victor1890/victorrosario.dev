@@ -34,7 +34,7 @@ export default function TableOfContents({ headings }: { headings: Heading[] }) {
           type="button"
           popoverTarget="table-of-contents"
           aria-label="Table of Contents"
-          className="flex items-center gap-2 px-3 h-9 bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-mono text-[10px] tracking-[0.35em] uppercase print:hidden"
+          className="flex items-center gap-2 px-3 h-9 pointer-coarse:h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-mono text-[10px] tracking-[0.35em] uppercase print:hidden"
         >
           <BsListUl className="w-3.5 h-3.5 shrink-0" />
           <span className="hidden sm:inline">Contents</span>
@@ -47,14 +47,14 @@ export default function TableOfContents({ headings }: { headings: Heading[] }) {
         id="table-of-contents"
         popover="auto"
         aria-label="Table of Contents"
-        className="fixed inset-y-0 left-0 right-auto m-0 h-full max-h-none w-full sm:w-80 border-0 border-r border-gray-200 dark:border-neutral-700 bg-white dark:bg-darkPrimary p-0 backdrop:bg-black/40 print:hidden"
+        className="fixed inset-y-0 left-0 right-auto m-0 h-full max-h-none w-full sm:w-80 border-0 border-r border-gray-200 dark:border-darkBorder bg-white dark:bg-darkPrimary p-0 backdrop:bg-black/40 print:hidden"
       >
         <div className="flex h-full flex-col">
           {/* Top accent bar */}
           <div className="h-0.5 w-full bg-gray-900 dark:bg-white shrink-0" />
 
           {/* Drawer header */}
-          <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-neutral-700 shrink-0">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-darkBorder shrink-0">
             <div>
               <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400 block leading-none mb-1">
                 Navigation
@@ -68,14 +68,14 @@ export default function TableOfContents({ headings }: { headings: Heading[] }) {
               popoverTarget="table-of-contents"
               popoverTargetAction="hide"
               aria-label="Close"
-              className="w-8 h-8 flex items-center justify-center border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:border-gray-900 dark:hover:border-white transition-colors"
+              className="w-8 h-8 pointer-coarse:size-11 flex items-center justify-center border border-gray-200 dark:border-darkBorder text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:border-gray-900 dark:hover:border-white transition-colors"
             >
               <MdClose className="w-4 h-4" />
             </button>
           </div>
 
           {/* Search */}
-          <div className="px-5 py-3 border-b border-gray-200 dark:border-neutral-700 shrink-0">
+          <div className="px-5 py-3 border-b border-gray-200 dark:border-darkBorder shrink-0">
             <div className="relative">
               <CgSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-600 dark:text-gray-400 pointer-events-none" />
               <input
@@ -84,7 +84,7 @@ export default function TableOfContents({ headings }: { headings: Heading[] }) {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Filter sections…"
-                className="w-full pl-8 pr-3 py-2 text-sm bg-transparent border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder:text-gray-600 dark:placeholder:text-gray-400 focus:border-gray-900 dark:focus:border-white transition-colors"
+                className="w-full pl-8 pr-3 py-2 pointer-coarse:min-h-11 text-sm bg-transparent border border-gray-200 dark:border-darkBorder text-gray-900 dark:text-white placeholder:text-gray-600 dark:placeholder:text-gray-400 focus:border-gray-900 dark:focus:border-white transition-colors"
               />
             </div>
           </div>
@@ -105,7 +105,7 @@ export default function TableOfContents({ headings }: { headings: Heading[] }) {
                     setSearch("");
                   }}
                   style={{ paddingLeft: `${(item.depth - 2) * 14 + 20}px` }}
-                  className={`flex items-start gap-2.5 py-3 pr-6 text-sm border-l-2 transition-all group ${
+                  className={`flex items-start gap-2.5 py-3 pointer-coarse:min-h-11 pr-6 text-sm border-l-2 transition-all group ${
                     item.depth === 2
                       ? "border-transparent hover:border-gray-900 dark:hover:border-white text-gray-900 dark:text-white font-medium hover:bg-gray-50 dark:hover:bg-white/5"
                       : "border-transparent hover:border-gray-400 dark:hover:border-gray-600 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/5"
@@ -121,14 +121,14 @@ export default function TableOfContents({ headings }: { headings: Heading[] }) {
           </nav>
 
           {/* Footer */}
-          <div className="px-5 py-3.5 border-t border-gray-200 dark:border-neutral-700 bg-gray-50 dark:bg-darkSecondary shrink-0 flex items-center justify-between">
+          <div className="px-5 py-3.5 border-t border-gray-200 dark:border-darkBorder bg-gray-50 dark:bg-darkSecondary shrink-0 flex items-center justify-between">
             <span className="font-mono text-[10px] tracking-[0.35em] uppercase text-gray-600 dark:text-gray-400">
               {filtered.length} section{filtered.length !== 1 ? "s" : ""}
             </span>
             {search && (
               <button
                 onClick={() => setSearch("")}
-                className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+                className="pointer-coarse:min-h-11 pointer-coarse:min-w-11 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
               >
                 Clear
               </button>

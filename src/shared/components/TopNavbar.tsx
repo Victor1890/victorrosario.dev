@@ -17,6 +17,7 @@ import { MdClose } from "react-icons/md";
 import Logo from "@/shared/components/SVG/Logo";
 import { DarkModeSwitch } from "react-toggle-dark-mode";
 import Modal from "@/shared/components/Modal";
+import Watermark from "@/shared/components/Watermark";
 
 /* TopNavbar Component */
 export default function TopNavbar() {
@@ -31,7 +32,7 @@ export default function TopNavbar() {
         ...[
           "border-b",
           "border-gray-200",
-          "dark:border-neutral-700",
+          "dark:border-darkBorder",
           "backdrop-blur-xl",
           "bg-white/80",
           "dark:bg-darkPrimary/90",
@@ -43,7 +44,7 @@ export default function TopNavbar() {
         ...[
           "border-b",
           "border-gray-200",
-          "dark:border-neutral-700",
+          "dark:border-darkBorder",
           "backdrop-blur-xl",
           "bg-white/80",
           "dark:bg-darkPrimary/90",
@@ -77,7 +78,7 @@ export default function TopNavbar() {
           <Link
             href="/"
             aria-label="Home"
-            className="flex items-center gap-2.5 shrink-0"
+            className="flex items-center gap-2.5 shrink-0 pointer-coarse:size-11"
           >
             <Logo className="w-7 h-7 text-black dark:text-white" />
           </Link>
@@ -105,6 +106,7 @@ export default function TopNavbar() {
               title="Toggle Theme"
               aria-label="Dark mode"
               aria-pressed={isDarkMode}
+              className="pointer-coarse:size-11 pointer-coarse:flex pointer-coarse:items-center pointer-coarse:justify-center"
             >
               <DarkModeSwitch
                 checked={isDarkMode}
@@ -145,7 +147,7 @@ function NavItem({ href, text }: { href: string; text: string }) {
   return (
     <Link
       href={href === "/home" ? "/" : href}
-      className={`relative px-3 py-1.5 text-sm font-medium capitalize transition-colors rounded group ${
+      className={`relative px-3 py-1.5 pointer-coarse:py-3 text-sm font-medium capitalize transition-colors rounded group ${
         isActive
           ? "text-gray-900 dark:text-white"
           : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
@@ -181,7 +183,7 @@ function HamBurger({
       aria-haspopup="dialog"
       aria-expanded={open}
       aria-controls="mobile-menu"
-      className="sm:hidden flex flex-col justify-center items-center w-8 h-8 gap-[5px] cursor-pointer select-none"
+      className="sm:hidden flex flex-col justify-center items-center w-8 h-8 pointer-coarse:size-11 gap-[5px] cursor-pointer select-none"
     >
       <motion.span
         animate={open ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
@@ -222,20 +224,14 @@ const MobileMenu = ({
           type="button"
           onClick={handleClick}
           aria-label="Close menu"
-          className="relative z-10 flex h-8 w-8 items-center justify-center text-gray-900 dark:text-white"
+          className="relative z-10 flex h-8 w-8 pointer-coarse:size-11 items-center justify-center text-gray-900 dark:text-white"
         >
           <MdClose className="h-6 w-6" />
         </button>
       </div>
 
       {/* Watermark */}
-      <div
-        className="absolute right-4 top-16 font-black select-none pointer-events-none leading-none tracking-tighter bg-linear-to-b from-gray-200 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
-        style={{ fontSize: "clamp(4rem, 20vw, 7rem)" }}
-        aria-hidden="true"
-      >
-        MENU
-      </div>
+      <Watermark className="right-4 top-16" size="clamp(4rem, 20vw, 7rem)">MENU</Watermark>
 
       <nav className="px-6 pt-8 pb-16">
         {/* mono label */}
@@ -244,7 +240,7 @@ const MobileMenu = ({
         </span>
 
         <motion.div
-          className="divide-y divide-gray-200 dark:divide-neutral-700"
+          className="divide-y divide-gray-200 dark:divide-darkBorder"
           variants={hamFastFadeContainer}
           initial="hidden"
           animate="visible"
