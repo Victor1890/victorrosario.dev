@@ -44,7 +44,7 @@ export default function QRCodeContainer() {
         onClick={() => setShowQR(true)}
         aria-haspopup="dialog"
         aria-expanded={showQR}
-        className="group relative inline-flex items-center gap-2 px-4 py-2 border border-gray-900 dark:border-white text-gray-900 dark:text-white text-sm font-semibold overflow-hidden hover:text-white dark:hover:text-gray-900 transition-colors duration-300"
+        className="group relative inline-flex items-center gap-2 px-4 py-2 pointer-coarse:min-h-11 border border-gray-900 dark:border-white text-gray-900 dark:text-white text-sm font-semibold overflow-hidden hover:text-white dark:hover:text-gray-900 transition-colors duration-300"
         aria-label="Show QR Code"
       >
         <span className="absolute inset-0 bg-gray-900 dark:bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" />
@@ -65,10 +65,10 @@ export default function QRCodeContainer() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ type: "spring", stiffness: 340, damping: 30 }}
         >
-          <div className="bg-white dark:bg-darkPrimary border border-gray-200 dark:border-neutral-700">
+          <div className="bg-white dark:bg-darkPrimary border border-gray-200 dark:border-darkBorder">
             {/* Header */}
             <div className="h-0.5 w-full bg-gray-900 dark:bg-white" />
-            <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-neutral-700">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-darkBorder">
               <div>
                 <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400 block leading-none mb-1">
                   Share
@@ -80,19 +80,20 @@ export default function QRCodeContainer() {
               <button
                 onClick={() => setShowQR(false)}
                 aria-label="Close"
-                className="w-8 h-8 flex items-center justify-center border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:border-gray-900 dark:hover:border-white transition-colors"
+                className="w-8 h-8 pointer-coarse:size-11 flex items-center justify-center border border-gray-200 dark:border-darkBorder text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:border-gray-900 dark:hover:border-white transition-colors"
               >
                 <MdClose className="w-4 h-4" />
               </button>
             </div>
 
             {/* QR code */}
-            <div className="p-6 flex justify-center border-b border-gray-200 dark:border-neutral-700">
+            <div className="p-6 flex justify-center border-b border-gray-200 dark:border-darkBorder">
               <QRCode
                 id="QRCode"
                 value={currentURL}
                 size={180}
-                bgColor={isDarkMode ? "#1a1d1f" : "#ffffff"}
+                // Literal, not var(): the PNG download cannot resolve CSS variables.
+                bgColor={isDarkMode ? "#181a1b" : "#ffffff"}
                 fgColor={isDarkMode ? "#ffffff" : "#111827"}
               />
             </div>
@@ -104,7 +105,7 @@ export default function QRCodeContainer() {
               </p>
               <button
                 onClick={downloadQRCode}
-                className="w-full py-2.5 bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-mono text-[10px] tracking-[0.35em] uppercase hover:opacity-80 transition-opacity"
+                className="w-full py-2.5 pointer-coarse:min-h-11 bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-mono text-[10px] tracking-[0.35em] uppercase hover:opacity-80 transition-opacity"
               >
                 Download PNG
               </button>

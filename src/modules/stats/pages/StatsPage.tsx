@@ -3,6 +3,7 @@ import React from "react";
 import StatsCard from "@/modules/stats/components/StatsCard";
 import LazyCharts from "../components/LazyCharts";
 import type { ContributionActivity, GitHubSummary } from "../libs/types";
+import Eyebrow from "@/shared/components/Eyebrow";
 
 type Stats = {
   title: string;
@@ -21,17 +22,12 @@ function SectionHeading({
 }) {
   return (
     <div className="mb-8 space-y-3">
-      <div className="flex items-center gap-3">
-        <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 shrink-0" />
-        <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
-          {eyebrow}
-        </span>
-      </div>
+      <Eyebrow>{eyebrow}</Eyebrow>
       <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
         {title}
       </h2>
       {description && (
-        <p className="text-sm text-gray-600 dark:text-gray-400 border-l-2 border-gray-300 dark:border-gray-700 pl-4 py-0.5 max-w-2xl">
+        <p className="text-sm text-gray-600 dark:text-gray-400 border-l-2 border-gray-300 dark:border-darkBorder pl-4 py-0.5 max-w-2xl">
           {description}
         </p>
       )}
@@ -83,7 +79,7 @@ export default function Stats({
             title="Blog Statistics"
             description="Articles published on this site."
           />
-          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-3 gap-px bg-gray-200 dark:bg-darkSecondary border border-gray-200 dark:border-darkSecondary">
+          <div className="flex flex-wrap gap-px bg-gray-200 dark:bg-darkSecondary border border-gray-200 dark:border-darkSecondary">
             {writingStats.map((stat, index) => (
               <StatsCard key={index} title={stat.title} value={stat.value} />
             ))}
@@ -99,7 +95,7 @@ export default function Stats({
             title="GitHub Activity"
             description="Open source contributions, repositories, and coding activity on GitHub."
           />
-          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-px bg-gray-200 dark:bg-darkSecondary border border-gray-200 dark:border-darkSecondary mb-12">
+          <div className="flex flex-wrap gap-px bg-gray-200 dark:bg-darkSecondary border border-gray-200 dark:border-darkSecondary mb-12">
             {githubStats.map((stat) => (
               <StatsCard key={stat.title} {...stat} />
             ))}

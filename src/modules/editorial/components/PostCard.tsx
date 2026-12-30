@@ -32,7 +32,7 @@ export default function Blog({
       initial={animate ? "hidden" : false}
       whileInView={animate ? "visible" : undefined}
       viewport={{ once: true }}
-      className="group relative border-b border-gray-300 dark:border-neutral-700 last:border-0"
+      className="group relative border-b border-gray-300 dark:border-darkBorder last:border-0"
     >
       {/* Left accent bar */}
       <div className="absolute left-0 inset-y-0 w-0.5 bg-gray-900 dark:bg-white origin-center scale-y-0 group-hover:scale-y-100 transition-transform duration-200 rounded-xs" />

@@ -40,6 +40,9 @@ const barlow = localFont({
 // Sets the theme before the first paint, so dark mode does not flash.
 const themeScript = `try{if(localStorage.getItem("isDarkMode")==="true")document.body.classList.add("dark");}catch{}`;
 
+// Entrance animations are server-rendered hidden. Without JavaScript, show everything.
+const noScriptStyle = `[style="opacity:0"],[style^="opacity:0;"]{opacity:1!important;transform:none!important}path[stroke-dasharray]{stroke-dasharray:none!important}`;
+
 export default function RootLayout({
   children,
 }: {
@@ -50,6 +53,9 @@ export default function RootLayout({
       {/* The theme class is added to <body> in the browser. */}
       <body suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <noscript>
+          <style>{noScriptStyle}</style>
+        </noscript>
         <Providers>
           <Layout>{children}</Layout>
         </Providers>

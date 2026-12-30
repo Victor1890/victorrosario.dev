@@ -4,6 +4,8 @@ import Link from "next/link";
 import * as motion from "framer-motion/client";
 import { FiArrowRight } from "react-icons/fi";
 import siteConfig from "@/content/siteConfig";
+import Watermark from "@/shared/components/Watermark";
+import Eyebrow from "@/shared/components/Eyebrow";
 
 const containerVariants = {
   hidden: {},
@@ -22,13 +24,7 @@ export default function LatestPosts({
   return (
     <section className="pt-20 sm:pt-24 relative overflow-hidden">
       {/* Section number watermark */}
-      <div
-        className="absolute -right-2 top-6 font-black select-none pointer-events-none leading-none tracking-tighter bg-linear-to-b from-gray-200 to-gray-50 dark:from-[#232628] dark:to-darkPrimary bg-clip-text text-transparent"
-        style={{ fontSize: "clamp(5rem, 16vw, 13rem)" }}
-        aria-hidden="true"
-      >
-        03
-      </div>
+      <Watermark className="-right-2 top-6">03</Watermark>
 
       {/* ── Header ── */}
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-12">
@@ -38,12 +34,8 @@ export default function LatestPosts({
             initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="flex items-center gap-3"
           >
-            <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 shrink-0" />
-            <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
-              {blogsSection.eyebrow}
-            </span>
+            <Eyebrow>{blogsSection.eyebrow}</Eyebrow>
           </motion.div>
 
           <motion.h2
@@ -61,7 +53,7 @@ export default function LatestPosts({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.15 }}
-            className="text-base text-gray-600 dark:text-gray-400 border-l-2 border-gray-300 dark:border-gray-700 pl-4 py-0.5"
+            className="text-base text-gray-600 dark:text-gray-400 border-l-2 border-gray-300 dark:border-darkBorder pl-4 py-0.5"
           >
             {blogsSection.description}
           </motion.p>
@@ -85,7 +77,7 @@ export default function LatestPosts({
           </div>
           <Link
             href="/blogs"
-            className="group inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+            className="group inline-flex items-center gap-2 pointer-coarse:min-h-11 text-[10px] font-mono uppercase tracking-[0.25em] text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
           >
             {blogsSection.ctaLabel}
             <FiArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />

@@ -28,7 +28,7 @@ export default function ScrollToTopButton() {
           transition={{ duration: 0.2 }}
           onClick={scrollToTop}
           aria-label="Scroll to top"
-          className="fixed bottom-20 right-6 z-40 w-9 h-9 flex items-center justify-center bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:opacity-80 transition-opacity print:hidden"
+          className="fixed bottom-20 right-6 z-40 w-9 h-9 pointer-coarse:size-11 flex items-center justify-center bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:opacity-80 transition-opacity print:hidden"
         >
           <IoIosArrowUp className="w-4 h-4" />
         </motion.button>

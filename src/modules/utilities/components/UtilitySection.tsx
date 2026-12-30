@@ -50,7 +50,7 @@ export default function UtilitySection({
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-60px" }}
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-px bg-gray-200 dark:bg-darkSecondary border border-gray-200 dark:border-neutral-700"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-px bg-gray-200 dark:bg-darkSecondary border border-gray-200 dark:border-darkBorder"
       >
         {utility.data.map((item) => {
           const Icon = item.Icon;
@@ -67,7 +67,7 @@ export default function UtilitySection({
                 title={`${item.name} — ${item.description}`}
                 className="group flex items-center gap-4 p-5 h-full bg-white dark:bg-darkPrimary hover:bg-gray-50 dark:hover:bg-darkSecondary transition-colors duration-200"
               >
-                <div className="shrink-0 w-10 h-10 flex items-center justify-center border border-gray-200 dark:border-gray-700 group-hover:border-gray-400 dark:group-hover:border-gray-500 transition-colors text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white">
+                <div className="shrink-0 w-10 h-10 flex items-center justify-center border border-gray-200 dark:border-darkBorder group-hover:border-gray-400 dark:group-hover:border-gray-500 transition-colors text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white">
                   {/* @ts-ignore */}
                   <Icon className="w-5 h-5" aria-hidden />
                 </div>

@@ -36,7 +36,7 @@ export default function About({
           {education.map((item) => (
             <div
               key={item.title}
-              className="border border-gray-200 dark:border-neutral-700 p-6"
+              className="border border-gray-200 dark:border-darkBorder p-6"
             >
               <h3 className="text-base font-semibold text-gray-900 dark:text-white">
                 {item.title}

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import siteConfig from "@/content/siteConfig";
 import { FiSend } from "react-icons/fi";
@@ -19,7 +19,16 @@ const inputVariants = {
 
 export default function Form() {
   const [focusedField, setFocusedField] = useState<string | null>(null);
-  const { contact } = siteConfig;
+  const { contact, person } = siteConfig;
+  // The message handed to the email app, kept so the visitor can copy it.
+  const [draft, setDraft] = useState<string | null>(null);
+  const [copyStatus, setCopyStatus] = useState("");
+  // False in the server HTML: without JavaScript the form cannot send.
+  const ready = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   // Hands the message to the visitor's own email app. Inputs are `required`.
   function sendEmail(e: React.FormEvent<HTMLFormElement>) {
@@ -28,7 +37,18 @@ export default function Form() {
     const field = (name: string) => String(data.get(name)).trim();
     const body = `${field("message")}\n\n${field("first_name")} ${field("last_name")} <${field("email")}>`;
 
-    window.location.href = `mailto:${siteConfig.person.email}?subject=${encodeURIComponent(field("subject"))}&body=${encodeURIComponent(body)}`;
+    setDraft(`To: ${person.email}\nSubject: ${field("subject")}\n\n${body}`);
+    setCopyStatus("");
+    window.location.href = `mailto:${person.email}?subject=${encodeURIComponent(field("subject"))}&body=${encodeURIComponent(body)}`;
+  }
+
+  async function copyDraft() {
+    try {
+      await navigator.clipboard.writeText(draft!);
+      setCopyStatus("Message copied.");
+    } catch {
+      setCopyStatus("Could not copy. Select the text in the form instead.");
+    }
   }
 
   /* Shared field class — borderless top/sides, only bottom rule */
@@ -36,7 +56,7 @@ export default function Form() {
     `block w-full bg-transparent border-0 border-b py-3 text-gray-900 dark:text-white placeholder-gray-600 dark:placeholder-gray-400 transition-colors duration-200 ${
       focusedField === name
         ? "border-gray-900 dark:border-white"
-        : "border-gray-300 dark:border-gray-700"
+        : "border-gray-300 dark:border-darkBorder"
     }`;
 
   return (
@@ -46,6 +66,7 @@ export default function Form() {
         animate="visible"
         className="space-y-0"
         onSubmit={sendEmail}
+        onChange={() => setDraft(null)}
       >
         {/* Name row */}
         <div className="grid sm:grid-cols-2 gap-x-10">
@@ -154,6 +175,7 @@ export default function Form() {
         <motion.div variants={inputVariants} className="pt-8">
           <button
             type="submit"
+            disabled={!ready}
             className="group relative inline-flex items-center gap-3 px-7 py-3 border border-gray-900 dark:border-white text-gray-900 dark:text-white font-semibold text-sm tracking-wide overflow-hidden hover:text-white dark:hover:text-gray-900 transition-colors duration-300"
           >
             {/* fill layer */}
@@ -164,6 +186,36 @@ export default function Form() {
             </span>
           </button>
         </motion.div>
+
+        <noscript>
+          <p className="pt-4 text-sm text-gray-600 dark:text-gray-400">
+            This form needs JavaScript. Email me at {person.email} instead.
+          </p>
+        </noscript>
+
+        {/* Fallback: a mailto link fails silently without an email app */}
+        <div role="status" className="text-sm text-gray-600 dark:text-gray-400">
+          {draft && (
+            <div className="pt-5 space-y-2">
+              <p>
+                Your email app should open with the message ready. If nothing
+                happens, copy it and send it to{" "}
+                <span className="font-semibold break-all text-gray-900 dark:text-white">
+                  {person.email}
+                </span>
+                .
+              </p>
+              <button
+                type="button"
+                onClick={copyDraft}
+                className="py-2 pointer-coarse:min-h-11 font-semibold underline underline-offset-4 text-gray-900 dark:text-white"
+              >
+                Copy message
+              </button>
+              <p>{copyStatus}</p>
+            </div>
+          )}
+        </div>
 
         {/* Privacy note */}
         <motion.p

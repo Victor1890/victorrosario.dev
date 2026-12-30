@@ -13,7 +13,7 @@ export default function Project({
 }) {
   return (
     <div
-      className={`flex border border-gray-200 dark:border-neutral-700 bg-white dark:bg-darkPrimary hover:bg-gray-50 dark:hover:bg-darkSecondary transition-colors group ${
+      className={`flex border border-gray-200 dark:border-darkBorder bg-white dark:bg-darkPrimary hover:bg-gray-50 dark:hover:bg-darkSecondary transition-colors group ${
         featured
           ? "sm:col-span-2 lg:col-span-3 flex-col md:flex-row"
           : "flex-col"
@@ -22,7 +22,7 @@ export default function Project({
       {/* Cover image */}
       {project.image && (
         <div
-          className={`relative overflow-hidden shrink-0 border-gray-200 dark:border-neutral-700 ${
+          className={`relative overflow-hidden shrink-0 border-gray-200 dark:border-darkBorder ${
             featured
               ? "w-full h-56 md:h-auto md:w-80 lg:w-[420px] border-b md:border-b-0 md:border-l order-first md:order-last"
               : "w-full h-40 border-b"
@@ -82,7 +82,7 @@ export default function Project({
               (tool, index) => (
                 <span
                   key={`${tool}-${index}`}
-                  className="font-mono text-[9px] tracking-[0.3em] uppercase px-2 py-0.5 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400"
+                  className="font-mono text-[9px] tracking-[0.3em] uppercase px-2 py-0.5 border border-gray-200 dark:border-darkBorder text-gray-600 dark:text-gray-400"
                 >
                   {tool}
                 </span>
@@ -92,10 +92,10 @@ export default function Project({
         )}
 
         {/* Links */}
-        <div className="flex items-center gap-4 pt-2 border-t border-gray-100 dark:border-neutral-700 mt-auto">
+        <div className="flex items-center gap-4 pt-2 border-t border-gray-100 dark:border-darkBorder mt-auto">
           <Link
             href={project.href}
-            className="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+            className="pointer-coarse:inline-flex pointer-coarse:items-center pointer-coarse:min-h-11 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
           >
             Details
           </Link>
@@ -106,7 +106,7 @@ export default function Project({
               title="Source Code on GitHub"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+              className="flex items-center gap-1.5 pointer-coarse:min-h-11 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
             >
               <BsGithub className="w-3.5 h-3.5" />
               Code
@@ -119,7 +119,7 @@ export default function Project({
               title="Live Preview"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+              className="flex items-center gap-1.5 pointer-coarse:min-h-11 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
             >
               <MdOutlineLink className="w-3.5 h-3.5" />
               Preview

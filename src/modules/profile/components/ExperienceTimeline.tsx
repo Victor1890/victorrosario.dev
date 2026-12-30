@@ -1,6 +1,7 @@
 import * as motion from "framer-motion/client";
 import Image from "next/image";
 import { experiences } from "../constants/experience";
+import Eyebrow from "@/shared/components/Eyebrow";
 
 const containerVariants = {
   hidden: {},
@@ -26,12 +27,8 @@ export default function ExperienceTimeline() {
             initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="flex items-center gap-3"
           >
-            <div className="h-px w-5 bg-gray-400 dark:bg-gray-600 shrink-0" />
-            <span className="font-mono text-[10px] tracking-[0.45em] uppercase text-gray-600 dark:text-gray-400">
-              Career
-            </span>
+            <Eyebrow>Career</Eyebrow>
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
@@ -42,7 +39,7 @@ export default function ExperienceTimeline() {
           >
             Recent Experience
           </motion.h2>
-          <div className="h-px flex-1 bg-gray-200 dark:bg-neutral-700 hidden sm:block" />
+          <div className="h-px flex-1 bg-gray-200 dark:bg-darkBorder hidden sm:block" />
         </div>
 
         {/* Experience cards */}
@@ -51,7 +48,7 @@ export default function ExperienceTimeline() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
-          className="flex flex-col gap-px bg-gray-200 dark:bg-neutral-700 border border-gray-200 dark:border-neutral-700"
+          className="flex flex-col gap-px bg-gray-200 dark:bg-darkBorder border border-gray-200 dark:border-darkBorder"
         >
           {experiences.map((experience) => (
             <motion.div
@@ -60,7 +57,7 @@ export default function ExperienceTimeline() {
               className="bg-white dark:bg-darkPrimary p-6 flex flex-col xs:flex-row gap-5"
             >
               {/* Logo, or the initial when the company has none */}
-              <div className="shrink-0 w-12 h-12 border border-gray-200 dark:border-gray-700 overflow-hidden flex items-center justify-center bg-white font-bold text-gray-600">
+              <div className="shrink-0 w-12 h-12 border border-gray-200 dark:border-darkBorder overflow-hidden flex items-center justify-center bg-white font-bold text-gray-600">
                 {experience.logo ? (
                   <Image
                     src={experience.logo}
@@ -91,7 +88,7 @@ export default function ExperienceTimeline() {
                 </p>
               </div>
               {experience.description && (
-                <p className="whitespace-pre-line text-sm text-gray-600 dark:text-gray-400 leading-relaxed border-l-2 border-gray-200 dark:border-gray-700 pl-3">
+                <p className="whitespace-pre-line text-sm text-gray-600 dark:text-gray-400 leading-relaxed border-l-2 border-gray-200 dark:border-darkBorder pl-3">
                   {experience.description}
                 </p>
               )}

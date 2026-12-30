@@ -27,7 +27,7 @@ export default function PostSearchList({ posts }: { posts: Post[] }) {
           aria-label="Search articles"
           onChange={(e) => search(e.target.value)}
           placeholder="Search articles… (Ctrl + /)"
-          className="w-full pl-9 pr-4 py-2.5 text-sm bg-white dark:bg-darkSecondary border border-gray-200 dark:border-neutral-700 text-gray-900 dark:text-white placeholder:text-gray-600 dark:placeholder:text-gray-400 focus:border-gray-400 dark:focus:border-gray-600 transition-colors font-mono"
+          className="w-full pl-9 pr-4 py-2.5 pointer-coarse:min-h-11 text-sm bg-white dark:bg-darkSecondary border border-gray-200 dark:border-darkBorder text-gray-900 dark:text-white placeholder:text-gray-600 dark:placeholder:text-gray-400 focus:border-gray-400 dark:focus:border-gray-600 transition-colors font-mono"
         />
       </div>
 
@@ -41,7 +41,7 @@ export default function PostSearchList({ posts }: { posts: Post[] }) {
         <Link
           href="/rss"
           title="RSS Feed"
-          className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+          className="flex items-center gap-1.5 pointer-coarse:min-h-11 pointer-coarse:min-w-11 font-mono text-[10px] tracking-[0.3em] uppercase text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
         >
           <BiRss className="w-3.5 h-3.5" />
           RSS
@@ -56,7 +56,7 @@ export default function PostSearchList({ posts }: { posts: Post[] }) {
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="border border-gray-200 dark:border-neutral-700"
+            className="border border-gray-200 dark:border-darkBorder"
           >
             {results.map((blog, index) => (
               <PostCard
